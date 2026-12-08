@@ -131,9 +131,9 @@ h3{font-size:21px;line-height:1.3;font-weight:900}
 .g2{grid-template-columns:1fr 1fr}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g4{grid-template-columns:repeat(4,1fr)}
-.split{grid-template-columns:1fr 300px}
-.split-l{grid-template-columns:300px 1fr}
-.split-s{grid-template-columns:1fr 250px}
+.split{grid-template-columns:minmax(0,2fr) minmax(280px,1fr)}
+.split-l{grid-template-columns:minmax(280px,1fr) minmax(0,2fr)}
+.split-s{grid-template-columns:minmax(0,2fr) minmax(280px,1fr)}
 .grow{flex:1}
 
 /* pill tags */
@@ -440,6 +440,11 @@ figure.img-slot-wrap{margin:0; display:flex; flex-direction:column; align-items:
 figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; line-height:1.5;
   background:rgba(255,253,248,.9); padding:8px 14px; border-radius:999px; box-shadow:var(--sh-soft);}
 
+
+/* desktop side-by-side art ≈ 1/3 of slide width; images fill the side column (inline max-width overridden) */
+.split .img-slot,.split-l .img-slot,.split-s .img-slot{max-width:100%!important;margin:0}
+.split > figure.img-slot-wrap,.split-l > figure.img-slot-wrap,.split-s > figure.img-slot-wrap,
+.split > .img-slot-wrap,.split-l > .img-slot-wrap,.split-s > .img-slot-wrap{width:100%}
 </style>
 </head>
 <body>
@@ -719,10 +724,10 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-mint"><b>方法</b>FBI 首次完整走通</div>
     <div class="card c-lav"><b>理念</b>自然交互 · 社会影响</div>
   </div>
-  <!-- Clay illustration slot: 插画：黏土学生站在一面圆镜子前，镜中是一个黏土风格的原创角色，而不是本人照片 | file: images/ms-l1-avatar.jpg -->
+  <!-- Clay illustration slot: 插画：黏土初中男生站在一面椭圆镜子前，镜中是同一个男生的不同装扮（橙色卫衣、耳机、手拿角色画稿）的原创角色 | file: images/ms-l1-avatar.jpg -->
 <figure class="img-slot-wrap">
-  <img class="img-slot wide" src="images/ms-l1-avatar.jpg" alt="黏土学生站在一面圆镜子前，镜中是一个黏土风格的原创角色，而不是本人照片" style="width:100%; max-width:760px; border-radius:24px; margin:20px 0;">
-  <figcaption>插画：黏土学生站在一面圆镜子前，镜中是一个黏土风格的原创角色，而不是本人照片</figcaption>
+  <img class="img-slot wide" src="images/ms-l1-avatar.jpg" alt="黏土初中男生站在一面椭圆镜子前，镜中是同一个男生的不同装扮（橙色卫衣、耳机、手拿角色画稿）的原创角色" style="width:100%; max-width:760px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土初中男生站在一面椭圆镜子前，镜中是同一个男生的不同装扮（橙色卫衣、耳机、手拿角色画稿）的原创角色</figcaption>
 </figure>
 </section>
 
