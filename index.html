@@ -42,6 +42,18 @@
     .card p { margin: 0; color: var(--muted); }
     .open { display: inline-block; margin-top: 16px; color: var(--accent2); font-weight: 700; }
     .foot { margin-top: 28px; font-size: 0.92rem; color: var(--muted); }
+    .group { margin-top: 30px; }
+    .group-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 14px; }
+    .group-head h2.gh { margin: 0; font-size: 1.15rem; letter-spacing: 0.02em; }
+    .badge { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; }
+    .badge.now { background: linear-gradient(135deg, #b2dfdb, #c8e6c9); color: #2e6b64; }
+    .badge.archive { background: #f1e7dc; color: #8d6e63; }
+    .group-note { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .cards.two { grid-template-columns: 1fr; } }
+    a.card.archive { background: rgba(255, 255, 255, 0.72); box-shadow: 0 6px 18px rgba(120, 80, 60, 0.08); border-style: dashed; border-color: rgba(141, 110, 99, 0.28); }
+    a.card.archive .label { color: var(--muted); }
+    a.card.archive .open { color: var(--muted); }
   </style>
 </head>
 <body>
@@ -50,20 +62,50 @@
     <h1>AI 未来创造者实验室</h1>
     <p class="slogan">One Lesson, One Project, One Insight. · 一节课，一个项目，一次认知突破。</p>
     <p class="lead">面向国际学校初中与高中：以真实问题为起点、项目创造为载体，融合技能、原理、思维、人文与科技伦理。FBI = Find → Build → Iterate。</p>
-    <div class="cards">
-      <a class="card" href="middle_school_ai.html">
-        <span class="label">初中 · Grade 6–8</span>
-        <h2>AI Explorer 探索者 · 16 课</h2>
-        <p>无代码/低代码 · 趣味实验与创意作品 · 认识风险与边界 · 创意探索作品集</p>
-        <span class="open">打开初中课件 →</span>
-      </a>
-      <a class="card" href="high_school_ai.html">
-        <span class="label">高中 · Grade 9–12</span>
-        <h2>AI Builder 创造者 · 18 课</h2>
-        <p>AI Coding / 数据 / API · MVP 产品原型 · 评估风险与设计责任 · 创新项目作品集</p>
-        <span class="open">打开高中课件 →</span>
-      </a>
-    </div>
+    <section class="group" aria-labelledby="gh-now">
+      <div class="group-head">
+        <span class="badge now">当前方案</span>
+        <h2 class="gh" id="gh-now">AI Future Builders Lab · AI 未来创造者实验室</h2>
+      </div>
+      <p class="group-note">当前主方案：以真实问题为起点、项目创造为载体，FBI = Find → Build → Iterate。</p>
+      <div class="cards two" style="margin-top:14px">
+        <a class="card" href="middle_school_ai.html">
+          <span class="label">初中 · Grade 6–8</span>
+          <h2>AI Explorer 探索者 · 16 课</h2>
+          <p>无代码/低代码 · 趣味实验与创意作品 · 认识风险与边界 · 创意探索作品集</p>
+          <span class="open">打开初中课件 →</span>
+        </a>
+        <a class="card" href="high_school_ai.html">
+          <span class="label">高中 · Grade 9–12</span>
+          <h2>AI Builder 创造者 · 18 课</h2>
+          <p>AI Coding / 数据 / API · MVP 产品原型 · 评估风险与设计责任 · 创新项目作品集</p>
+          <span class="open">打开高中课件 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="gh-archive">
+      <div class="group-head">
+        <span class="badge archive">对照归档</span>
+        <h2 class="gh" id="gh-archive">AI 通识课 · 旧方案（P0/P1 完整版）</h2>
+      </div>
+      <p class="group-note">对照方案：此前的初高中 AI 通识课程，各 12 课，FBI = Find → Breakdown → Implement。仅作对照参考，保留归档。</p>
+      <div class="cards two" style="margin-top:14px">
+        <a class="card archive" href="middle_school_ai_classic.html">
+          <span class="label">初中 · 对照归档版</span>
+          <h2>初中部 · AI 通识课程 · 12 课</h2>
+          <p>判断力优先 · 人在回路 · 详案与学习单</p>
+          <span class="open">打开初中对照版 →</span>
+        </a>
+        <a class="card archive" href="high_school_ai_classic.html">
+          <span class="label">高中 · 对照归档版</span>
+          <h2>高中部 · AI 通识课程 · 12 课</h2>
+          <p>系统构建与伦理创新 · 详案与学习单</p>
+          <span class="open">打开高中对照版 →</span>
+        </a>
+      </div>
+    </section>
+
     <p class="foot">Don't just learn AI. Learn to think, create, and make a difference.<br>Human Intelligence × Artificial Intelligence · 以人为本 · 技术赋能 · 独立思考 · 负责任的创造</p>
   </main>
 </body>
