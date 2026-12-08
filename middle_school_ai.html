@@ -63,9 +63,6 @@ button{font:inherit;color:inherit}
 .slide.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .35s ease,transform .35s ease}
 .slide.from-left{transform:translateX(-28px) scale(.985)}
 
-/* side nav (inside stage side gutters, never covered) */
-.side-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:40}
-.side-nav.prev{left:12px}.side-nav.next{right:12px}
 .nav-btn{border:0;cursor:pointer;width:62px;height:62px;border-radius:50%;font-size:30px;font-weight:900;display:grid;place-items:center;
   background:linear-gradient(145deg,#FFFDF8,#FFE0B2);color:#6D4C41;
   box-shadow:0 3px 0 rgba(255,255,255,.9) inset,0 -6px 10px rgba(170,110,70,.12) inset,0 7px 0 rgba(190,130,90,.25),0 16px 28px rgba(120,80,60,.18);
@@ -223,7 +220,6 @@ table.wt td{height:34px}
   :root{--top-h:56px;--bot-h:64px}
   .stage{padding:8px 10px}
   .slide{inset:6px 8px}
-  .side-nav{display:none}
   .keyhint,.brand small{display:none}
   .g2,.g3,.g4,.fbi,.flow,.cover{grid-template-columns:1fr}
   h1{font-size:38px}.cover h1{font-size:42px}
@@ -234,7 +230,7 @@ table.wt td{height:34px}
 @page{size:A4 portrait;margin:10mm}
 @media print{
   html,body{height:auto;overflow:visible;background:#fff}
-  .topbar,.bottombar,.side-nav,.overview{display:none!important}
+  .topbar,.bottombar,.overview{display:none!important}
   .app{display:block;height:auto}
   .stage{padding:0;overflow:visible}
   .slide{display:none!important}
@@ -454,8 +450,6 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <button type="button" class="ghost-btn" data-overview aria-label="打开目录">☰ 目录</button>
   </header>
   <main class="stage" id="stage">
-    <button type="button" class="side-nav prev nav-btn" data-prev aria-label="上一页">‹</button>
-    <button type="button" class="side-nav next nav-btn next-style" data-next aria-label="下一页">›</button>
 <!-- ============ 1 封面 ============ -->
 <section class="slide is-active" data-title="封面 · 初中部 AI 通识课程" data-section="封面">
   <div class="cover">
@@ -505,7 +499,7 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
         <h3>⌨️ 翻页方式</h3>
         <ul>
           <li>键盘：← →、空格、PageUp / PageDown、Home / End</li>
-          <li>两侧圆形按钮或底部「上一页 / 下一页」</li>
+          <li>底部「上一页 / 下一页」按钮</li>
           <li>手机：左右滑动</li>
           <li>按 <b>O</b> 或点「目录」打开幻灯片列表</li>
         </ul>
