@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>初中部 · AI 通识课程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coral:#FF8A80; --coral-d:#E7665C;
+  --mint:#80CBC4; --mint-d:#4FA69D;
+  --butter:#FFE082; --butter-d:#F2C14E;
+  --lav:#B39DDB; --lav-d:#8B72C4;
+  --sky:#81D4FA; --sky-d:#4FB4E6;
+  --peach:#FFAB91; --peach-d:#F0805E;
+  --cream:#FFF8EC; --cream2:#FFF1DE;
+  --ink:#4E342E; --ink2:#6D4C41; --muted:#8D6E63;
+  --paper:#FFFDF8;
+  --top-h:64px; --bot-h:72px;
+  --sh-clay:0 2px 0 rgba(255,255,255,.85) inset, 0 -6px 12px rgba(170,110,70,.08) inset, 0 7px 0 rgba(190,130,90,.16), 0 18px 34px rgba(120,80,60,.14);
+  --sh-soft:0 2px 0 rgba(255,255,255,.9) inset, 0 4px 0 rgba(190,130,90,.12), 0 10px 22px rgba(120,80,60,.10);
+  --r-card:26px;
+  font-family:"Nunito","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 8% 0%, #FFE7D6 0%, transparent 60%),
+    radial-gradient(800px 500px at 95% 10%, #E3F2FD 0%, transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, #F3E5F5 0%, transparent 60%),
+    var(--cream);
+  overflow:hidden;
+  font-size:18px; line-height:1.55;
+}
+button{font:inherit;color:inherit}
+
+/* ---------- chrome ---------- */
+.app{display:grid;grid-template-rows:var(--top-h) 1fr var(--bot-h);height:100vh;height:100dvh}
+.topbar,.bottombar{position:relative;z-index:50;display:flex;align-items:center;gap:14px;padding:0 20px;
+  background:rgba(255,253,248,.82);backdrop-filter:blur(10px)}
+.topbar{border-bottom:2px solid rgba(255,171,145,.35)}
+.bottombar{border-top:2px solid rgba(128,203,196,.4);justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;white-space:nowrap}
+.brand .logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(145deg,var(--butter),var(--peach));box-shadow:var(--sh-soft)}
+.brand small{display:block;font-weight:700;font-size:12px;color:var(--muted);letter-spacing:.08em}
+.section-chip{margin-left:auto;padding:8px 18px;border-radius:999px;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw;
+  background:linear-gradient(135deg,#E0F7FA,#F3E5F5);box-shadow:var(--sh-soft)}
+.ghost-btn{border:0;cursor:pointer;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;
+  background:linear-gradient(145deg,#fff,#FFF1DE);box-shadow:var(--sh-soft)}
+.ghost-btn:hover{transform:translateY(-1px)}
+.ghost-btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset}
+.ghost-btn:focus-visible,.nav-btn:focus-visible{outline:4px solid rgba(129,212,250,.8);outline-offset:2px}
+
+.stage{position:relative;z-index:1;min-height:0;overflow:hidden;padding:18px 84px}
+.slide{position:absolute;inset:14px 84px;opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateX(28px) scale(.985);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s;
+  display:flex;flex-direction:column;gap:14px;overflow:auto;padding:4px}
+.slide.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .35s ease,transform .35s ease}
+.slide.from-left{transform:translateX(-28px) scale(.985)}
+
+/* side nav (inside stage side gutters, never covered) */
+.side-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:40}
+.side-nav.prev{left:12px}.side-nav.next{right:12px}
+.nav-btn{border:0;cursor:pointer;width:62px;height:62px;border-radius:50%;font-size:30px;font-weight:900;display:grid;place-items:center;
+  background:linear-gradient(145deg,#FFFDF8,#FFE0B2);color:#6D4C41;
+  box-shadow:0 3px 0 rgba(255,255,255,.9) inset,0 -6px 10px rgba(170,110,70,.12) inset,0 7px 0 rgba(190,130,90,.25),0 16px 28px rgba(120,80,60,.18);
+  transition:transform .15s}
+.nav-btn.next-style{background:linear-gradient(145deg,#FFFDF8,#B2DFDB)}
+.nav-btn:hover{transform:scale(1.06)}
+.nav-btn:active{transform:scale(.96)}
+.nav-btn[disabled]{opacity:.35;cursor:default;transform:none}
+.bottombar .nav-btn{width:auto;min-width:132px;height:50px;border-radius:999px;font-size:17px;padding:0 22px;gap:8px;display:flex}
+
+.progress-wrap{flex:1;display:flex;align-items:center;gap:14px;max-width:720px;margin:0 auto}
+.progress{flex:1;height:18px;border-radius:999px;background:#F3E3D3;box-shadow:0 3px 6px rgba(120,80,60,.14) inset;overflow:hidden;position:relative}
+.progress>i{display:block;height:100%;border-radius:999px;width:0;
+  background:linear-gradient(90deg,var(--mint),var(--sky),var(--lav),var(--coral));transition:width .35s ease;
+  box-shadow:0 2px 0 rgba(255,255,255,.5) inset}
+.page-ind{font-weight:900;font-size:17px;min-width:84px;text-align:center;padding:6px 12px;border-radius:999px;background:#fff;box-shadow:var(--sh-soft)}
+.dots{position:absolute;inset:0;display:flex;justify-content:space-between;padding:0 8px;align-items:center;pointer-events:none}
+.keyhint{font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
+
+/* overview */
+.overview{position:absolute;inset:0;z-index:30;background:rgba(255,248,236,.96);padding:20px 90px;overflow:auto;display:none}
+.overview.open{display:block}
+.overview h2{margin:0 0 14px}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.ov-item{border:0;cursor:pointer;text-align:left;padding:14px 16px;border-radius:20px;background:linear-gradient(150deg,#fff,#FFF3E4);box-shadow:var(--sh-soft);font-weight:700}
+.ov-item b{display:block;font-size:13px;color:var(--coral-d);letter-spacing:.06em}
+.ov-item.cur{outline:4px solid var(--mint)}
+
+/* ---------- typography ---------- */
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:64px;line-height:1.12;font-weight:900;letter-spacing:.01em}
+h2{font-size:36px;line-height:1.2;font-weight:900}
+h3{font-size:21px;line-height:1.3;font-weight:900}
+.lead{font-size:22px;color:var(--ink2);font-weight:600}
+.small{font-size:15px}
+.muted{color:var(--muted)}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;font-weight:900;font-size:14px;letter-spacing:.08em;
+  background:linear-gradient(135deg,var(--butter),var(--peach));box-shadow:var(--sh-soft);width:max-content}
+.kicker.mint{background:linear-gradient(135deg,#C8E6C9,var(--mint))}
+.kicker.lav{background:linear-gradient(135deg,#E1D5F5,var(--lav));color:#3E2A66}
+.kicker.sky{background:linear-gradient(135deg,#E1F5FE,var(--sky))}
+.kicker.coral{background:linear-gradient(135deg,#FFCCBC,var(--coral));color:#5D1F1A}
+.slide-head{display:flex;flex-direction:column;gap:8px}
+.hl{background:linear-gradient(transparent 62%,rgba(255,224,130,.85) 62%);padding:0 4px}
+.teal{color:#2E7D74}.coral-t{color:#D5544A}.lav-t{color:#6A4FB3}
+
+/* ---------- cards ---------- */
+.card{border-radius:var(--r-card);padding:18px 20px;background:linear-gradient(155deg,#FFFFFF 0%,#FFF6EA 100%);box-shadow:var(--sh-clay);position:relative}
+.card.c-coral{background:linear-gradient(155deg,#FFF5F3,#FFDDD8)}
+.card.c-mint{background:linear-gradient(155deg,#F3FBFA,#D7F0ED)}
+.card.c-butter{background:linear-gradient(155deg,#FFFDF2,#FFF2C7)}
+.card.c-lav{background:linear-gradient(155deg,#F9F5FE,#E6DCF7)}
+.card.c-sky{background:linear-gradient(155deg,#F2FAFF,#D6F0FD)}
+.card.c-peach{background:linear-gradient(155deg,#FFF7F3,#FFE1D6)}
+.card h3{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.card ul,.card ol{margin:0;padding-left:22px}
+.card li{margin:4px 0}
+.badge{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:12px;font-weight:900;color:#fff;font-size:16px;
+  background:linear-gradient(145deg,var(--peach),var(--coral-d));box-shadow:0 3px 0 rgba(180,80,60,.25),0 2px 0 rgba(255,255,255,.45) inset}
+.badge.mint{background:linear-gradient(145deg,#A7DED8,var(--mint-d))}
+.badge.lav{background:linear-gradient(145deg,#C9B8EA,var(--lav-d))}
+.badge.sky{background:linear-gradient(145deg,#B3E5FC,var(--sky-d))}
+.badge.butter{background:linear-gradient(145deg,#FFECB3,#F2B93B);color:#5D4037}
+
+.grid{display:grid;gap:14px;min-height:0}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.split{grid-template-columns:1fr 300px}
+.split-l{grid-template-columns:300px 1fr}
+.split-s{grid-template-columns:1fr 250px}
+.grow{flex:1}
+
+/* pill tags */
+.pill{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:800;font-size:14px;background:#fff;box-shadow:var(--sh-soft)}
+.pill.coral{background:#FFE0DC}.pill.mint{background:#D7F0ED}.pill.butter{background:#FFF2C7}.pill.lav{background:#E9E0F8}.pill.sky{background:#DDF3FE}.pill.peach{background:#FFE3D9}
+
+/* ---------- image placeholder ---------- */
+.img-placeholder{position:relative;border-radius:28px;overflow:hidden;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:18px 16px 14px;text-align:center;isolation:isolate;
+  background:linear-gradient(150deg,#FFF7EC 0%,#FFE9D6 55%,#FFE0E6 100%);
+  box-shadow:0 3px 0 rgba(255,255,255,.9) inset,0 -10px 18px rgba(190,130,90,.10) inset,0 7px 0 rgba(190,130,90,.16),0 18px 32px rgba(120,80,60,.14);
+  border:3px dashed rgba(255,255,255,.9)}
+.img-placeholder .blob{position:absolute;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;z-index:-1;filter:saturate(1.05);
+  box-shadow:0 6px 0 rgba(0,0,0,.05) inset,0 -8px 14px rgba(0,0,0,.06) inset,0 10px 20px rgba(120,80,60,.14)}
+.img-placeholder .b1{width:58%;aspect-ratio:1.1;left:-10%;top:-14%;background:linear-gradient(145deg,#FFE082,#FFAB91)}
+.img-placeholder .b2{width:52%;aspect-ratio:1;right:-12%;bottom:-10%;background:linear-gradient(145deg,#80CBC4,#81D4FA)}
+.img-placeholder .b3{width:26%;aspect-ratio:1;right:10%;top:6%;background:linear-gradient(145deg,#E1D5F5,#B39DDB);border-radius:50%}
+.img-placeholder .emoji{font-size:64px;line-height:1;filter:drop-shadow(0 6px 6px rgba(120,80,60,.22));margin:6px 0 10px}
+.img-placeholder .emoji .e2{font-size:.8em;margin-left:-10px}
+.img-placeholder figcaption,.img-placeholder .cap{margin-top:auto;font-weight:800;font-size:15px;color:#5D4037;background:rgba(255,253,248,.86);
+  padding:6px 14px;border-radius:999px;box-shadow:var(--sh-soft)}
+.img-placeholder.t-mint{background:linear-gradient(150deg,#F1FBF9,#DDF4F1 60%,#E3F2FD)}
+.img-placeholder.t-mint .b1{background:linear-gradient(145deg,#B2DFDB,#80CBC4)}
+.img-placeholder.t-mint .b2{background:linear-gradient(145deg,#FFE082,#FFF9C4)}
+.img-placeholder.t-lav{background:linear-gradient(150deg,#F8F4FE,#ECE3FA 60%,#FCE4EC)}
+.img-placeholder.t-lav .b1{background:linear-gradient(145deg,#D1C4E9,#B39DDB)}
+.img-placeholder.t-lav .b2{background:linear-gradient(145deg,#FFCCBC,#FFAB91)}
+.img-placeholder.t-sky{background:linear-gradient(150deg,#F0FAFF,#DCF3FE 60%,#E0F2F1)}
+.img-placeholder.t-sky .b1{background:linear-gradient(145deg,#B3E5FC,#81D4FA)}
+.img-placeholder.t-sky .b2{background:linear-gradient(145deg,#C8E6C9,#80CBC4)}
+.img-placeholder.t-coral{background:linear-gradient(150deg,#FFF6F4,#FFE2DD 60%,#FFF3E0)}
+.img-placeholder.t-coral .b1{background:linear-gradient(145deg,#FFAB91,#FF8A80)}
+.img-placeholder.t-coral .b2{background:linear-gradient(145deg,#FFF59D,#FFE082)}
+.img-placeholder.wide{min-height:130px;flex-direction:row;gap:18px;justify-content:flex-start;text-align:left}
+.img-placeholder.wide .emoji{margin:0}
+.img-placeholder.wide figcaption{margin:0}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:separate;border-spacing:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:var(--sh-soft);font-size:15.5px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:2px solid #F6E8DA}
+th{background:linear-gradient(135deg,#FFE082,#FFCC80);font-weight:900;color:#5D4037;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td{background:#FFFBF4}
+td.t{white-space:nowrap;font-weight:900;color:#C2524A}
+.tbl-mint th{background:linear-gradient(135deg,#B2DFDB,#80CBC4)}
+.tbl-lav th{background:linear-gradient(135deg,#D1C4E9,#B39DDB)}
+
+/* fbi steps */
+.fbi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fbi .card{padding-top:22px}
+.fbi .letter{font-size:46px;font-weight:900;line-height:1}
+.arrow-note{display:flex;align-items:center;gap:10px;font-weight:800;padding:10px 16px;border-radius:999px;background:#fff;box-shadow:var(--sh-soft);width:max-content;max-width:100%}
+
+/* stems */
+.stem{padding:10px 14px;border-radius:18px;background:#FFFDF8;border:2px dashed rgba(179,157,219,.7);margin:6px 0;font-weight:700}
+.stem b{color:#6A4FB3}
+.fill{display:inline-block;min-width:70px;border-bottom:2px solid #B39DDB}
+
+/* timeline strip */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.flow .card{text-align:left;padding:14px}
+
+/* ---------- worksheet (A4 look) ---------- */
+.sheet-wrap{display:grid;grid-template-columns:1fr 220px;gap:14px;flex:1;min-height:0}
+.sheet{background:var(--paper);border-radius:10px;padding:22px 26px;box-shadow:0 2px 0 #fff inset,0 12px 30px rgba(120,80,60,.18);
+  border:1px solid #F0E0CE;display:flex;flex-direction:column;gap:10px;font-size:15px;position:relative}
+.sheet::before{content:"A4";position:absolute;right:14px;bottom:10px;font-weight:900;color:#E7D3C0;font-size:13px;letter-spacing:.2em}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--mint);padding-bottom:8px}
+.sheet-head h3{font-size:22px}
+.sheet-meta{display:flex;gap:18px;flex-wrap:wrap;font-weight:700}
+.line{display:inline-block;min-width:120px;border-bottom:2px solid #8D6E63;height:18px}
+.wbox{border:2px solid #EBD9C6;border-radius:14px;padding:10px 12px;background:#fff}
+.wbox h4{font-size:16px;font-weight:900;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.wbox h4 .tag{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--butter);font-weight:900}
+.wl{border-bottom:1.6px solid #E5D3C1;height:26px}
+.wl.sm{height:22px}
+.wgrid{display:grid;gap:10px}
+.wg2{grid-template-columns:1fr 1fr}
+.wg3{grid-template-columns:repeat(3,1fr)}
+table.wt{box-shadow:none;border:2px solid #EBD9C6;font-size:14px;border-radius:12px}
+table.wt th{background:#FFF2C7}
+table.wt td{height:34px}
+.sign{display:flex;gap:20px;flex-wrap:wrap;font-weight:700;margin-top:6px}
+.print-tip{font-size:14px;font-weight:800;color:#2E7D74;background:#E0F2F1;border-radius:12px;padding:6px 12px;display:inline-block}
+.check{display:inline-block;width:16px;height:16px;border:2px solid #8D6E63;border-radius:4px;vertical-align:-3px;margin-right:6px;background:#fff}
+
+/* cover */
+.cover{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;flex:1;align-items:center}
+.cover h1{font-size:76px}
+.cover .sub{font-size:28px;font-weight:800}
+.meta-row{display:flex;gap:12px;flex-wrap:wrap}
+.meta-row .card{padding:12px 18px;border-radius:22px}
+.meta-row b{display:block;font-size:13px;color:var(--muted);letter-spacing:.06em}
+.disclaimer{font-size:15px;color:var(--ink2);padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.7);border:2px dashed #FFCCBC}
+
+/* divider */
+.divider{align-items:center;justify-content:center;text-align:center}
+.divider .big-no{font-size:120px;font-weight:900;line-height:1;
+  background:linear-gradient(135deg,var(--coral),var(--peach),var(--butter));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 0 rgba(190,130,90,.18))}
+
+.callout{padding:12px 18px;border-radius:20px;background:linear-gradient(135deg,#FFF8E1,#FFE0B2);box-shadow:var(--sh-soft);font-weight:700}
+
+@media (max-width:1100px){
+  .stage{padding:12px 70px}
+  .slide{inset:10px 70px}
+  h1{font-size:48px}.cover h1{font-size:54px}h2{font-size:28px}
+  .g3,.g4{grid-template-columns:1fr 1fr}
+  .split,.split-l,.split-s,.sheet-wrap{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  :root{--top-h:56px;--bot-h:64px}
+  .stage{padding:8px 10px}
+  .slide{inset:6px 8px}
+  .side-nav{display:none}
+  .keyhint,.brand small{display:none}
+  .g2,.g3,.g4,.fbi,.flow,.cover{grid-template-columns:1fr}
+  h1{font-size:38px}.cover h1{font-size:42px}
+  .overview{padding:14px}
+}
+
+/* ---------- print: worksheets only as A4 ---------- */
+@page{size:A4 portrait;margin:10mm}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  .topbar,.bottombar,.side-nav,.overview{display:none!important}
+  .app{display:block;height:auto}
+  .stage{padding:0;overflow:visible}
+  .slide{display:none!important}
+  body.print-all .slide, .slide.worksheet{
+    display:flex!important;opacity:1!important;visibility:visible!important;position:relative!important;inset:auto!important;transform:none!important;
+    page-break-after:always;break-after:page;overflow:visible;padding:0
+  }
+  .slide.worksheet .side-illus{display:none}
+  .sheet-wrap{grid-template-columns:1fr}
+  .sheet{box-shadow:none;border:0;border-radius:0;padding:0;font-size:11.5pt;min-height:270mm}
+  .sheet::before{display:none}
+  .wl{height:9mm}.wl.sm{height:7.5mm}
+  table.wt td{height:11mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ================= pure-CSS clay scenes ================= */
+.scene{position:relative;flex:1 1 auto;width:100%;min-height:150px;margin:4px 0 10px;pointer-events:none}
+.img-placeholder.wide .scene{flex:0 0 300px;min-height:140px;width:300px}
+.clay{position:absolute}
+/* clay material helper */
+.m{box-shadow:inset -8px -10px 16px rgba(120,70,50,.16), inset 7px 8px 12px rgba(255,255,255,.75), 0 10px 16px rgba(120,80,60,.20)}
+.c-co{background:radial-gradient(circle at 32% 28%, #FFD2CC 0%, #FF8A80 45%, #F26B62 100%)}
+.c-mi{background:radial-gradient(circle at 32% 28%, #D6F3EF 0%, #80CBC4 48%, #5BB3AA 100%)}
+.c-bu{background:radial-gradient(circle at 32% 28%, #FFF7D1 0%, #FFE082 48%, #F3C64F 100%)}
+.c-la{background:radial-gradient(circle at 32% 28%, #EBE2FA 0%, #B39DDB 48%, #967FCB 100%)}
+.c-sk{background:radial-gradient(circle at 32% 28%, #DDF4FE 0%, #81D4FA 48%, #57BDEA 100%)}
+.c-pe{background:radial-gradient(circle at 32% 28%, #FFE3D8 0%, #FFAB91 48%, #F48C6E 100%)}
+.c-cr{background:radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FFF3E0 55%, #F4DFC5 100%)}
+.ground{position:absolute;left:10%;right:10%;bottom:4%;height:16px;border-radius:50%;background:radial-gradient(ellipse, rgba(140,95,70,.20), rgba(140,95,70,0) 70%)}
+
+/* ---- clay kid ---- */
+.kid{position:absolute;width:96px;height:150px}
+.kid .head{position:absolute;left:14px;top:22px;width:68px;height:64px;border-radius:48% 48% 46% 46%;z-index:3}
+.kid .hair{position:absolute;left:10px;top:14px;width:76px;height:40px;border-radius:50% 50% 30% 30%/70% 70% 30% 30%;z-index:4}
+.kid .hair::after{content:"";position:absolute;right:-4px;top:14px;width:18px;height:26px;border-radius:50%;background:inherit;box-shadow:inset -3px -4px 6px rgba(90,50,30,.18)}
+.kid .eye{position:absolute;top:52px;width:9px;height:12px;border-radius:50%;background:#3E2723;z-index:5;box-shadow:inset 2px 2px 0 rgba(255,255,255,.8)}
+.kid .eye.l{left:34px}.kid .eye.r{left:56px}
+.kid .cheek{position:absolute;top:66px;width:12px;height:7px;border-radius:50%;background:rgba(255,120,120,.45);z-index:5}
+.kid .cheek.l{left:24px}.kid .cheek.r{left:64px}
+.kid .smile{position:absolute;left:41px;top:66px;width:16px;height:8px;border-bottom:3px solid #6D3B32;border-radius:0 0 16px 16px;z-index:5}
+.kid .body{position:absolute;left:12px;top:84px;width:72px;height:62px;border-radius:40% 40% 34% 34%/50% 50% 26% 26%;z-index:2}
+.kid .arm{position:absolute;top:92px;width:20px;height:44px;border-radius:12px;z-index:1}
+.kid .arm.l{left:0;transform:rotate(18deg)}.kid .arm.r{right:0;transform:rotate(-18deg)}
+.kid .arm.up{transform:rotate(-140deg);top:70px}
+.kid .arm.l.up{left:-6px}
+.kid.small{transform:scale(.8);transform-origin:bottom center}
+
+/* ---- clay robot ---- */
+.robot{position:absolute;width:104px;height:150px}
+.robot .ant{position:absolute;left:50px;top:0;width:5px;height:22px;border-radius:3px;background:#BCAAA4;z-index:1}
+.robot .ant::after{content:"";position:absolute;left:-6px;top:-10px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3C4,#FFCA28 60%,#F9A825);box-shadow:0 0 12px rgba(255,202,40,.8), inset -3px -3px 5px rgba(160,110,0,.25)}
+.robot .head{position:absolute;left:10px;top:18px;width:84px;height:60px;border-radius:26px;z-index:3}
+.robot .face{position:absolute;left:22px;top:30px;width:60px;height:36px;border-radius:16px;background:radial-gradient(circle at 40% 30%,#6D5A78,#3E3050 70%);z-index:4;box-shadow:inset 0 3px 6px rgba(0,0,0,.35), 0 2px 0 rgba(255,255,255,.6)}
+.robot .eye{position:absolute;top:40px;width:12px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF,#80DEEA 60%,#26C6DA);z-index:5;box-shadow:0 0 8px rgba(128,222,234,.9)}
+.robot .eye.l{left:32px}.robot .eye.r{left:60px}
+.robot .ear{position:absolute;top:38px;width:10px;height:22px;border-radius:6px;z-index:2}
+.robot .ear.l{left:2px}.robot .ear.r{right:2px}
+.robot .body{position:absolute;left:16px;top:80px;width:72px;height:62px;border-radius:24px 24px 30px 30%;z-index:2}
+.robot .belly{position:absolute;left:36px;top:94px;width:32px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#FFE082 60%,#F0BE45);z-index:3;box-shadow:inset -3px -4px 6px rgba(160,110,0,.2), 0 2px 4px rgba(120,80,60,.2)}
+.robot .belly::after{content:"♥";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#F0625A}
+.robot .arm{position:absolute;top:86px;width:16px;height:44px;border-radius:10px;z-index:1}
+.robot .arm.l{left:2px;transform:rotate(14deg)}.robot .arm.r{right:2px;transform:rotate(-40deg)}
+
+/* ---- magnifier ---- */
+.magnifier{position:absolute;width:90px;height:120px}
+.magnifier .lens{position:absolute;left:0;top:0;width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), rgba(179,229,252,.75) 55%, rgba(79,195,247,.7));border:9px solid #FFAB91;box-shadow:inset -6px -8px 12px rgba(2,119,189,.18), inset 5px 6px 8px rgba(255,255,255,.9), 0 8px 14px rgba(120,80,60,.22)}
+.magnifier .lens::after{content:"";position:absolute;left:12px;top:10px;width:18px;height:10px;border-radius:50%;background:rgba(255,255,255,.9);transform:rotate(-30deg)}
+.magnifier .handle{position:absolute;left:60px;top:66px;width:18px;height:60px;border-radius:10px;transform:rotate(-42deg);background:radial-gradient(circle at 35% 30%,#FFE0B2,#FF8A65 70%,#E86A4A);box-shadow:inset -3px -4px 6px rgba(120,60,30,.25), inset 3px 3px 5px rgba(255,255,255,.6), 0 6px 10px rgba(120,80,60,.2)}
+
+/* ---- props ---- */
+.note{position:absolute;border-radius:8px 8px 14px 8px;background:linear-gradient(160deg,#FFFDE7,#FFF59D);box-shadow:inset -4px -5px 8px rgba(170,130,20,.15), inset 3px 4px 6px rgba(255,255,255,.8), 0 8px 12px rgba(120,80,60,.18);padding:8px;font-weight:900;font-size:13px;color:#6D4C41;text-align:center}
+.note::before{content:"";position:absolute;left:50%;top:-6px;width:26px;height:12px;margin-left:-13px;border-radius:3px;background:rgba(255,171,145,.75);transform:rotate(-3deg)}
+.paper{position:absolute;border-radius:10px;background:linear-gradient(160deg,#FFFFFF,#FFF6EA);box-shadow:inset -4px -6px 8px rgba(170,130,90,.12), 0 8px 14px rgba(120,80,60,.18);padding:10px}
+.paper .ln{height:5px;border-radius:3px;background:#E7D3C0;margin:7px 0}
+.paper .ln.s{width:60%}
+.paper .ln.c{background:#FF8A80;width:45%}
+.paper .ln.m{background:#80CBC4;width:70%}
+.checklist .tick{display:inline-block;width:12px;height:12px;border-radius:4px;background:radial-gradient(circle at 35% 30%,#C8E6C9,#66BB6A);margin-right:5px;vertical-align:-1px;box-shadow:inset -2px -2px 3px rgba(0,80,0,.2)}
+.mirror{position:absolute;border-radius:50%;border:10px solid #FFE082;background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), rgba(225,245,254,.9) 50%, rgba(179,229,252,.85));box-shadow:inset -8px -10px 14px rgba(2,119,189,.12), inset 6px 8px 10px rgba(255,255,255,.9), 0 12px 18px rgba(120,80,60,.22)}
+.shield{position:absolute;width:90px;height:104px;border-radius:46% 46% 50% 50%/30% 30% 70% 70%;clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
+.shield .tick{position:absolute;left:26px;top:30px;width:34px;height:18px;border-left:8px solid #fff;border-bottom:8px solid #fff;transform:rotate(-45deg);border-radius:3px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+.flag{position:absolute;width:6px;height:90px;border-radius:3px;background:linear-gradient(#D7CCC8,#8D6E63)}
+.flag::after{content:"";position:absolute;left:6px;top:4px;width:46px;height:30px;border-radius:4px 12px 12px 4px;background:radial-gradient(circle at 30% 30%,#FFD2CC,#FF8A80 60%,#E7665C);box-shadow:inset -4px -4px 6px rgba(120,40,30,.2), 0 4px 8px rgba(120,80,60,.2)}
+.clock{position:absolute;width:92px;height:92px;border-radius:50%;border:9px solid #FFAB91;background:radial-gradient(circle at 35% 30%,#fff,#FFF8E1 70%);box-shadow:inset -5px -6px 10px rgba(160,110,60,.15), inset 4px 5px 6px rgba(255,255,255,.9), 0 10px 16px rgba(120,80,60,.2)}
+.clock::before{content:"";position:absolute;left:35px;top:12px;width:5px;height:28px;border-radius:3px;background:#6D4C41;transform-origin:bottom center;transform:rotate(-20deg)}
+.clock::after{content:"";position:absolute;left:35px;top:26px;width:5px;height:22px;border-radius:3px;background:#E7665C;transform-origin:top center;transform:rotate(120deg)}
+.clock .knob{position:absolute;left:30px;top:-22px;width:18px;height:14px;border-radius:6px;background:#FFAB91}
+.steps3{position:absolute;display:flex;align-items:flex-end;gap:4px;bottom:8%}
+.steps3 i{display:block;width:46px;border-radius:12px 12px 6px 6px;box-shadow:inset -5px -6px 8px rgba(120,70,50,.14), inset 4px 5px 6px rgba(255,255,255,.75), 0 6px 10px rgba(120,80,60,.16)}
+.door{position:absolute;width:80px;height:120px;border-radius:40px 40px 8px 8px;border:7px solid #FFCCBC}
+.door .knob{position:absolute;right:10px;top:56px;width:10px;height:10px;border-radius:50%;background:#F2C14E;box-shadow:inset -2px -2px 3px rgba(120,80,0,.3)}
+.key{position:absolute;width:56px;height:22px;font-weight:900;font-size:14px;color:#6D4C41;display:grid;place-items:center;border-radius:12px 6px 6px 12px;box-shadow:inset -3px -4px 6px rgba(120,70,50,.18), inset 3px 3px 4px rgba(255,255,255,.75), 0 4px 8px rgba(120,80,60,.18)}
+.house{position:absolute;width:54px;height:44px;border-radius:8px;box-shadow:inset -4px -5px 7px rgba(120,70,50,.15), inset 3px 4px 5px rgba(255,255,255,.75), 0 6px 10px rgba(120,80,60,.16)}
+.house::before{content:"";position:absolute;left:-7px;top:-24px;border-left:34px solid transparent;border-right:34px solid transparent;border-bottom:28px solid #FF8A80;filter:drop-shadow(0 3px 2px rgba(120,80,60,.12))}
+.house::after{content:"";position:absolute;left:20px;bottom:0;width:14px;height:22px;border-radius:7px 7px 0 0;background:#8D6E63}
+.path{position:absolute;border-radius:50%;border:10px dashed #FFCC80;border-bottom-color:transparent;border-left-color:transparent}
+.belt{position:absolute;border-radius:50%;border:16px solid #B39DDB;box-shadow:inset 0 0 0 4px rgba(255,255,255,.45), 0 8px 14px rgba(120,80,60,.16)}
+.btn-round{position:absolute;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff}
+.knob-dial{position:absolute;width:80px;height:80px;border-radius:50%}
+.knob-dial::after{content:"";position:absolute;left:36px;top:8px;width:8px;height:30px;border-radius:4px;background:#fff;box-shadow:0 2px 3px rgba(0,0,0,.15)}
+.tag-card{position:absolute;border-radius:10px;padding:6px 10px;font-weight:900;font-size:13px;color:#5D4037;box-shadow:inset -3px -4px 6px rgba(120,70,50,.14), inset 3px 3px 5px rgba(255,255,255,.8), 0 6px 10px rgba(120,80,60,.16)}
+.tag-card::before{content:"";position:absolute;left:8px;top:50%;margin-top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.bell{position:absolute;width:60px;height:54px;border-radius:50% 50% 12px 12px/70% 70% 12px 12px}
+.bell::after{content:"";position:absolute;left:22px;bottom:-10px;width:16px;height:16px;border-radius:50%;background:#F2C14E;box-shadow:inset -2px -2px 3px rgba(120,80,0,.25)}
+.speaker{position:absolute;width:56px;height:40px;border-radius:8px 20px 20px 8px}
+.speaker::after{content:"";position:absolute;right:-26px;top:4px;width:20px;height:30px;border-right:5px solid #81D4FA;border-radius:50%}
+.cork{position:absolute;border-radius:14px;background:radial-gradient(circle at 30% 30%,#E8C9A0,#C89B6A 70%,#B0855A);box-shadow:inset -5px -6px 10px rgba(90,50,20,.25), inset 4px 5px 7px rgba(255,255,255,.35), 0 10px 16px rgba(120,80,60,.2);border:6px solid #A9714B}
+.pin{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD2CC,#E53935);box-shadow:0 3px 4px rgba(0,0,0,.2)}
+.folder{position:absolute;width:120px;height:84px;border-radius:10px 14px 14px 14px}
+.folder::before{content:"";position:absolute;left:0;top:-14px;width:50px;height:18px;border-radius:10px 10px 0 0;background:inherit;filter:brightness(.95)}
+.bag{position:absolute;width:110px;height:96px;border-radius:30px 30px 40px 40px}
+.bag::before{content:"";position:absolute;left:30px;top:-26px;width:50px;height:40px;border:9px solid #F0805E;border-bottom:0;border-radius:30px 30px 0 0}
+.bag .pocket{position:absolute;left:20px;bottom:12px;width:70px;height:40px;border-radius:14px;background:rgba(255,255,255,.45)}
+.bubble{position:absolute;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#5D4037;font-size:15px}
+.bubble::after{content:"";position:absolute;left:18px;bottom:-10px;border:10px solid transparent;border-top-color:inherit;border-top:12px solid #FFE082}
+.blocks{position:absolute;display:flex;gap:5px;align-items:flex-end}
+.blocks i{display:block;width:34px;height:34px;border-radius:9px;box-shadow:inset -4px -5px 6px rgba(120,70,50,.16), inset 3px 4px 5px rgba(255,255,255,.8), 0 5px 8px rgba(120,80,60,.16)}
+.flowbox{position:absolute;display:flex;align-items:center;gap:6px}
+.flowbox b{display:grid;place-items:center;width:50px;height:44px;border-radius:12px;font-size:12px;color:#5D4037;box-shadow:inset -3px -4px 6px rgba(120,70,50,.14), inset 3px 3px 5px rgba(255,255,255,.8), 0 5px 8px rgba(120,80,60,.16)}
+.flowbox span{font-weight:900;color:#8D6E63}
+.flowbox b.human{outline:4px dashed #FF5252;outline-offset:2px}
+.star{position:absolute;width:46px;height:46px;background:radial-gradient(circle at 35% 30%,#FFF8D6,#FFD54F 55%,#F5B400);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);filter:drop-shadow(0 5px 6px rgba(150,100,0,.25))}
+.trophy{position:absolute;width:70px;height:56px;border-radius:12px 12px 36px 36px}
+.trophy::before,.trophy::after{content:"";position:absolute;top:6px;width:20px;height:26px;border:6px solid #F2C14E;border-radius:50%}
+.trophy::before{left:-18px}.trophy::after{right:-18px}
+.trophy .base{position:absolute;left:24px;bottom:-22px;width:22px;height:24px;background:#F2C14E}
+.trophy .foot{position:absolute;left:8px;bottom:-32px;width:54px;height:12px;border-radius:6px;background:#E0A82E}
+.books{position:absolute;display:flex;align-items:flex-end;gap:4px}
+.books i{display:block;width:22px;border-radius:5px;box-shadow:inset -3px -4px 6px rgba(120,70,50,.18), inset 3px 3px 4px rgba(255,255,255,.7), 0 5px 8px rgba(120,80,60,.16)}
+.compass{position:absolute;width:70px;height:70px;border-radius:50%;border:7px solid #FFE082;background:radial-gradient(circle at 35% 30%,#fff,#FFF3E0)}
+.compass::after{content:"";position:absolute;left:24px;top:8px;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:24px solid #FF8A80;transform:rotate(35deg);transform-origin:bottom center}
+.compass::before{content:"";position:absolute;left:24px;top:30px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:24px solid #80CBC4;transform:rotate(35deg);transform-origin:top center}
+.sign{position:absolute;border-radius:10px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff}
+.sign.post{border-radius:8px}
+.mic{position:absolute;width:26px;height:46px;border-radius:14px}
+.film{position:absolute;border-radius:10px;background:#5D4037;padding:10px 6px;display:flex;gap:5px;box-shadow:0 8px 14px rgba(60,40,30,.25)}
+.film i{display:block;width:40px;height:44px;border-radius:5px;box-shadow:inset -3px -3px 5px rgba(120,70,50,.15), inset 3px 3px 4px rgba(255,255,255,.7)}
+.film::before,.film::after{content:"";position:absolute;left:6px;right:6px;height:4px;background:repeating-linear-gradient(90deg,#FFF8E1 0 8px,transparent 8px 16px)}
+.film::before{top:3px}.film::after{bottom:3px}
+.note-music{position:absolute;font-size:40px;color:#6A4FB3;font-weight:900;filter:drop-shadow(0 4px 4px rgba(80,50,120,.25))}
+.disc{position:absolute;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#FFE082 0 14%,#5D4037 15% 100%)}
+.disc::after{content:"";position:absolute;inset:8px;border-radius:50%;border:2px solid rgba(255,255,255,.18)}
+.chart{position:absolute;display:flex;align-items:flex-end;gap:8px;padding:8px;border-radius:12px;background:rgba(255,255,255,.75);box-shadow:0 8px 14px rgba(120,80,60,.16)}
+.chart i{display:block;width:22px;border-radius:8px 8px 3px 3px;box-shadow:inset -3px -4px 5px rgba(120,70,50,.16), inset 3px 3px 4px rgba(255,255,255,.7)}
+.pencil{position:absolute;width:16px;height:90px;border-radius:4px;transform:rotate(35deg)}
+.pencil::after{content:"";position:absolute;left:0;bottom:-18px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:20px solid #FFE0B2}
+.screen{position:absolute;border-radius:14px;border:7px solid #B39DDB;background:linear-gradient(160deg,#fff,#EDE7F6);box-shadow:0 10px 16px rgba(120,80,60,.18)}
+.screen::after{content:"";position:absolute;left:50%;bottom:-22px;width:40px;height:18px;margin-left:-20px;border-radius:0 0 10px 10px;background:#9575CD}
+.thumb{position:absolute;border-radius:10px;box-shadow:inset -3px -4px 6px rgba(120,70,50,.15), inset 3px 3px 4px rgba(255,255,255,.8), 0 5px 8px rgba(120,80,60,.16)}
+.thumb.ok::after{content:"✓";position:absolute;right:-8px;top:-10px;width:24px;height:24px;border-radius:50%;background:#66BB6A;color:#fff;display:grid;place-items:center;font-weight:900}
+.thumb.no::after{content:"✗";position:absolute;right:-8px;top:-10px;width:24px;height:24px;border-radius:50%;background:#EF5350;color:#fff;display:grid;place-items:center;font-weight:900}
+.ladder{position:absolute;width:60px;height:150px}
+.ladder::before,.ladder::after{content:"";position:absolute;top:0;bottom:0;width:9px;border-radius:5px;background:linear-gradient(#FFCC80,#F0A050)}
+.ladder::before{left:0}.ladder::after{right:0}
+.ladder i{position:absolute;left:4px;right:4px;height:8px;border-radius:4px;background:#FFB74D;box-shadow:inset 0 -2px 3px rgba(120,60,0,.2)}
+
+/* gentle bobbing for life */
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.floaty{animation:bob 4.5s ease-in-out infinite}
+.floaty.d2{animation-delay:-1.6s}.floaty.d3{animation-delay:-3s}
+@media (prefers-reduced-motion:reduce){.floaty{animation:none}}
+
+/* decorative corner clay blobs on every slide */
+.slide::before,.slide::after{content:"";position:absolute;z-index:-1;border-radius:46% 54% 60% 40%/55% 45% 55% 45%;pointer-events:none;opacity:.55;
+  box-shadow:inset -10px -12px 20px rgba(120,70,50,.10), inset 8px 10px 14px rgba(255,255,255,.7)}
+.slide::before{width:220px;height:200px;right:-70px;top:-80px;background:linear-gradient(145deg,#FFE082,#FFAB91)}
+.slide::after{width:260px;height:220px;left:-90px;bottom:-100px;background:linear-gradient(145deg,#B2DFDB,#B3E5FC)}
+.slide{isolation:isolate}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="logo">🧱</span><span>初中部 · AI 通识课程<small>判断力优先 · 人在回路 · FBI</small></span></div>
+    <div class="section-chip" id="sectionChip">封面</div>
+    <button type="button" class="ghost-btn" data-overview aria-label="打开目录">☰ 目录</button>
+  </header>
+  <main class="stage" id="stage">
+    <button type="button" class="side-nav prev nav-btn" data-prev aria-label="上一页">‹</button>
+    <button type="button" class="side-nav next nav-btn next-style" data-next aria-label="下一页">›</button>
+<!-- ============ 1 封面 ============ -->
+<section class="slide is-active" data-title="封面 · 初中部 AI 通识课程" data-section="封面">
+  <div class="cover">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <span class="kicker">初中部 · 创意协作营 · 12 课</span>
+      <h1>初中部<br><span class="coral-t">AI</span> 通识课程</h1>
+      <p class="sub"><span class="hl">判断力优先</span> · <span class="hl">人在回路</span>：人决定要什么、什么算好、能不能用。</p>
+      <p class="lead">AI 是可拆解、可引导、需验证的协作工具，不是替你思考的魔法。</p>
+      <div class="meta-row">
+        <div class="card c-butter"><b>建议年级</b>初中七至九年级（约 12–15 岁）</div>
+        <div class="card c-mint"><b>总课时</b>12 课 × 90–120 分钟</div>
+        <div class="card c-lav"><b>方法</b>FBI：Find → Breakdown → Implement</div>
+        <div class="card c-sky"><b>第 12 课</b>可演示项目 + 伦理声明</div>
+      </div>
+    </div>
+    <figure class="img-placeholder t-coral" style="min-height:420px">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="kid floaty" style="left:4%;bottom:6%"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m up"></i><i class="body c-sk m"></i></div><div class="magnifier floaty d2" style="left:30%;bottom:40%"></div><div class="paper checklist" style="left:40%;bottom:8%;width:30%;height:58%;transform:rotate(-3deg)"><b style="font-size:14px;color:#6D4C41">标准清单</b><div class="ln m"><span class="tick"></span></div><div class="ln c"><span class="tick"></span></div><div class="ln"></div><div class="ln s"></div></div><div class="robot floaty d3" style="right:2%;bottom:6%"><i class="ant"></i><i class="ear l c-la m"></i><i class="ear r c-la m"></i><i class="head c-mi m"></i><i class="face"></i><i class="eye l"></i><i class="eye r"></i><i class="arm l c-mi m"></i><i class="arm r c-mi m"></i><i class="body c-mi m"></i><i class="belly"></i></div></div>
+      <figcaption>插画：黏土学生举着放大镜，和黏土机器人一起查看一张“标准清单”</figcaption>
+    </figure>
+  </div>
+  <p class="disclaimer">文中对 AI4K12、Alpha School Guides 的提及仅为设计参考，不构成合作、认证、授权或效果承诺；工具只按“类型”描述，不绑定任何采购产品。</p>
+</section>
+
+<!-- ============ 2 导览 ============ -->
+<section class="slide" data-title="怎么用这份课件" data-section="导览">
+  <div class="slide-head">
+    <span class="kicker sky">导览</span>
+    <h2>这份课件怎么用</h2>
+  </div>
+  <div class="grid split grow">
+    <div class="grid g2">
+      <div class="card c-butter"><h3><span class="badge butter">01</span>课程理念</h3><p>判断力优先、人在回路、FBI 学习法，以及设计参照的边界。</p></div>
+      <div class="card c-mint"><h3><span class="badge mint">02</span>课程地图</h3><p>12 课一览：每课主题 + 一句话交付物。第 1、2 课为<b>完整详案</b>。</p></div>
+      <div class="card c-coral"><h3><span class="badge">03</span>第 1 课《我的数字分身》</h3><p>目标与材料、逐分钟脚本、教师提示卡、任务句式、伦理检查点、量规、可打印工作纸。</p></div>
+      <div class="card c-lav"><h3><span class="badge lav">04</span>第 2 课《图像与声音侦探》</h3><p>同样深度的详案：对照实验、系统图、工作纸。</p></div>
+      <div class="card c-sky"><h3><span class="badge sky">05</span>第 3–12 课概览</h3><p>每课：场景、焦点、伦理钩子、交付物。</p></div>
+      <div class="card c-peach"><h3><span class="badge">06</span>收尾</h3><p>使用建议、打印说明、免责声明。</p></div>
+    </div>
+    <div class="grid" style="grid-template-rows:1fr auto">
+      <figure class="img-placeholder t-sky">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><div class="path" style="left:8%;top:6%;width:84%;height:90%"></div><div class="house c-cr m floaty d1" style="left:12%;top:58%"></div><div class="house c-bu m floaty d2" style="left:30%;top:72%"></div><div class="house c-mi m floaty d3" style="left:52%;top:74%"></div><div class="house c-la m floaty d1" style="left:72%;top:60%"></div><div class="house c-sk m floaty d2" style="left:78%;top:22%"></div><div class="house c-pe m floaty d3" style="left:56%;top:8%"></div><div class="house c-cr m floaty d1" style="left:32%;top:6%"></div><div class="house c-bu m floaty d2" style="left:12%;top:20%"></div><div class="flag" style="right:8%;top:34%"></div></div>
+        <figcaption>插画：黏土地图小路串起 12 个彩色小屋</figcaption>
+      </figure>
+      <div class="card">
+        <h3>⌨️ 翻页方式</h3>
+        <ul>
+          <li>键盘：← →、空格、PageUp / PageDown、Home / End</li>
+          <li>两侧圆形按钮或底部「上一页 / 下一页」</li>
+          <li>手机：左右滑动</li>
+          <li>按 <b>O</b> 或点「目录」打开幻灯片列表</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 课程理念 ============ -->
+<section class="slide" data-title="课程理念 · 判断力优先" data-section="课程理念">
+  <div class="slide-head">
+    <span class="kicker coral">课程理念 01</span>
+    <h2>判断力优先：先问“我要什么”，再打开工具</h2>
+  </div>
+  <div class="grid split grow">
+    <div class="grid g2">
+      <div class="card c-mint"><h3>🎯 学生真正带走的</h3>
+        <ul>
+          <li>提出自己的<b>意图</b></li>
+          <li>把任务拆成<b>可检验的标准</b></li>
+          <li><b>引导</b>模型，而不是被结果牵着走</li>
+          <li><b>验证</b>输出，并说明理由</li>
+          <li>在伦理边界内负起<b>人的责任</b></li>
+        </ul>
+      </div>
+      <div class="card c-peach"><h3>🚫 我们拒绝的两种极端</h3>
+        <ul>
+          <li>“AI 是魔法助手，一键出结果”</li>
+          <li>“禁止使用，只讲风险”</li>
+        </ul>
+        <p class="small" style="margin-top:8px">把 AI 放回它该在的位置：<b>可拆解的协作工具</b>。</p>
+      </div>
+      <div class="card c-butter" style="grid-column:1/-1"><h3>💬 课堂上最重要的一句话</h3>
+        <p class="lead">“按<b>我的标准</b>，它哪里还不够？我下一步改<b>哪一项</b>？”</p>
+        <p class="small muted">好看、流利、自信，都不等于正确。</p>
+      </div>
+    </div>
+    <figure class="img-placeholder t-mint">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="robot floaty d3" style="right:4%;bottom:6%;opacity:.92"><i class="ant"></i><i class="ear l c-la m"></i><i class="ear r c-la m"></i><i class="head c-la m"></i><i class="face"></i><i class="eye l"></i><i class="eye r"></i><i class="arm l c-la m"></i><i class="arm r c-la m"></i><i class="body c-la m"></i><i class="belly"></i></div><div class="kid floaty" style="left:6%;bottom:6%"><i class="hair c-bu m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-mi m"></i></div><div class="note floaty d2" style="left:30%;bottom:34%;width:34%;height:46%;transform:rotate(-5deg);font-size:15px">我想要……<br><span style="display:block;height:4px;background:#E0C97A;margin:8px 6px;border-radius:2px"></span><span style="display:block;height:4px;background:#E0C97A;margin:8px 6px;border-radius:2px;width:60%"></span></div></div>
+      <figcaption>插画：黏土学生先在便签上写下“我想要……”，身后的机器人才开机</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 4 人在回路 ============ -->
+<section class="slide" data-title="课程理念 · 人在回路" data-section="课程理念">
+  <div class="slide-head">
+    <span class="kicker mint">课程理念 02</span>
+    <h2>人在回路，不是人在旁观</h2>
+    <p class="lead">“用了 AI”本身不是问题。问题是：回路里有没有<b>人的标准</b>、有没有<b>验证</b>、有没有人在最终决定处<b>签字</b>。</p>
+  </div>
+  <div class="grid split grow">
+    <div class="grid g2">
+      <div class="card c-mint"><h3>✅ 有效的回路</h3>
+        <ol>
+          <li>事先写下标准与禁区</li>
+          <li>有限次数地生成</li>
+          <li>逐项对照并记录</li>
+          <li>一次只改 1–2 个变量</li>
+          <li>由人选择交付稿并说明理由</li>
+        </ol>
+      </div>
+      <div class="card c-coral"><h3>❌ 失效的回路</h3>
+        <ul>
+          <li>先刷结果，再补理由</li>
+          <li>把模型随机添加的元素当成“自己的设计”</li>
+          <li>出了问题说“是 AI 写的”</li>
+        </ul>
+      </div>
+      <div class="card c-sky" style="grid-column:1/-1"><h3>👀 感知 ≠ 判断</h3>
+        <p><b>感知</b>：模型整理像素、波形、文字的模式——它“像”什么。<br>
+        <b>判断</b>：人对照意图、情境、伦理与后果——它“该不该被采用”。<br>
+        两者之间必须留一个明确的<b>人的节点</b>：复核、选择、拒绝或改写。</p>
+      </div>
+    </div>
+    <figure class="img-placeholder t-lav">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><div class="belt floaty" style="left:12%;top:4%;width:76%;height:86%"></div><div class="kid " style="left:50%;bottom:18%;margin-left:-48px;transform:scale(.85)"><i class="hair c-la m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-bu m"></i></div><div class="btn-round c-co m floaty d2" style="left:40%;top:4%;width:56px;height:56px">复核</div><div class="btn-round c-mi m floaty d3" style="right:6%;bottom:18%;width:40px;height:40px;font-size:18px">↻</div></div>
+      <figcaption>插画：黏土传送带绕成圆圈，学生站在中间按下一个“复核”按钮</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 5 FBI ============ -->
+<section class="slide" data-title="课程理念 · FBI 学习法" data-section="课程理念">
+  <div class="slide-head">
+    <span class="kicker lav">课程理念 03</span>
+    <h2>FBI 学习法：Find → Breakdown → Implement</h2>
+    <p class="lead">三步都由<b>人</b>启动。AI 只进入 Implement 的执行层，并且必须再回到人的验证。</p>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 260px;flex:1">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="fbi">
+        <div class="card c-butter"><div class="letter coral-t">F</div><h3>Find · 发现</h3>
+          <p>问题来自真实用途：<b>给谁、在什么场合、失败会怎样</b>。禁止空泛的“用 AI 做点东西”。</p></div>
+        <div class="card c-mint"><div class="letter teal">B</div><h3>Breakdown · 拆解</h3>
+          <p>打开生成工具<b>之前</b>，写下可观察的标准与禁止项。把“酷、好看”翻译成色彩、构图、元素、测试方法。</p></div>
+        <div class="card c-lav"><div class="letter lav-t">I</div><h3>Implement · 落地</h3>
+          <p>引导模型执行，用自己的标准验收。一次只改 1–2 个变量。<b>过程记录本身就是学习证据。</b></p></div>
+      </div>
+      <div class="arrow-note">🔄 验证之后回到 Find：发现新的需求或更清楚的标准，再走一轮</div>
+    </div>
+    <figure class="img-placeholder t-coral">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="door c-bu m" style="right:10%;bottom:8%"><i class="knob"></i><b style="position:absolute;left:0;right:0;top:14px;text-align:center;font-size:13px;color:#6D4C41">判断力</b></div><div class="kid floaty" style="left:6%;bottom:6%"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-la m"></i></div><div class="key c-bu m floaty d2" style="left:34%;bottom:62%">F</div><div class="key c-mi m floaty d3" style="left:40%;bottom:42%">B</div><div class="key c-sk m floaty" style="left:36%;bottom:22%">I</div></div>
+      <figcaption>插画：黏土小侦探拿着三把钥匙 F、B、I，打开一扇“判断力”的门</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 6 设计参照 ============ -->
+<section class="slide" data-title="课程理念 · 设计参照与硬约束" data-section="课程理念">
+  <div class="slide-head">
+    <span class="kicker sky">课程理念 04</span>
+    <h2>设计参照：借鉴思路，不宣称合作</h2>
+  </div>
+  <div class="grid split grow">
+    <div class="grid g2">
+      <div class="card c-lav"><h3>🧩 AI4K12 五大理念 <span class="pill lav">谦逊的设计参考</span></h3>
+        <ul class="small">
+          <li><b>感知</b>：模型如何“看见 / 听见”，何时失败？</li>
+          <li><b>表示与推理</b>：问题被表示成什么结构？</li>
+          <li><b>学习</b>：输出从数据与反馈中来。</li>
+          <li><b>自然交互</b>：提示与约束也是交互。</li>
+          <li><b>社会影响</b>：隐私、偏见、版权、责任。</li>
+        </ul>
+        <p class="small muted" style="margin-top:6px">仅作思维底层参考，转译为课堂问题；非认证、非合作。</p>
+      </div>
+      <div class="card c-peach"><h3>🧑‍🏫 教师作为引导者 <span class="pill peach">角色参考</span></h3>
+        <p class="small">参考公开描述中“Guides（引导者）”的课堂角色设想：成人把精力放在<b>动机、高标准、及时反馈与伦理把关</b>，而不是单向演示操作步骤。</p>
+        <p class="small muted" style="margin-top:6px">仅作角色参考，不代表与 Alpha School 的合作，也不承诺相同结果。</p>
+      </div>
+      <div class="card c-butter" style="grid-column:1/-1"><h3>📌 不可让步的硬约束</h3>
+        <div class="grid g3 small">
+          <ul><li>12 节课，每节 90–120 分钟</li><li>一课一个真实场景项目</li></ul>
+          <ul><li>方法统一为 FBI</li><li>伦理检查点每课显性出现</li></ul>
+          <ul><li>第 12 课：可演示项目 + 伦理声明</li><li>工具按类型描述，由学校依政策选择</li></ul>
+        </div>
+      </div>
+    </div>
+    <figure class="img-placeholder t-sky">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="books" style="left:8%;bottom:10%"><i class="c-co m" style="height:100px"></i><i class="c-mi m" style="height:120px"></i><i class="c-bu m" style="height:90px"></i><i class="c-la m" style="height:112px;transform:rotate(8deg)"></i><i class="c-sk m" style="height:96px"></i></div><div class="compass m floaty" style="right:12%;bottom:30%"></div><div class="tag-card c-cr m" style="right:6%;bottom:8%;padding-left:22px">参考 ≠ 照搬</div></div>
+      <figcaption>插画：黏土书架旁一个小指南针，指向“参考”而不是“照搬”</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 7 课程地图 ============ -->
+<section class="slide" data-title="课程地图 · 12 课概览" data-section="课程地图">
+  <div class="slide-head" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap">
+    <span class="kicker mint">课程地图</span>
+    <h2>初中部 · 12 课一览</h2>
+    <span class="pill coral">⭐ 第 1、2 课为完整详案</span>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 230px;flex:1">
+    <table class="tbl-mint" style="font-size:15px">
+      <thead><tr><th>课次</th><th>主题</th><th>一句话交付物</th></tr></thead>
+      <tbody>
+        <tr><td class="t">01 ⭐详案</td><td><b>我的数字分身</b></td><td>原创角色 + 六项标准对照表 + 两轮提示记录</td></tr>
+        <tr><td class="t">02 ⭐详案</td><td><b>图像与声音侦探</b></td><td>对照实验记录 + “输入→模型→输出→人的判断”系统图 + 边界发现</td></tr>
+        <tr><td class="t">03</td><td>AI 辅助编剧与故事板</td><td>一页剧本结构 + 6 格故事板 + 决策说明</td></tr>
+        <tr><td class="t">04</td><td>音乐共创 · 主题曲</td><td>30–60 秒音频 + 意图说明书 + 来源记录</td></tr>
+        <tr><td class="t">05</td><td>偏见与公平 · 推荐实验</td><td>对照记录 + “公平问题在哪里”短述</td></tr>
+        <tr><td class="t">06</td><td>AI 游戏角色 · NPC 设计</td><td>角色卡 + 三条测试对话 + 失败记录</td></tr>
+        <tr><td class="t">07</td><td>动画短片分镜</td><td>分镜序列 + 一致性检查表</td></tr>
+        <tr><td class="t">08</td><td>我的学习助手</td><td>职责说明书 + 三次试用记录</td></tr>
+        <tr><td class="t">09</td><td>数据可视化艺术</td><td>图表 + 数据来源 + “图可能误导之处”</td></tr>
+        <tr><td class="t">10</td><td>校园问题小工具</td><td>可演示原型（或纸原型）+ 用户反馈三条</td></tr>
+        <tr><td class="t">11</td><td>验证与迭代</td><td>测试清单 + 改版对照 + 未解决问题</td></tr>
+        <tr><td class="t">12 🏁</td><td>完整项目路演</td><td>3–5 分钟演示 + 书面伦理边界声明</td></tr>
+      </tbody>
+    </table>
+    <figure class="img-placeholder t-mint">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><div class="path" style="left:10%;top:8%;width:80%;height:84%;transform:rotate(20deg)"></div><div class="tag-card c-co m floaty" style="left:6%;bottom:10%;padding-left:22px">起点·分身</div><div class="house c-mi m" style="left:30%;top:50%;transform:scale(.7)"></div><div class="house c-bu m" style="left:50%;top:30%;transform:scale(.7)"></div><div class="house c-la m" style="left:62%;top:56%;transform:scale(.7)"></div><div class="flag floaty d2" style="right:10%;top:6%"></div><div class="tag-card c-bu m" style="right:2%;bottom:6%;padding-left:22px">终点·路演</div></div>
+      <figcaption>插画：黏土小路从起点“分身”蜿蜒到终点“路演旗”</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 8 统一流程 ============ -->
+<section class="slide" data-title="课程地图 · 每课统一流程" data-section="课程地图">
+  <div class="slide-head">
+    <span class="kicker lav">课程地图 · 统一流程</span>
+    <h2>每课同一条“河床”，内容可以不同</h2>
+  </div>
+  <div class="flow">
+    <div class="card c-butter"><h3><span class="badge butter">1</span>场景导入</h3><p class="small">用反例或冲突案例激活判断。</p><span class="pill butter">8–12 分钟</span></div>
+    <div class="card c-mint"><h3><span class="badge mint">2</span>FBI 拆解 + 伦理</h3><p class="small">意图、可观察标准、本课禁区。</p><span class="pill mint">12–20 分钟</span></div>
+    <div class="card c-sky"><h3><span class="badge sky">3</span>AI 协作实践</h3><p class="small">提示 / 探测记录、中间输出。</p><span class="pill sky">30–45 分钟</span></div>
+    <div class="card c-lav"><h3><span class="badge lav">4</span>验证与迭代</h3><p class="small">对照表、改了什么、为何改。</p><span class="pill lav">15–25 分钟</span></div>
+    <div class="card c-coral"><h3><span class="badge">5</span>分享与反思</h3><p class="small">口头说明 + 伦理签署 + 反思句。</p><span class="pill coral">12–20 分钟</span></div>
+  </div>
+  <div class="grid split grow">
+    <div class="grid g2">
+      <div class="card"><h3>⏱️ 90 分钟版</h3><p class="small">压缩实践与分享，仍须完成<b>至少两轮</b>对照，伦理检查与验证不可删。</p></div>
+      <div class="card"><h3>⏱️ 120 分钟版</h3><p class="small">增加第三轮迭代，分享更接近<b>路演式</b>陈述与问答。</p></div>
+    </div>
+    <figure class="img-placeholder wide t-lav">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><div class="clay m" style="left:-5%;right:-5%;bottom:18%;height:34%;border-radius:50%;background:linear-gradient(90deg,#81D4FA,#B3E5FC,#81D4FA);transform:rotate(-4deg)"></div><div class="clay m" style="left:4%;bottom:30%;width:22%;height:34%;border-radius:50% 50% 0 0;border:10px solid #FF8A80;border-bottom:0;background:transparent;box-shadow:none"></div><div class="clay m" style="left:23%;bottom:32%;width:22%;height:34%;border-radius:50% 50% 0 0;border:10px solid #FFE082;border-bottom:0;background:transparent;box-shadow:none"></div><div class="clay m" style="left:42%;bottom:34%;width:22%;height:34%;border-radius:50% 50% 0 0;border:10px solid #80CBC4;border-bottom:0;background:transparent;box-shadow:none"></div><div class="clay m" style="left:61%;bottom:36%;width:22%;height:34%;border-radius:50% 50% 0 0;border:10px solid #B39DDB;border-bottom:0;background:transparent;box-shadow:none"></div><div class="clay m" style="left:80%;bottom:38%;width:22%;height:34%;border-radius:50% 50% 0 0;border:10px solid #FFAB91;border-bottom:0;background:transparent;box-shadow:none"></div></div>
+      <figcaption>插画：黏土小河沿同一条河床流过五种颜色的小桥</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 9 L1 开篇 ============ -->
+<section class="slide divider" data-title="第 1 课开篇 · 我的数字分身" data-section="第 1 课 · 我的数字分身">
+  <span class="kicker coral">初中部 · 第 1 课 · 完整详案 · 90–120 分钟</span>
+  <div class="big-no">01</div>
+  <h1 style="font-size:60px">我的数字分身</h1>
+  <p class="lead" style="max-width:900px">生成一个用于作品集或小组项目的<b>原创角色</b>。目标不是“最像我”或“最好看”，而是让学生亲历：<b>AI 不是魔法</b>，输出由人的意图、标准与取舍决定。</p>
+  <div class="meta-row" style="justify-content:center">
+    <div class="card c-butter"><b>场景</b>个性化头像 / 角色设计</div>
+    <div class="card c-mint"><b>方法</b>FBI 首次完整走通</div>
+    <div class="card c-lav"><b>理念</b>自然交互 · 社会影响</div>
+  </div>
+  <figure class="img-placeholder wide t-coral" style="width:min(760px,100%)">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="kid floaty" style="left:6%;bottom:8%"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-sk m"></i></div><div class="mirror floaty d2" style="right:8%;bottom:10%;width:46%;height:80%"><div class="robot" style="left:50%;bottom:6%;margin-left:-52px;transform:scale(.8);transform-origin:bottom center"><i class="ant"></i><i class="head c-la m" style="border-radius:50%"></i><i class="face"></i><i class="eye l"></i><i class="eye r"></i><i class="body c-bu m"></i></div></div><div class="star floaty d3" style="right:4%;top:6%"></div></div>
+    <figcaption>插画：黏土学生站在一面圆镜子前，镜中是一个黏土风格的原创角色，而不是本人照片</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 10 L1 学情与目标 ============ -->
+<section class="slide" data-title="第 1 课 · 学情、时长与目标" data-section="第 1 课 · 我的数字分身">
+  <div class="slide-head" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap">
+    <span class="kicker coral">第 1 课 · 学情与目标</span>
+    <h2>我的数字分身：学情、时长与三维目标</h2>
+  </div>
+  <div class="grid split grow">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="grid g3">
+        <div class="card c-butter"><h3>👧 学情预设</h3><p class="small">多数学生用过或见过“一键生成头像”；容易把“好看”当“好”；在意外貌评价；对隐私与肖像边界意识不一。开课先摸底：<b>“我觉得 AI 是 / 不是魔法，因为______。”</b></p></div>
+        <div class="card c-sky"><h3>⏱️ 时长</h3><p class="small"><b>90–120 分钟</b>。主脚本按约 110 分钟编写，另留约 10 分钟缓冲（登录延误或深度互评）。</p></div>
+        <div class="card c-lav"><h3>👥 分组</h3><p class="small">个人创作为主；对照与互评采用<b>两人一组</b>。互评只评“是否符合作者自己的标准”。</p></div>
+      </div>
+      <div class="grid g3 grow">
+        <div class="card c-mint"><h3>🧠 知识</h3><ul class="small">
+          <li>能用自己的话说明：生成式图像工具根据<b>提示与训练数据</b>产生输出，并非读心或魔法。</li>
+          <li>能说出 FBI 三步各自要完成什么。</li></ul></div>
+        <div class="card c-peach"><h3>🛠️ 技能</h3><ul class="small">
+          <li>把模糊想法拆成<b>六项可观察标准</b>（用途、气质、色彩、姿态、必须/禁止元素、验收方式）。</li>
+          <li>完成至少两轮“提示—对照—改写”。</li></ul></div>
+        <div class="card c-coral"><h3>💛 态度</h3><ul class="small">
+          <li>对“好看即正确”保持怀疑。</li>
+          <li>区分哪些决定是自己的、哪些是模型添加的。</li>
+          <li>尊重肖像与隐私，拒绝用他人面容当素材。</li></ul></div>
+      </div>
+    </div>
+    <figure class="img-placeholder t-mint">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><div class="clay m" style="left:6%;top:8%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#FFE082 0 22%,#FF8A80 23% 42%,#fff 43% 62%,#80CBC4 63% 100%)"></div><b style="position:absolute;left:6%;top:8%;width:120px;height:120px;display:grid;place-items:center;color:#5D4037;font-size:15px">标准</b><div class="pencil c-bu m" style="left:34%;top:2%"></div><div class="tag-card c-sk m floaty" style="right:6%;top:6%;padding-left:22px">知识</div><div class="tag-card c-mi m floaty d2" style="right:12%;top:38%;padding-left:22px">技能</div><div class="tag-card c-pe m floaty d3" style="right:4%;bottom:8%;padding-left:22px">态度</div></div>
+      <figcaption>插画：黏土飞镖靶心写着“标准”，旁边三张小卡片写着知识、技能、态度</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 11 L1 材料 ============ -->
+<section class="slide" data-title="第 1 课 · 材料清单" data-section="第 1 课 · 我的数字分身">
+  <div class="slide-head">
+    <span class="kicker coral">第 1 课 · 材料清单</span>
+    <h2>上课要用的东西（只写工具类型）</h2>
+  </div>
+  <div class="grid g3 grow">
+    <div class="card c-sky"><h3>💻 设备与网络</h3><ul class="small">
+      <li>教师机 + 投影或屏幕共享</li>
+      <li>学生笔记本或平板，校园网络</li>
+      <li>可见的计时器</li></ul></div>
+    <div class="card c-mint"><h3>🎨 生成工具（类型）</h3><ul class="small">
+      <li>一类<b>文生图</b>或图像编辑工具</li>
+      <li>使用学校既有账号，或由教师统一演示</li>
+      <li>无法登录时：教师提前生成的离线示例包</li></ul></div>
+    <div class="card c-butter"><h3>📄 纸笔与文档</h3><ul class="small">
+      <li>本课学生工作纸（本课件后附，可打印）</li>
+      <li>伦理检查清单</li>
+      <li>可选：许可参考图或学生自绘草图</li>
+      <li>保存提示原文与输出的文件夹 / 文档</li></ul></div>
+    <div class="card c-lav"><h3>🖼️ 教师预生成示例</h3><ul class="small">
+      <li>同一提示 → 不同结果的 2–3 张图</li>
+      <li>一张“像某同学、其实并非该同学”的角色（教师自行生成）</li>
+      <li>一个糟糕提示：“做一个很酷的我”</li></ul></div>
+    <div class="card c-coral"><h3>🚫 准备时不要做</h3><ul class="small">
+      <li>不收集学生证件照作“变脸”示范</li>
+      <li>不要求模仿在世明星的可识别形象</li>
+      <li>不把某商业工具写成“本校指定平台”</li></ul></div>
+    <figure class="img-placeholder t-lav">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="bag c-pe m" style="left:50%;bottom:6%;margin-left:-55px"><i class="pocket"></i></div><div class="paper" style="left:16%;bottom:40%;width:26%;height:50%;transform:rotate(-12deg)"><div class="ln c"></div><div class="ln"></div><div class="ln s"></div></div><div class="screen floaty d2" style="left:40%;bottom:52%;width:26%;height:40%"></div><div class="note floaty d3" style="right:12%;bottom:44%;width:22%;height:34%;transform:rotate(10deg)">便签</div></div>
+      <figcaption>插画：打开的黏土书包里装着平板、便签和工作纸</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 12 L1 脚本上 ============ -->
+<section class="slide" data-title="第 1 课 · 逐分钟脚本（上）" data-section="第 1 课 · 我的数字分身">
+  <div class="slide-head" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap">
+    <span class="kicker coral">第 1 课 · 逐分钟脚本 1/2</span>
+    <h2>开场动机 → Find → Breakdown → 第一轮生成</h2>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 220px;flex:1">
+    <table>
+      <thead><tr><th>时间</th><th>阶段</th><th>教师做什么（含话术）</th><th>学生做什么</th></tr></thead>
+      <tbody>
+        <tr><td class="t">0–8</td><td><b>开场动机</b></td><td>出示：同一提示的不同结果；一张“像某同学但并非该同学”的角色。<br>追问：<i>“这是谁的决定？模型认识这个人吗？”</i></td><td>口头回应。写下：<i>我觉得 AI 是 / 不是魔法，因为______。</i></td></tr>
+        <tr><td class="t">8–15</td><td><b>Find · 发现</b></td><td>引导找真实用途：<i>“这个分身要出现在哪里？给谁看？它要替你说什么？”</i></td><td>写明分身用途、服务对象、不想传达的东西。</td></tr>
+        <tr><td class="t">15–22</td><td><b>Breakdown · 拆解 + 伦理</b></td><td>示范糟糕提示对照有标准的提示。明确禁区：不上传他人照片、不用同学正脸；角色是创作而非身份伪造。</td><td>写下<b>六项可观察标准</b>。朗读本课伦理禁区。</td></tr>
+        <tr><td class="t">22–40</td><td><b>Implement · 第一轮</b></td><td>巡视只问标准，不代写审美。发现上传自拍或填写明星姓名，立即叫停并转向<b>描述特征</b>。</td><td>按标准写第一轮提示，生成 2–4 个变体，贴入工作纸。</td></tr>
+        <tr><td class="t">40–55</td><td><b>对照</b></td><td>全班暂停，示范如何标记“模型擅自添加的元素”。</td><td>逐项对照六项标准打 ✓ / ✗，注明模型自己加入了什么。</td></tr>
+      </tbody>
+    </table>
+    <figure class="img-placeholder t-sky">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="kid floaty" style="left:2%;bottom:6%;transform:scale(.9)"><i class="hair c-la m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m up"></i><i class="body c-mi m"></i></div><div class="clock floaty d2" style="left:28%;bottom:44%"><i class="knob"></i></div><div class="thumb c-bu m" style="right:22%;bottom:12%;width:22%;height:44%;transform:rotate(-6deg)"></div><div class="thumb c-sk m" style="right:4%;bottom:16%;width:22%;height:44%;transform:rotate(6deg)"></div><div class="kid " style="right:8%;bottom:2%;transform:scale(.55)"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-pe m"></i></div></div>
+      <figcaption>插画：黏土老师举着大号计时器，学生在桌前比较两张角色图</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 13 L1 脚本下 ============ -->
+<section class="slide" data-title="第 1 课 · 逐分钟脚本（下）" data-section="第 1 课 · 我的数字分身">
+  <div class="slide-head" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap">
+    <span class="kicker coral">第 1 课 · 逐分钟脚本 2/2</span>
+    <h2>迭代 → 伦理检查点 → 分享与量规 → 反思</h2>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 220px;flex:1">
+    <table>
+      <thead><tr><th>时间</th><th>阶段</th><th>教师做什么</th><th>学生做什么</th></tr></thead>
+      <tbody>
+        <tr><td class="t">55–75</td><td><b>验证与迭代</b></td><td>组织同伴互评：只评“是否符合作者自己的标准”，禁止评“好不好看”。提醒一次只改 1–2 个变量。</td><td>改写提示，完成至少第二轮。选一张交付稿，写三句：<b>意图、我改了什么、为何选这一张</b>。</td></tr>
+        <tr><td class="t">75–80</td><td><b>伦理检查点</b></td><td>逐条过伦理清单（隐私、身份、版权、安全、判断权），请学生自查交付稿。</td><td>自查并在伦理栏打勾。</td></tr>
+        <tr><td class="t">80–98</td><td><b>分享 + 伦理复盘</b></td><td>抽取 4–6 人，每人约 1 分钟。讨论：<i>“若把分身发到社交平台，可能出现什么问题？谁负责？”</i>对照量规给出口头反馈。</td><td>按结构分享：意图—标准—关键迭代—仍不满意之处。签署伦理栏。</td></tr>
+        <tr><td class="t">98–110</td><td><b>反思与收束</b></td><td>出示反思句，预告第 2 课追查模型如何“看见”。检查保存：提示原文、输出、决策记录齐全。</td><td>书面回应反思。整理过程文件，交工作纸。</td></tr>
+      </tbody>
+    </table>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <figure class="img-placeholder t-lav grow">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="kid floaty" style="left:2%;bottom:4%;transform:scale(.85)"><i class="hair c-bu m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-co m"></i></div><div class="screen floaty d2" style="left:30%;bottom:22%;width:40%;height:62%;padding:10px"><div style="font-size:12px;font-weight:900;color:#6A4FB3">提示词</div><div style="height:5px;background:#D1C4E9;border-radius:3px;margin:8px 0"></div><div style="height:5px;background:#FFAB91;border-radius:3px;margin:8px 0;width:70%"></div><div style="height:5px;background:#80CBC4;border-radius:3px;margin:8px 0;width:85%"></div></div><div class="robot floaty d3" style="right:0%;bottom:4%;transform:scale(.85)"><i class="ant"></i><i class="ear l c-la m"></i><i class="ear r c-la m"></i><i class="head c-mi m"></i><i class="face"></i><i class="eye l"></i><i class="eye r"></i><i class="arm l c-mi m"></i><i class="arm r c-mi m"></i><i class="body c-mi m"></i><i class="belly"></i></div></div>
+        <figcaption>插画：学生和黏土机器人一起改提示词</figcaption>
+      </figure>
+      <div class="callout small">缓冲时间用于登录延误或深度互评，不可用来“再多生成几张玩玩”而不做对照。</div>
+    </div>
+  </div>
+  <p class="small muted">90 分钟版：实践压缩为两轮，分享改为 3 组。120 分钟版：增加第三轮与更从容的互评。</p>
+</section>
+
+<!-- ============ 14 L1 教师提示卡 ============ -->
+<section class="slide" data-title="第 1 课 · 教师提示卡" data-section="第 1 课 · 我的数字分身">
+  <div class="slide-head">
+    <span class="kicker coral">第 1 课 · 教师提示卡</span>
+    <h2>高标准，高支持：教师在这一课的位置</h2>
+  </div>
+  <div class="grid split grow">
+    <div class="grid g2">
+      <div class="card c-butter"><h3>🔥 动机话术</h3>
+        <ul class="small">
+          <li><i>“你在意自己看起来怎样——那就把这个角色‘定义’出来，而不是交给滤镜。”</i></li>
+          <li><i>“如果这个分身要放进你的作品集，它应该替你说什么？”</i></li>
+          <li>把外貌比较的动能，导向“我如何定义这个角色、它服务于什么”。</li>
+        </ul></div>
+      <div class="card c-coral"><h3>📏 高标准长什么样</h3>
+        <ul class="small">
+          <li>“酷、好看、有气质”一律退回重写。</li>
+          <li>标准必须可观察：色彩限定、构图、必须 / 禁止元素、用途。</li>
+          <li>教师给句式，<b>但不代写意图</b>。</li>
+        </ul></div>
+      <div class="card c-mint"><h3>🤝 高支持长什么样</h3>
+        <ul class="small">
+          <li>先示范一轮完整 FBI。</li>
+          <li>提供六项标准模板与示例提示。</li>
+          <li>语言或登录有困难的学生：允许先完成两轮、先口头说明再补写。</li>
+        </ul></div>
+      <div class="card c-lav"><h3>⚠️ 常见坑（出现即干预）</h3>
+        <ul class="small">
+          <li>上传自拍或同学照片；提示全是明星名字</li>
+          <li>刷到“好看”就停，不做对照</li>
+          <li>把模型随机添加的配饰 / 背景当成自己的设计</li>
+          <li>嘲笑他人审美；用角色戏仿、嘲弄真实同学</li>
+        </ul></div>
+      <div class="card c-sky" style="grid-column:1/-1"><h3>🪜 差异化</h3>
+        <p class="small"><b>支持：</b>标准模板 + 示例提示，只完成两轮，可口头先说再写。　　<b>延伸：</b>同一意图做三套风格系统；或为分身写简短角色设定，并指出哪些设定模型无法可靠遵守。</p></div>
+    </div>
+    <figure class="img-placeholder t-coral">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="ladder" style="left:36%;bottom:4%"><i style="top:14%"></i><i style="top:36%"></i><i style="top:58%"></i><i style="top:80%"></i></div><div class="kid " style="left:4%;bottom:4%;transform:scale(.85)"><i class="hair c-la m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-sk m"></i></div><div class="kid floaty" style="left:34%;bottom:30%;transform:scale(.7)"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m up"></i><i class="body c-bu m"></i></div><div class="star floaty d2" style="right:18%;top:2%"></div><div class="tag-card c-bu m" style="right:4%;top:30%;padding-left:22px">标准</div></div>
+      <figcaption>插画：黏土老师扶着梯子，学生向上够一张高处的“标准”星星</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 15 L1 任务与句式 ============ -->
+<section class="slide" data-title="第 1 课 · 学生任务与句式支架" data-section="第 1 课 · 我的数字分身">
+  <div class="slide-head">
+    <span class="kicker coral">第 1 课 · 学生任务</span>
+    <h2>学生要完成的事，以及可以开口的句子</h2>
+  </div>
+  <div class="grid" style="grid-template-columns:0.8fr 1.2fr 230px;flex:1">
+    <div class="card c-butter"><h3>📋 任务清单</h3>
+      <ol class="small">
+        <li>写明分身用途与不想传达的东西</li>
+        <li>列出六项可观察标准</li>
+        <li>保存至少两轮提示原文与对应输出</li>
+        <li>对照表：满足 / 未满足 / 模型擅自加入</li>
+        <li>选定交付稿，写三句决策说明</li>
+        <li>完成伦理签署与反思句</li>
+      </ol>
+      <div class="callout small" style="margin-top:10px"><b>提示结构</b>（供改写，不是填空交卷）：<br>［主体与气质］+［姿态 / 构图］+［色彩与光］+［媒介或风格特征］+［禁止项］<br>风格用特征描述，避免“变成某真人”。</div>
+    </div>
+    <div class="card c-lav"><h3>🗣️ 句式支架</h3>
+      <div class="stem"><b>意图：</b>我的分身将用于______，所以它需要传达______，而不是______。</div>
+      <div class="stem"><b>标准：</b>必须包含______；禁止出现______；风格接近______（写特征）。</div>
+      <div class="stem"><b>迭代：</b>上一轮在______上不符合标准，因此我把______改成______，保持______不变。</div>
+      <div class="stem"><b>验证：</b>六项里已满足______；仍不足______；模型擅自加入了______，我的决定是保留 / 删除，因为______。</div>
+      <div class="stem"><b>互评：</b>按照你的第__项标准，我觉得这张图______；你可以试试______。</div>
+    </div>
+    <figure class="img-placeholder t-mint">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="blocks" style="left:6%;bottom:8%"><i class="c-co m"></i><i class="c-bu m" style="height:44px"></i><i class="c-mi m"></i><i class="c-la m" style="height:50px"></i></div><div class="bubble c-bu m floaty" style="right:6%;top:6%;width:56%;height:70%;border-radius:46% 54% 50% 50%/55% 55% 45% 45%">句式支架<br>我的意图是……</div></div>
+      <figcaption>插画：黏土积木一块块拼成一个对话气泡</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 16 L1 伦理 ============ -->
+<section class="slide" data-title="第 1 课 · 伦理检查点" data-section="第 1 课 · 我的数字分身">
+  <div class="slide-head">
+    <span class="kicker coral">第 1 课 · 伦理检查点</span>
+    <h2>生成之前说清楚，交付之前再签字</h2>
+  </div>
+  <div class="grid split grow">
+    <div class="grid" style="grid-template-columns:repeat(5,1fr)">
+      <div class="card c-sky"><h3>🔒 隐私</h3><p class="small">不上传、不生成可识别的真人面容，尤其是同学与教职工。</p></div>
+      <div class="card c-peach"><h3>🪪 身份</h3><p class="small">分身是<b>创作角色</b>，不可用于冒充任何真人。</p></div>
+      <div class="card c-butter"><h3>©️ 版权</h3><p class="small">可描述风格特征，不要求复制受保护角色或在世作者的标志性形象。</p></div>
+      <div class="card c-coral"><h3>🛡️ 安全</h3><p class="small">不生成攻击性、色情或羞辱性形象。</p></div>
+      <div class="card c-mint"><h3>✍️ 判断权</h3><p class="small">交付稿必须由学生选择并说明理由。</p></div>
+      <div class="card" style="grid-column:1/-1"><h3>💬 伦理讨论题（分享环节）</h3>
+        <ul class="small">
+          <li>如果有人用 AI 生成了一个“很像你”的角色并发到网上，你会有什么感受？</li>
+          <li>如果把分身发到社交平台，谁应该为它可能造成的误解负责？</li>
+          <li>“征得同意”在这里具体意味着什么？</li>
+        </ul></div>
+    </div>
+    <figure class="img-placeholder t-sky">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="shield c-sk m floaty" style="left:50%;bottom:10%;margin-left:-45px"><i class="tick"></i></div><div class="btn-round c-co m floaty d1" style="left:8%;top:10%;width:34px;height:34px">✓</div><div class="btn-round c-bu m floaty d2" style="right:8%;top:8%;width:34px;height:34px">✓</div><div class="btn-round c-mi m floaty d3" style="left:4%;bottom:16%;width:34px;height:34px">✓</div><div class="btn-round c-la m floaty d1" style="right:6%;bottom:14%;width:34px;height:34px">✓</div><div class="btn-round c-pe m floaty d2" style="left:40%;top:0;width:34px;height:34px">✓</div></div>
+      <figcaption>插画：黏土小盾牌上贴着五个彩色对勾贴纸</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 17 L1 量规 ============ -->
+<section class="slide" data-title="第 1 课 · 证据与四级量规" data-section="第 1 课 · 我的数字分身">
+  <div class="slide-head">
+    <span class="kicker coral">第 1 课 · 评价</span>
+    <h2>怎样知道这一课真正发生了学习</h2>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 230px;flex:1">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card c-butter" style="padding:12px 18px"><b>📦 最小证据包：</b>六项标准 · 至少两轮提示原文与输出 · 对照表 · 三句决策说明 · 伦理签署 · 反思句</div>
+      <table class="tbl-lav" style="font-size:15px">
+        <thead><tr><th>维度</th><th>1 起步</th><th>2 发展</th><th>3 达标</th><th>4 优秀</th></tr></thead>
+        <tbody>
+          <tr><td class="t">意图与标准</td><td>只有“好看”一类形容词</td><td>有用途，标准仍含糊</td><td>六项中至少四项可观察</td><td>标准完整，且与用途一致</td></tr>
+          <tr><td class="t">迭代与验证</td><td>只生成一次，无对照</td><td>有第二轮，但改动无针对</td><td>对照标准改 1–2 个变量并记录</td><td>能说明模型添加物及其取舍</td></tr>
+          <tr><td class="t">伦理合规</td><td>触及禁区且未纠正</td><td>经提醒后纠正</td><td>全程遵守并完成签署</td><td>能向同伴解释禁区理由</td></tr>
+          <tr><td class="t">反思</td><td>空白或复述口号</td><td>提到一点感受</td><td>回应“若无标准，模型会如何简化我”</td><td>指出人不可被替代的决定</td></tr>
+        </tbody>
+      </table>
+      <div class="callout small"><b>收束反思：</b>如果没有你写下的标准，模型最可能把“你”简化成什么？哪些决定是模型无法替代的？</div>
+    </div>
+    <figure class="img-placeholder t-lav">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><div class="steps3" style="left:8%"><i class="c-sk m" style="height:40px"></i><i class="c-mi m" style="height:70px"></i><i class="c-bu m" style="height:100px"></i><i class="c-co m" style="height:130px"></i></div><div class="star floaty" style="right:12%;top:2%"></div><b style="position:absolute;left:9%;bottom:2%;font-size:12px;color:#6D4C41">起步</b><b style="position:absolute;right:8%;bottom:2%;font-size:12px;color:#6D4C41">优秀</b></div>
+      <figcaption>插画：四级黏土台阶，最高一级放着一颗星星</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 18 L1 工作纸 1 ============ -->
+<section class="slide worksheet" data-title="第 1 课 · 学生工作纸 A（FBI 与标准）" data-section="第 1 课 · 可打印工作纸">
+  <div class="slide-head" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap">
+    <span class="kicker coral">第 1 课 · 可打印学生工作纸 A</span>
+    <span class="print-tip">🖨️ 打印：选 A4 · 缩放 100% · 不勾选“缩小以适应页面”；默认只打印工作纸页</span>
+  </div>
+  <div class="sheet-wrap">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><div class="small muted" style="font-weight:800">初中部 · AI 通识课程 · 第 1 课</div><h3>《我的数字分身》学生工作纸 A · FBI 与六项标准</h3></div>
+        <div class="sheet-meta"><span>姓名 <i class="line"></i></span><span>班级 <i class="line" style="min-width:80px"></i></span><span>日期 <i class="line" style="min-width:80px"></i></span></div>
+      </div>
+      <div class="wbox"><h4><span class="tag">导入</span>我觉得 AI 是 / 不是魔法，因为</h4><div class="wl"></div></div>
+      <div class="wgrid wg2">
+        <div class="wbox"><h4><span class="tag">F · Find</span>我的分身用在哪里？</h4>
+          <p class="small">用途 / 场合：</p><div class="wl sm"></div>
+          <p class="small">给谁看：</p><div class="wl sm"></div>
+          <p class="small">我<b>不想</b>让它传达的东西：</p><div class="wl sm"></div></div>
+        <div class="wbox"><h4><span class="tag">B · Breakdown</span>意图句</h4>
+          <p class="small">我的分身将用于______，所以它需要传达______，而不是______。</p>
+          <div class="wl sm"></div><div class="wl sm"></div><div class="wl sm"></div></div>
+      </div>
+      <div class="wbox">
+        <h4><span class="tag">B · Breakdown</span>六项可观察标准（打开工具之前写好）</h4>
+        <table class="wt">
+          <thead><tr><th style="width:40px">#</th><th style="width:150px">标准项</th><th>我的标准（写得能“看见”）</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>用途</td><td></td></tr>
+            <tr><td>2</td><td>气质</td><td></td></tr>
+            <tr><td>3</td><td>色彩</td><td></td></tr>
+            <tr><td>4</td><td>姿态 / 构图</td><td></td></tr>
+            <tr><td>5</td><td>必须出现 / 禁止出现的元素</td><td></td></tr>
+            <tr><td>6</td><td>验收方式（我怎么判断做到了）</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="wbox"><h4><span class="tag">伦理</span>本课禁区（朗读后打勾）</h4>
+        <p class="small"><span class="check"></span>不上传他人照片　<span class="check"></span>不使用同学正脸　<span class="check"></span>不写明星 / 真人姓名　<span class="check"></span>角色是创作，不用于冒充</p></div>
+    </div>
+    <div class="side-illus grid" style="grid-template-rows:1fr auto">
+      <figure class="img-placeholder t-coral">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="kid floaty" style="left:2%;bottom:6%;transform:scale(.85)"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-mi m"></i></div><div class="paper" style="left:34%;bottom:8%;width:56%;height:70%;transform:rotate(-3deg)"><b style="font-size:12px;color:#6D4C41">FBI 工作纸</b><div class="ln m"></div><div class="ln"></div><div class="ln c"></div><div class="ln s"></div></div><div class="pencil c-bu m" style="right:6%;top:0%"></div></div>
+        <figcaption>插画：黏土学生趴在桌上填写一张彩色工作纸</figcaption>
+      </figure>
+      <div class="card small"><b>教师用法：</b>A 页在第 0–22 分钟完成；六项标准未写完，不开工具。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 19 L1 工作纸 2 ============ -->
+<section class="slide worksheet" data-title="第 1 课 · 学生工作纸 B（提示词、伦理与反思）" data-section="第 1 课 · 可打印工作纸">
+  <div class="slide-head" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap">
+    <span class="kicker coral">第 1 课 · 可打印学生工作纸 B</span>
+    <span class="print-tip">🖨️ 打印：A4 · 100% · 不缩小</span>
+  </div>
+  <div class="sheet-wrap">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><div class="small muted" style="font-weight:800">初中部 · AI 通识课程 · 第 1 课</div><h3>《我的数字分身》学生工作纸 B · 提示词记录、对照与反思</h3></div>
+        <div class="sheet-meta"><span>姓名 <i class="line"></i></span><span>班级 <i class="line" style="min-width:80px"></i></span></div>
+      </div>
+      <div class="wbox">
+        <h4><span class="tag">I · Implement</span>提示词记录（抄原文，不改写）</h4>
+        <table class="wt">
+          <thead><tr><th style="width:70px">轮次</th><th>提示词原文</th><th style="width:150px">输出简述 / 贴图位置</th><th style="width:150px">我改了什么（1–2 个变量）</th></tr></thead>
+          <tbody>
+            <tr><td>第 1 轮</td><td></td><td></td><td>—</td></tr>
+            <tr><td>第 2 轮</td><td></td><td></td><td></td></tr>
+            <tr><td>第 3 轮（可选）</td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="wbox">
+        <h4><span class="tag">对照</span>六项标准对照表</h4>
+        <table class="wt">
+          <thead><tr><th style="width:40px">#</th><th>标准项</th><th style="width:90px">第 1 轮 ✓/✗</th><th style="width:90px">第 2 轮 ✓/✗</th><th>模型擅自加入了什么？保留 / 删除？</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>用途</td><td></td><td></td><td></td></tr>
+            <tr><td>2</td><td>气质</td><td></td><td></td><td></td></tr>
+            <tr><td>3</td><td>色彩</td><td></td><td></td><td></td></tr>
+            <tr><td>4</td><td>姿态 / 构图</td><td></td><td></td><td></td></tr>
+            <tr><td>5</td><td>必须 / 禁止元素</td><td></td><td></td><td></td></tr>
+            <tr><td>6</td><td>验收方式</td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="wgrid wg2">
+        <div class="wbox"><h4><span class="tag">决策</span>我选的交付稿（三句）</h4>
+          <p class="small">① 我的意图是：</p><div class="wl sm"></div>
+          <p class="small">② 我改了：</p><div class="wl sm"></div>
+          <p class="small">③ 我选这一张，因为：</p><div class="wl sm"></div></div>
+        <div class="wbox"><h4><span class="tag">伦理签字</span>我确认</h4>
+          <p class="small"><span class="check"></span>没有上传或生成可识别的真人面容<br>
+          <span class="check"></span>没有冒充任何真人<br>
+          <span class="check"></span>没有复制受保护角色 / 在世作者的标志形象<br>
+          <span class="check"></span>交付稿由我自己选择</p>
+          <div class="sign"><span>学生签名 <i class="line" style="min-width:90px"></i></span><span>同伴见证 <i class="line" style="min-width:90px"></i></span></div></div>
+      </div>
+      <div class="wbox"><h4><span class="tag">反思</span>如果没有你写下的标准，模型最可能把“你”简化成什么？哪些决定是模型无法替代的？</h4>
+        <div class="wl"></div><div class="wl"></div></div>
+    </div>
+    <div class="side-illus grid" style="grid-template-rows:1fr auto">
+      <figure class="img-placeholder t-lav">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="folder c-bu m" style="left:50%;bottom:8%;margin-left:-60px;width:70%;height:60%"></div><div class="paper" style="left:18%;bottom:34%;width:24%;height:52%;transform:rotate(-8deg)"><div class="ln c"></div><div class="ln"></div></div><div class="paper" style="left:40%;bottom:40%;width:24%;height:52%"><div class="ln m"></div><div class="ln"></div></div><div class="thumb c-la m ok floaty" style="right:10%;bottom:40%;width:22%;height:46%;transform:rotate(8deg)"></div></div>
+        <figcaption>插画：黏土文件夹里装着几轮提示词卡片和一张交付稿</figcaption>
+      </figure>
+      <div class="card small"><b>教师用法：</b>B 页对应 22–110 分钟；收课时检查三样是否齐全：提示原文、输出、决策记录。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 20 L2 开篇 ============ -->
+<section class="slide divider" data-title="第 2 课开篇 · 图像与声音侦探" data-section="第 2 课 · 图像与声音侦探">
+  <span class="kicker mint">初中部 · 第 2 课 · 完整详案 · 90–120 分钟</span>
+  <div class="big-no">02</div>
+  <h1 style="font-size:60px">图像与声音侦探</h1>
+  <p class="lead" style="max-width:920px">用校园艺术或安全识别任务，测试模型如何“看见”与“听见”。重点不是刷准确率，而是<b>找到边界</b>，并画出<b>“输入 → 模型 → 输出 → 人的判断”</b>的系统图。</p>
+  <div class="meta-row" style="justify-content:center">
+    <div class="card c-butter"><b>场景</b>校园艺术 / 安全识别（非监控）</div>
+    <div class="card c-mint"><b>方法</b>控制变量的对照实验</div>
+    <div class="card c-lav"><b>理念</b>感知 · 系统思维</div>
+  </div>
+  <figure class="img-placeholder wide t-mint" style="width:min(780px,100%)">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="kid floaty" style="left:2%;bottom:4%;transform:scale(.85)"><i class="hair c-la m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-bu m"></i></div><div class="magnifier floaty d2" style="left:26%;bottom:30%;transform:scale(.8)"></div><div class="tag-card c-sk m" style="left:46%;bottom:10%;padding:14px 14px 14px 24px;transform:rotate(-5deg)">艺术展<br>标签</div><div class="robot floaty d3" style="right:0%;bottom:4%;transform:scale(.8)"><i class="ant"></i><i class="ear l c-la m"></i><i class="ear r c-la m"></i><i class="head c-cr m"></i><i class="face"></i><i class="eye l"></i><i class="eye r"></i><i class="arm l c-cr m"></i><i class="arm r c-cr m"></i><i class="body c-cr m"></i><i class="belly"></i></div><b style="position:absolute;right:8%;top:4%;font-size:30px;color:#6A4FB3" class="floaty">?</b></div>
+    <figcaption>插画：黏土小侦探用放大镜观察一张校园艺术展标签，旁边一台黏土机器人露出困惑的表情</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 21 L2 目标与材料 ============ -->
+<section class="slide" data-title="第 2 课 · 学情、目标与材料" data-section="第 2 课 · 图像与声音侦探">
+  <div class="slide-head">
+    <span class="kicker mint">第 2 课 · 目标与材料</span>
+    <h2>把“它好准”改写成“它在哪里会失手”</h2>
+  </div>
+  <div class="grid split grow">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="grid g3">
+        <div class="card c-mint"><h3>🧠 知识</h3><p class="small">理解感知是传感器与模型对<b>模式的推断</b>，不是对意义的理解；同一输入在光照、角度、遮挡或噪音变化时可能失败。</p></div>
+        <div class="card c-sky"><h3>🛠️ 技能</h3><p class="small">设计对照实验：<b>一次只改变一个变量</b>并记录输出；用系统图标出输入、模型、输出与人必须介入的节点。</p></div>
+        <div class="card c-coral"><h3>💛 态度</h3><p class="small">不把模型输出当作事实；对安全类自动用途保持谨慎；<b>愿意报告失败</b>，而不是只展示成功截图。</p></div>
+      </div>
+      <div class="grid g2 grow">
+        <div class="card c-butter"><h3>🎒 材料与工具（类型）</h3><ul class="small">
+          <li>一类图像识别 / 分类工具；一类语音转写 / 声音分类工具</li>
+          <li><b>教师素材包</b>：艺术展标签、安全或导向标识（无同学正脸）、教师录制的铃声 / 广播模拟音及其含噪版本</li>
+          <li>可变条件材料：打印图、遮挡卡、不同光线位置</li>
+          <li>本课工作纸、系统图模板、计时器</li></ul></div>
+        <div class="card c-peach"><h3>✅ 成功标准（先于实验写好）</h3><ul class="small">
+          <li>事先定义何谓“识别正确”：类别正确？是否表达不确定？是否需要人复核？</li>
+          <li>禁止用“感觉挺准”代替标准。</li>
+          <li>安全相关结论一律<b>不得自动生效</b>。</li>
+          <li><b>禁止</b>使用监控画面，禁止识别同学面容或声音。</li></ul></div>
+      </div>
+    </div>
+    <figure class="img-placeholder t-sky">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><div class="clay m" style="left:4%;right:4%;bottom:6%;height:22%;border-radius:20px;background:linear-gradient(#FFE0B2,#FFCC80)"></div><div class="tag-card c-sk m floaty" style="left:10%;bottom:26%;padding:12px 14px 12px 24px;transform:rotate(-6deg)">艺术展</div><div class="sign c-mi m floaty d2" style="left:42%;bottom:28%;width:60px;height:50px">→</div><div class="bell c-bu m floaty d3" style="right:12%;bottom:30%"></div></div>
+      <figcaption>插画：桌上摆着黏土做的艺术展标签、导向标识和一个小铃铛</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 22 L2 脚本上 ============ -->
+<section class="slide" data-title="第 2 课 · 逐分钟脚本（上）" data-section="第 2 课 · 图像与声音侦探">
+  <div class="slide-head" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap">
+    <span class="kicker mint">第 2 课 · 逐分钟脚本 1/2</span>
+    <h2>导入 → FBI + 伦理 → 侦探实验</h2>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 220px;flex:1">
+    <table class="tbl-mint">
+      <thead><tr><th>时间</th><th>阶段</th><th>教师做什么（含话术）</th><th>学生做什么</th></tr></thead>
+      <tbody>
+        <tr><td class="t">0–10</td><td><b>导入 · 案件现场</b></td><td>展示一张被模型标错的校园标识或艺术作品。<br>追问：<i>“它看见了什么？它理解了吗？”</i></td><td>先在工作纸写下猜测。</td></tr>
+        <tr><td class="t">10–18</td><td><b>Find · 发现</b></td><td>把侦探任务说清：<i>“我们要找出模型在什么条件下可靠、在什么条件下失手。”</i>分组选图像线或声音线。</td><td>小组确定实验线与要测试的对象（只用教师素材包）。</td></tr>
+        <tr><td class="t">18–25</td><td><b>Breakdown + 伦理</b></td><td>带领定义“识别正确”的标准。宣读禁区：不做人脸识别、不分析监控、不采集同学声音作数据。</td><td>写下成功标准、要改变的<b>一个</b>变量（从变量菜单选）与预测。</td></tr>
+        <tr><td class="t">25–40</td><td><b>实验 · 基线</b></td><td>巡视，确认每组先做“清晰条件”的基线测试并记录输出原文。</td><td>在清晰条件下测试 2–3 次，记录：条件、输出、我的判断（正确 / 不正确）。</td></tr>
+        <tr><td class="t">40–60</td><td><b>实验 · 改变一个变量</b></td><td>提醒：<i>“只动一个旋钮。”</i>若一组同时改变多个变量，请他们回到基线重做。</td><td>逐步加重干扰（如遮挡 1/4 → 1/2，噪音逐级增加），记录从成功到失败的<b>转折点</b>。</td></tr>
+      </tbody>
+    </table>
+    <figure class="img-placeholder t-mint">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><div class="clay m" style="left:4%;right:4%;bottom:6%;height:24%;border-radius:20px;background:linear-gradient(#D7CCC8,#BCAAA4)"></div><div class="knob-dial c-co m floaty" style="left:50%;bottom:26%;margin-left:-40px"></div><div class="tag-card c-bu m floaty d2" style="left:50%;top:6%;transform:translateX(-50%);padding-left:22px">只改一个变量</div></div>
+      <figcaption>插画：黏土实验台上只有一个旋钮，标签写着“只改一个变量”</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 23 L2 脚本下 ============ -->
+<section class="slide" data-title="第 2 课 · 逐分钟脚本（下）" data-section="第 2 课 · 图像与声音侦探">
+  <div class="slide-head" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap">
+    <span class="kicker mint">第 2 课 · 逐分钟脚本 2/2</span>
+    <h2>系统图 → 伦理检查点 → 分享与量规 → 反思</h2>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 220px;flex:1">
+    <table class="tbl-mint">
+      <thead><tr><th>时间</th><th>阶段</th><th>教师做什么</th><th>学生做什么</th></tr></thead>
+      <tbody>
+        <tr><td class="t">60–78</td><td><b>验证 · 系统图</b></td><td>板书汇总失败模式（角度、反光、字体、口语、重叠声音）。示范系统图：传感器 → 预处理 → 模型 → 阈值 → <b>人的决策点</b>。</td><td>画出本组系统图，用红圈标出<b>人必须介入</b>的环节，并写一句原因。</td></tr>
+        <tr><td class="t">78–82</td><td><b>伦理检查点</b></td><td>检查：素材是否都来自教师包？是否出现个人面孔 / 声音？安全场景是否保留人的最终判断？</td><td>自查并在伦理栏打勾。</td></tr>
+        <tr><td class="t">82–100</td><td><b>分享</b></td><td>每组约 90 秒。只追问过程：<i>“边界是怎么找到的？你改的变量是哪一个？”</i>对照量规反馈。</td><td>汇报：一个边界发现 + 一条校园使用建议，如<i>“可用于艺术展标签草稿，最终必须由人确认”</i>。</td></tr>
+        <tr><td class="t">100–120</td><td><b>复盘与反思</b></td><td>讨论：<i>“若把未经验证的识别用于‘安全报警’会怎样？谁承担责任？”</i>预告第 3 课。</td><td>完成伦理签署与反思句，提交实验记录表与系统图。</td></tr>
+      </tbody>
+    </table>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <figure class="img-placeholder t-lav grow">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><div class="flowbox" style="left:4%;top:30%"><b class="c-sk m">输入</b><span>→</span><b class="c-la m">模型</b><span>→</span><b class="c-bu m">输出</b><span>→</span><b class="human c-co m">人</b></div><div class="kid floaty" style="right:6%;bottom:2%;transform:scale(.55)"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-mi m"></i></div></div>
+        <figcaption>插画：黏土积木排成“输入→模型→输出→人”的流程图，人那一块被红圈圈住</figcaption>
+      </figure>
+      <div class="callout small">90 分钟版：压缩实验与分享，仍须产出一张系统图和一个边界发现。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 24 L2 教师提示卡 ============ -->
+<section class="slide" data-title="第 2 课 · 教师提示卡" data-section="第 2 课 · 图像与声音侦探">
+  <div class="slide-head">
+    <span class="kicker mint">第 2 课 · 教师提示卡</span>
+    <h2>发现边界，比展示“它真准”更有价值</h2>
+  </div>
+  <div class="grid split grow">
+    <div class="grid g2">
+      <div class="card c-butter"><h3>🔥 动机话术</h3><ul class="small">
+        <li><i>“今天你们是侦探，破案的证据是——它什么时候出错。”</i></li>
+        <li><i>“找到一个失败条件，比晒一张成功截图更厉害。”</i></li>
+        <li>用侦探叙事，让找到失败条件成为成就。</li></ul></div>
+      <div class="card c-coral"><h3>📏 高标准</h3><ul class="small">
+        <li>必须控制变量，写下失败条件。</li>
+        <li>禁止只演示成功。</li>
+        <li>“挺准的”要改写成：在什么条件下、几次中几次正确。</li></ul></div>
+      <div class="card c-mint"><h3>🤝 高支持</h3><ul class="small">
+        <li>提供<b>变量菜单</b>：光照、角度、遮挡、距离、噪音、语速。</li>
+        <li>提供现成系统图空格（四个框 + 箭头）。</li>
+        <li>支持组可只做一条实验线。</li></ul></div>
+      <div class="card c-lav"><h3>⚠️ 常见坑</h3><ul class="small">
+        <li>用同学的脸或声音做测试</li>
+        <li>把一次成功当成普遍真理</li>
+        <li>测试图就是示范图原件</li>
+        <li>把安全场景浪漫化；一次改变多个变量导致无法解释</li></ul></div>
+      <div class="card c-sky" style="grid-column:1/-1"><h3>🪜 差异化</h3>
+        <p class="small"><b>支持：</b>只做图像线，使用教师给的变量清单与句式。　　<b>延伸：</b>比较两类工具在同一干扰下的表现，或起草一页“人机分工协议”。</p></div>
+    </div>
+    <figure class="img-placeholder t-coral">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><div class="cork" style="left:6%;top:4%;width:88%;height:80%"></div><div class="paper" style="left:14%;top:18%;width:26%;height:30%;transform:rotate(-6deg);font-size:11px;font-weight:900;color:#C62828"><i class="pin" style="left:50%;top:-6px"></i>反光</div><div class="paper" style="left:52%;top:14%;width:26%;height:30%;transform:rotate(5deg);font-size:11px;font-weight:900;color:#C62828"><i class="pin" style="left:50%;top:-6px"></i>噪音</div><div class="paper" style="left:34%;top:50%;width:26%;height:28%;font-size:11px;font-weight:900;color:#C62828"><i class="pin" style="left:50%;top:-6px"></i>遮挡</div><div style="position:absolute;left:30%;top:34%;width:36%;height:3px;background:#E53935;transform:rotate(-6deg)"></div><div style="position:absolute;left:30%;top:40%;width:30%;height:3px;background:#E53935;transform:rotate(40deg)"></div><div class="kid " style="right:-2%;bottom:-4%;transform:scale(.55)"><i class="hair c-la m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-bu m"></i></div></div>
+      <figcaption>插画：黏土侦探在软木板上钉着“失败线索”卡片，用红线连起来</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 25 L2 任务与句式 ============ -->
+<section class="slide" data-title="第 2 课 · 学生任务与句式支架" data-section="第 2 课 · 图像与声音侦探">
+  <div class="slide-head">
+    <span class="kicker mint">第 2 课 · 学生任务</span>
+    <h2>侦探任务清单与句式支架</h2>
+  </div>
+  <div class="grid" style="grid-template-columns:0.8fr 1.2fr 230px;flex:1">
+    <div class="card c-butter"><h3>📋 任务清单</h3><ol class="small">
+      <li>写下“识别正确”的定义</li>
+      <li>完成基线测试并记录</li>
+      <li>只改变一个变量，找到转折点</li>
+      <li>写出一个边界发现</li>
+      <li>画系统图，标出人的介入点</li>
+      <li>提出一条校园使用建议</li>
+      <li>伦理签署与反思句</li></ol></div>
+    <div class="card c-lav"><h3>🗣️ 句式支架</h3>
+      <div class="stem"><b>基线：</b>在______条件下，模型把______识别为______，我的判断是正确 / 不正确，因为______。</div>
+      <div class="stem"><b>变量：</b>我只改变了______（如光照 / 遮挡 / 噪音），结果变成______。</div>
+      <div class="stem"><b>边界：</b>当______达到______程度时，输出开始不可靠。</div>
+      <div class="stem"><b>系统：</b>人必须在______环节介入，因为模型无法判断______。</div>
+      <div class="stem"><b>建议：</b>这类工具可以用于______的草稿或辅助，但不可以自动执行______。</div>
+    </div>
+    <figure class="img-placeholder t-sky">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="magnifier floaty" style="left:14%;bottom:18%"></div><div class="clay m floaty d2" style="right:14%;bottom:30%;width:90px;height:80px;border-radius:50% 50% 20% 20%;border:14px solid #B39DDB;border-bottom-color:transparent;background:transparent;box-shadow:none"></div><div class="clay m" style="right:10%;bottom:22%;width:26px;height:44px;border-radius:10px;background:radial-gradient(circle at 35% 30%,#EBE2FA,#9575CD)"></div><div class="clay m" style="right:38%;bottom:22%;width:26px;height:44px;border-radius:10px;background:radial-gradient(circle at 35% 30%,#EBE2FA,#9575CD)"></div><div class="note-music floaty d3" style="right:26%;top:4%">♪</div></div>
+      <figcaption>插画：黏土放大镜和耳机并排，代表图像线与声音线两条侦探路线</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 26 L2 伦理与量规 ============ -->
+<section class="slide" data-title="第 2 课 · 伦理、证据与四级量规" data-section="第 2 课 · 图像与声音侦探">
+  <div class="slide-head">
+    <span class="kicker mint">第 2 课 · 伦理与评价</span>
+    <h2>证据必须包含一次失败，而不只是一次成功</h2>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 220px;flex:1">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="grid g2">
+        <div class="card c-coral" style="padding:12px 18px"><h3>🛡️ 伦理与边界</h3><ul class="small">
+          <li>禁止对人脸或个人声音做识别，禁止使用监控。</li>
+          <li>数据最小化：只用教师提供的素材包。</li>
+          <li>校园安全用途必须保留人的最终判断，不得建议无人值守报警。</li>
+          <li>分享时不传播可能令某处位置变得更不安全的推测。</li></ul></div>
+        <div class="card c-butter" style="padding:12px 18px"><h3>📦 最小证据包</h3><p class="small">实验记录表 · 系统图 · 边界发现 · 使用建议 · 伦理签署 · 反思句。<br><b>收束反思：</b>模型“看见 / 听见”和人“理解”差在哪里？有哪一类校园任务，你现在不会交给它自动执行？</p></div>
+      </div>
+      <table class="tbl-mint" style="font-size:15px">
+        <thead><tr><th>维度</th><th>1 起步</th><th>2 发展</th><th>3 达标</th><th>4 优秀</th></tr></thead>
+        <tbody>
+          <tr><td class="t">实验设计</td><td>随意试几次</td><td>有记录，变量不清</td><td>一次改变一个变量并记录</td><td>能说明边界如何被找到</td></tr>
+          <tr><td class="t">系统思维</td><td>无图或只有工具名</td><td>有框图，缺人的节点</td><td>标出输入、模型、输出、人的介入点</td><td>能据此提出使用建议</td></tr>
+          <tr><td class="t">伦理合规</td><td>越界采集或识别个人</td><td>经提醒纠正</td><td>遵守素材与安全约定</td><td>能解释为何安全场景不可自动化</td></tr>
+          <tr><td class="t">反思</td><td>空白</td><td>感叹“原来会错”</td><td>区分“看见 / 听见”与“理解”</td><td>指出一类绝不会交给它自动执行的任务</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="img-placeholder t-mint">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="paper" style="left:16%;bottom:6%;width:68%;height:86%;transform:rotate(-2deg)"><b style="font-size:13px;color:#6D4C41">实验记录</b><div class="ln"></div><div class="ln s"></div><div class="ln m"></div><div class="ln"></div></div><div class="btn-round floaty" style="left:6%;top:10%;width:50px;height:50px;font-size:26px;background:radial-gradient(circle at 35% 30%,#C8E6C9,#66BB6A)">✓</div><div class="btn-round floaty d2" style="right:6%;top:16%;width:50px;height:50px;font-size:26px;background:radial-gradient(circle at 35% 30%,#FFCDD2,#EF5350)">✗</div></div>
+      <figcaption>插画：黏土记录本上同时贴着一个绿色对勾和一个红色叉叉</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 27 L2 工作纸 ============ -->
+<section class="slide worksheet" data-title="第 2 课 · 学生工作纸（实验记录与系统图）" data-section="第 2 课 · 可打印工作纸">
+  <div class="slide-head" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap">
+    <span class="kicker mint">第 2 课 · 可打印学生工作纸</span>
+    <span class="print-tip">🖨️ 打印：A4 · 100% · 不缩小</span>
+  </div>
+  <div class="sheet-wrap">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><div class="small muted" style="font-weight:800">初中部 · AI 通识课程 · 第 2 课</div><h3>《图像与声音侦探》学生工作纸 · 实验记录与系统图</h3></div>
+        <div class="sheet-meta"><span>姓名 <i class="line"></i></span><span>班级 <i class="line" style="min-width:70px"></i></span><span>小组 <i class="line" style="min-width:60px"></i></span></div>
+      </div>
+      <div class="wgrid wg2">
+        <div class="wbox"><h4><span class="tag">Find</span>我的猜测</h4>
+          <p class="small">实验线：<span class="check"></span>图像　<span class="check"></span>声音　　测试对象：<i class="line" style="min-width:110px"></i></p>
+          <p class="small">我认为它看见 / 听见的是______，它理解了吗？______</p><div class="wl sm"></div></div>
+        <div class="wbox"><h4><span class="tag">Breakdown</span>“识别正确”的定义</h4>
+          <div class="wl sm"></div>
+          <p class="small">我只改变的一个变量：<span class="check"></span>光照 <span class="check"></span>角度 <span class="check"></span>遮挡 <span class="check"></span>距离 <span class="check"></span>噪音 <span class="check"></span>语速 <span class="check"></span>其他___</p></div>
+      </div>
+      <div class="wbox">
+        <h4><span class="tag">Implement</span>侦探实验记录</h4>
+        <table class="wt">
+          <thead><tr><th style="width:90px">测试</th><th>条件（写清变量程度）</th><th>模型输出（原文）</th><th style="width:120px">我的判断 正确/错</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td>基线 1</td><td>清晰</td><td></td><td></td><td></td></tr>
+            <tr><td>基线 2</td><td>清晰</td><td></td><td></td><td></td></tr>
+            <tr><td>变量 · 轻</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>变量 · 中</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>变量 · 重</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="wgrid wg2">
+        <div class="wbox"><h4><span class="tag">边界</span>边界发现</h4>
+          <p class="small">当______达到______程度时，输出开始不可靠。</p><div class="wl sm"></div>
+          <h4 style="margin-top:6px"><span class="tag">建议</span>校园使用建议</h4>
+          <p class="small">可以用于______，但不可以自动执行______。</p><div class="wl sm"></div></div>
+        <div class="wbox"><h4><span class="tag">系统图</span>输入 → 模型 → 输出 → 人的判断</h4>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:800;font-size:13px">
+            <span style="flex:1;border:2px solid #80CBC4;border-radius:10px;padding:12px 4px;text-align:center;background:#F1FBF9">输入<br>（传感器）</span><span>→</span>
+            <span style="flex:1;border:2px solid #B39DDB;border-radius:10px;padding:12px 4px;text-align:center;background:#F8F4FE">模型</span><span>→</span>
+            <span style="flex:1;border:2px solid #FFE082;border-radius:10px;padding:12px 4px;text-align:center;background:#FFFDF2">输出</span><span>→</span>
+            <span style="flex:1;border:3px dashed #FF8A80;border-radius:10px;padding:12px 4px;text-align:center;background:#FFF6F4">人的判断</span>
+          </div>
+          <p class="small" style="margin-top:6px">人必须在______环节介入，因为______。</p><div class="wl sm"></div></div>
+      </div>
+      <div class="wgrid wg2">
+        <div class="wbox"><h4><span class="tag">伦理签字</span>我确认</h4>
+          <p class="small"><span class="check"></span>只用教师素材包　<span class="check"></span>没有识别任何人的脸或声音　<span class="check"></span>没有使用监控画面　<span class="check"></span>安全用途保留人的最终判断</p>
+          <div class="sign"><span>学生签名 <i class="line" style="min-width:90px"></i></span><span>日期 <i class="line" style="min-width:70px"></i></span></div></div>
+        <div class="wbox"><h4><span class="tag">反思</span>模型“看见 / 听见”和人“理解”差在哪里？哪一类校园任务你不会交给它自动执行？</h4>
+          <div class="wl sm"></div><div class="wl sm"></div></div>
+      </div>
+    </div>
+    <div class="side-illus grid" style="grid-template-rows:1fr auto">
+      <figure class="img-placeholder t-sky">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="kid floaty" style="left:2%;bottom:4%;transform:scale(.85)"><i class="hair c-la m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m up"></i><i class="body c-bu m"></i></div><div class="paper floaty d2" style="left:32%;bottom:20%;width:36%;height:66%;transform:rotate(-4deg)"><div class="ln c"></div><div class="ln"></div><div class="ln m"></div><div class="ln s"></div></div><div class="kid floaty d3" style="right:0%;bottom:4%;transform:scale(.85)"><i class="hair c-bu m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-pe m"></i></div></div>
+        <figcaption>插画：黏土侦探把一张贴满记录的工作纸举给同伴看</figcaption>
+      </figure>
+      <div class="card small"><b>教师用法：</b>内容较多时可双面打印或拆成两张 A4；系统图也可用彩笔另画。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 28 3-12 分隔 ============ -->
+<section class="slide divider" data-title="第 3–12 课概览 · 开篇" data-section="第 3–12 课概览">
+  <span class="kicker lav">概览 · 第 3–12 课</span>
+  <h1 style="font-size:56px">从创意作品到<span class="lav-t">可路演的项目</span></h1>
+  <p class="lead" style="max-width:900px">第 3–11 课沿用同一条 FBI 河床：<b>场景 → 焦点 → 伦理钩子 → 交付物</b>。第 12 课交付可演示项目与伦理声明。</p>
+  <figure class="img-placeholder wide t-lav" style="width:min(820px,100%);min-height:220px">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <div class="scene">
+      <div class="film" style="left:2%;bottom:20%"><i class="c-co m"></i><i class="c-bu m"></i><i class="c-mi m"></i></div>
+      <div class="note-music floaty" style="left:44%;top:6%">♪</div>
+      <div class="disc m floaty d2" style="left:40%;bottom:10%"></div>
+      <div class="chart" style="right:4%;bottom:14%"><i class="c-sk m" style="height:40px"></i><i class="c-pe m" style="height:70px"></i><i class="c-la m" style="height:54px"></i></div>
+      <div class="trophy c-bu m floaty d3" style="right:30%;top:10%"></div>
+    </div>
+    <figcaption>插画：黏土胶片、音符、柱状图和奖杯排成一列，代表第 3–12 课的多样项目</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 29 3-5 ============ -->
+<section class="slide" data-title="第 3–5 课概览 · 编剧、主题曲、公平" data-section="第 3–12 课概览">
+  <div class="slide-head" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap">
+    <span class="kicker lav">第 3–5 课</span><h2>创意扩展：叙事、声音、公平</h2>
+  </div>
+  <div class="grid g3 grow">
+    <div class="card c-coral"><h3><span class="badge">03</span>AI 辅助编剧与故事板</h3>
+      <p class="small"><b>🎬 场景：</b>为一部班级短片写出情节，再生成分格草图。</p>
+      <p class="small"><b>🎯 焦点：</b>人定冲突与结局；模型只提供画面草案。</p>
+      <p class="small"><b>🛡️ 伦理钩子：</b>不把他人故事当原作；注明改编来源。</p>
+      <p class="small"><b>📦 交付物：</b>一页剧本结构 + 6 格故事板 + 决策说明。</p></div>
+    <div class="card c-butter"><h3><span class="badge butter">04</span>音乐共创 · 主题曲</h3>
+      <p class="small"><b>🎵 场景：</b>为第 3 课短片或班级活动做一段短主题。</p>
+      <p class="small"><b>🎯 焦点：</b>先写情绪、结构、禁用参考，再生成并剪裁。</p>
+      <p class="small"><b>🛡️ 伦理钩子：</b>不要求复制在世作品；讨论训练数据与署名。</p>
+      <p class="small"><b>📦 交付物：</b>30–60 秒音频 + 意图说明书 + 来源记录。</p></div>
+    <div class="card c-mint"><h3><span class="badge mint">05</span>偏见与公平 · 推荐实验</h3>
+      <p class="small"><b>🎧 场景：</b>以歌单 / 内容推荐做对照实验。</p>
+      <p class="small"><b>🎯 焦点：</b>改变画像或反馈，观察输出如何偏移。</p>
+      <p class="small"><b>🛡️ 伦理钩子：</b>不歧视真实同学；谨慎对待敏感属性。</p>
+      <p class="small"><b>📦 交付物：</b>对照记录 + “公平问题在哪里”短述。</p></div>
+  </div>
+  <figure class="img-placeholder wide t-coral">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <div class="scene">
+      <div class="film" style="left:2%;bottom:14%"><i class="c-bu m"></i><i class="c-sk m"></i><i class="c-pe m"></i><i class="c-la m"></i></div>
+      <div class="note-music floaty" style="left:56%;top:4%">♫</div>
+      <div class="disc m floaty d2" style="left:60%;bottom:8%"></div>
+      <div class="clay m" style="right:2%;bottom:12%;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,#FF8A80 0 48%,#B2DFDB 49% 100%)"></div>
+    </div>
+    <figcaption>插画：黏土故事板胶片、音符唱片与一半珊瑚一半薄荷的“公平天平”圆盘</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 30 6-8 ============ -->
+<section class="slide" data-title="第 6–8 课概览 · NPC、分镜、学习助手" data-section="第 3–12 课概览">
+  <div class="slide-head" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap">
+    <span class="kicker sky">第 6–8 课</span><h2>从角色到助手：行为要可检验</h2>
+  </div>
+  <div class="grid g3 grow">
+    <div class="card c-lav"><h3><span class="badge lav">06</span>AI 游戏角色 · NPC 设计</h3>
+      <p class="small"><b>🎮 场景：</b>为班级小游戏设计可互动的角色行为。</p>
+      <p class="small"><b>🎯 焦点：</b>行为规则必须可测试：触发、回应、限制。</p>
+      <p class="small"><b>🛡️ 伦理钩子：</b>角色不可侮辱群体或真人；安全对话边界。</p>
+      <p class="small"><b>📦 交付物：</b>角色卡 + 三条测试对话 + 失败记录。</p></div>
+    <div class="card c-sky"><h3><span class="badge sky">07</span>动画短片分镜</h3>
+      <p class="small"><b>🎞️ 场景：</b>把第 3 课故事板推进为可播放的分镜序列。</p>
+      <p class="small"><b>🎯 焦点：</b>跨镜头的角色与色彩一致性；人做剪接决定。</p>
+      <p class="small"><b>🛡️ 伦理钩子：</b>肖像与音乐版权；不使用同学正脸。</p>
+      <p class="small"><b>📦 交付物：</b>分镜序列 + 一致性检查表。</p></div>
+    <div class="card c-peach"><h3><span class="badge">08</span>我的学习助手</h3>
+      <p class="small"><b>📚 场景：</b>做一个任务范围极窄的简单学习助手。</p>
+      <p class="small"><b>🎯 焦点：</b>先写职责与“不会做的事”，再连接工具。</p>
+      <p class="small"><b>🛡️ 伦理钩子：</b>不替代作业诚实；不采集同伴私密数据。</p>
+      <p class="small"><b>📦 交付物：</b>职责说明书 + 三次试用记录。</p></div>
+  </div>
+  <figure class="img-placeholder wide t-sky">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <div class="scene">
+      <div class="clay m" style="left:2%;bottom:14%;width:90px;height:54px;border-radius:26px;background:radial-gradient(circle at 35% 30%,#EBE2FA,#B39DDB)"><i style="position:absolute;left:14px;top:22px;width:22px;height:6px;background:#fff;border-radius:3px"></i><i style="position:absolute;left:22px;top:14px;width:6px;height:22px;background:#fff;border-radius:3px"></i><i style="position:absolute;right:14px;top:18px;width:12px;height:12px;border-radius:50%;background:#FF8A80"></i></div>
+      <div class="film floaty" style="left:34%;bottom:14%"><i class="c-mi m"></i><i class="c-mi m"></i><i class="c-bu m"></i></div>
+      <div class="robot floaty d2" style="right:16%;bottom:8%;transform:scale(.7)"><i class="ant"></i><i class="ear l c-la m"></i><i class="ear r c-la m"></i><i class="head c-la m"></i><i class="face"></i><i class="eye l"></i><i class="eye r"></i><i class="arm l c-la m"></i><i class="arm r c-la m"></i><i class="body c-la m"></i><i class="belly"></i></div>
+      <div class="books" style="right:2%;bottom:10%"><i class="c-co m" style="height:50px"></i><i class="c-bu m" style="height:64px"></i></div>
+    </div>
+    <figcaption>插画：黏土游戏手柄、分镜胶片和戴眼镜读书的黏土小助手</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 31 9-11 ============ -->
+<section class="slide" data-title="第 9–11 课概览 · 数据、小工具、验证" data-section="第 3–12 课概览">
+  <div class="slide-head" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap">
+    <span class="kicker mint">第 9–11 课</span><h2>从作品到小工具，再专攻验证</h2>
+  </div>
+  <div class="grid g3 grow">
+    <div class="card c-butter"><h3><span class="badge butter">09</span>数据可视化艺术</h3>
+      <p class="small"><b>📊 场景：</b>用公开或自采的非敏感数据做一幅“诚实的图”。</p>
+      <p class="small"><b>🎯 焦点：</b>视觉修辞不能歪曲数据；先表格，后装饰。</p>
+      <p class="small"><b>🛡️ 伦理钩子：</b>数据来源、知情同意、不暗示虚假因果。</p>
+      <p class="small"><b>📦 交付物：</b>图表 + 数据来源 + “图可能误导之处”。</p></div>
+    <div class="card c-mint"><h3><span class="badge mint">10</span>校园问题小工具</h3>
+      <p class="small"><b>🏫 场景：</b>选一个小而真的校园问题做原型。</p>
+      <p class="small"><b>🎯 焦点：</b>用户是谁、流程哪一步真正需要 AI。</p>
+      <p class="small"><b>🛡️ 伦理钩子：</b>若涉及同学数据，必须最小化并经指导教师同意。</p>
+      <p class="small"><b>📦 交付物：</b>可演示原型（或精密纸原型）+ 用户反馈三条。</p></div>
+    <div class="card c-coral"><h3><span class="badge">11</span>验证与迭代</h3>
+      <p class="small"><b>🔁 场景：</b>专攻测试第 10 课原型，不为新功能开题。</p>
+      <p class="small"><b>🎯 焦点：</b>列失败用例，改一版，比较证据。</p>
+      <p class="small"><b>🛡️ 伦理钩子：</b>测试不以捉弄他人为目的；记录剩余风险。</p>
+      <p class="small"><b>📦 交付物：</b>测试清单 + 改版对照 + 仍未解决的问题。</p></div>
+  </div>
+  <figure class="img-placeholder wide t-mint">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <div class="scene">
+      <div class="chart" style="left:2%;bottom:10%"><i class="c-bu m" style="height:36px"></i><i class="c-co m" style="height:64px"></i><i class="c-sk m" style="height:48px"></i><i class="c-la m" style="height:78px"></i></div>
+      <div class="house c-cr m floaty" style="left:40%;bottom:22%;transform:scale(1.3)"></div>
+      <div class="magnifier floaty d2" style="right:10%;bottom:6%;transform:scale(.85)"></div>
+      <div class="btn-round c-mi m" style="right:2%;top:4%;width:40px;height:40px;font-size:22px">✓</div>
+    </div>
+    <figcaption>插画：黏土柱状图、校园小屋和拿放大镜做测试的场景</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 32 12 路演 ============ -->
+<section class="slide" data-title="第 12 课 · 完整项目路演" data-section="第 12 课 · 路演">
+  <div class="slide-head" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap">
+    <span class="kicker coral">第 12 课 · 顶点项目</span><h2>完整演示项目路演：演示 + 伦理声明</h2>
+  </div>
+  <div class="grid split grow">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card c-butter"><p>学生交付一个可在 <b>3–5 分钟</b>内演示的完整小项目：小应用、站点、AIGC 短片，或软硬件结合的小装置。形式不限，<b>过程必须完整</b>。</p></div>
+      <div class="grid g2 grow">
+        <div class="card c-mint"><h3>🌟 必须同时出现的五件事</h3><ol class="small">
+          <li>问题从何处发现，为谁而做。</li>
+          <li>人如何拆解，标准是什么。</li>
+          <li>如何引导 AI，关键迭代是哪一次。</li>
+          <li>用什么证据验证，还剩什么风险。</li>
+          <li>书面伦理边界声明：隐私、偏见、版权、安全、责任归属。</li></ol></div>
+        <div class="card c-lav"><h3>🎤 路演现场</h3><ul class="small">
+          <li>每位学生或小组 3–5 分钟陈述，2 分钟问答。</li>
+          <li>评委或同伴只追问<b>过程与判断</b>，不把“特效多少”当主分。</li>
+          <li>成品可以不完美，但必须<b>可说明、可辩护、可演示</b>。</li>
+          <li>初中在“系统复杂度”上降低要求，在“过程可见与伦理声明”上不降低。</li></ul>
+          <div class="stem small"><b>伦理声明句式：</b>本项目使用了______；我们不______；若出现______，由______负责复核。</div></div>
+      </div>
+    </div>
+    <figure class="img-placeholder t-coral">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene">
+        <div class="clay m" style="left:6%;right:6%;bottom:4%;height:20%;border-radius:18px;background:linear-gradient(#FFCC80,#FFB74D)"></div>
+        <div class="kid floaty" style="left:12%;bottom:20%;transform:scale(.85)"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m up"></i><i class="body c-sk m"></i></div>
+        <div class="screen" style="right:6%;bottom:22%;width:38%;height:50%"></div>
+        <div class="shield c-mi m floaty" style="right:10%;top:2%;transform:scale(.55);transform-origin:top right"><i class="tick"></i></div>
+        <div class="star floaty d2" style="left:6%;top:4%"></div>
+      </div>
+      <figcaption>插画：黏土学生在小舞台上对着屏幕路演，旁边立着一块伦理盾牌</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 33 收尾 使用建议 ============ -->
+<section class="slide" data-title="收尾 · 使用建议与评价总览" data-section="收尾">
+  <div class="slide-head"><span class="kicker mint">收尾 01</span><h2>使用建议：让判断力离开这门课继续用</h2></div>
+  <div class="grid split grow">
+    <div class="grid g2">
+      <div class="card c-butter"><h3>🗓️ 排课建议</h3><ul class="small">
+        <li>先用第 1、2 课详案试讲，校准节奏与工具登录耗时。</li>
+        <li>90 分钟版：压缩实践与分享，但<b>不删伦理检查与验证</b>。</li>
+        <li>第 3–11 课可按同一骨架写成同等级详案。</li></ul></div>
+      <div class="card c-mint"><h3>🧑‍🏫 教师作为引导者</h3><ul class="small">
+        <li><b>课前：</b>备好反例、素材包、禁区表述、离线备案。</li>
+        <li><b>课中：</b>少评价审美，多追问标准、证据与责任。</li>
+        <li><b>课后：</b>批阅过程，反馈指向下一次可改的一个变量。</li></ul></div>
+      <div class="card c-lav"><h3>📦 每课最小证据包</h3><ul class="small">
+        <li>意图与标准　·　过程日志（提示 / 探测原文）</li>
+        <li>验证记录（对照表、改动说明）</li>
+        <li>伦理签署 + 反思句</li></ul></div>
+      <div class="card c-sky"><h3>🌱 迁移</h3><ul class="small">
+        <li>美术、音乐、科学探究、写作都可以用 FBI。</li>
+        <li>课外：社交平台、作业与个人项目中独立走完“标准—引导—验证—伦理”。</li></ul></div>
+    </div>
+    <figure class="img-placeholder t-mint">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene">
+        <div class="kid floaty" style="left:4%;bottom:4%;transform:scale(.85)"><i class="hair c-bu m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-pe m"></i></div>
+        <div class="clay m floaty" style="right:14%;bottom:34%;width:50px;height:70px;border-radius:50% 50% 50% 0;background:radial-gradient(circle at 35% 30%,#C8E6C9,#66BB6A);transform:rotate(-30deg)"></div>
+        <div class="clay m floaty d2" style="right:30%;bottom:40%;width:44px;height:60px;border-radius:50% 50% 0 50%;background:radial-gradient(circle at 35% 30%,#DCEDC8,#9CCC65);transform:rotate(20deg)"></div>
+        <i class="ground"></i>
+      </div>
+      <figcaption>插画：黏土学生给一株刚冒芽的小苗浇水，象征判断力的迁移生长</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 34 打印与免责 ============ -->
+<section class="slide" data-title="收尾 · 打印说明与免责声明" data-section="收尾">
+  <div class="slide-head"><span class="kicker coral">收尾 02</span><h2>打印说明与免责声明</h2></div>
+  <div class="grid split grow">
+    <div class="grid g2">
+      <div class="card c-sky"><h3>🖨️ 打印工作纸</h3><ol class="small">
+        <li>浏览器菜单选择「打印」（Ctrl / ⌘ + P）。</li>
+        <li>纸张：<b>A4</b>；缩放：<b>100%</b>；不勾选“适合页面 / 缩小”。</li>
+        <li>默认只打印 3 页工作纸（第 1 课 A、B + 第 2 课）。</li>
+        <li>如需打印全部幻灯片：在网址末尾加 <b>?print=all</b> 后再打印。</li>
+        <li>建议勾选“背景图形”，保留彩色标题栏。</li></ol></div>
+      <div class="card c-butter"><h3>⌨️ 演示操作</h3><ul class="small">
+        <li>← → / 空格 / PageUp PageDown 翻页；Home / End 首尾页。</li>
+        <li>O 打开目录；F 全屏。</li>
+        <li>手机左右滑动翻页；网址 #数字 可直达某页。</li></ul></div>
+      <div class="disclaimer" style="grid-column:1/-1"><b>免责声明：</b>本课件中对 <b>AI4K12</b> 的提及仅为课程设计的思维参考，不构成认证或合作；对 <b>Alpha School Guides</b> 的提及仅为教师角色参考，不代表合作，也不承诺任何学习结果。课件不出现任何学校名称或背书，不虚构数据；工具仅按“类型”描述，具体平台由学校依据自身政策选择。</div>
+    </div>
+    <figure class="img-placeholder t-lav">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="scene">
+        <div class="clay m" style="left:10%;right:10%;top:10%;height:46%;border-radius:18px;background:linear-gradient(#ECEFF1,#CFD8DC)"></div>
+        <div class="paper floaty" style="left:24%;top:34%;width:52%;height:56%"><div class="ln c"></div><div class="ln"></div><div class="ln m"></div><div class="ln s"></div></div>
+        <div class="clay m" style="left:18%;right:18%;top:44%;height:12px;border-radius:6px;background:#90A4AE"></div>
+      </div>
+      <figcaption>插画：一台圆滚滚的黏土打印机吐出一张彩色工作纸</figcaption>
+    </figure>
+  </div>
+  <p class="lead" style="text-align:center"><b>人的判断与意图，永远是主导。</b></p>
+</section>
+
+    <nav class="overview" id="overview" aria-hidden="true" aria-label="幻灯片目录">
+      <h2>📑 幻灯片目录 <span class="small muted">（按 O 或 Esc 关闭）</span></h2>
+      <div class="ov-grid" id="ovGrid"></div>
+    </nav>
+  </main>
+  <footer class="bottombar">
+    <button type="button" class="nav-btn" data-prev>‹ 上一页</button>
+    <div class="progress-wrap">
+      <span class="keyhint">← → / 空格 翻页 · O 目录 · F 全屏</span>
+      <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="34" id="progressBar" aria-valuenow="1"><i></i></div>
+      <div class="page-ind" id="pageInd">1 / 34</div>
+    </div>
+    <button type="button" class="nav-btn next-style" data-next>下一页 ›</button>
+  </footer>
+</div>
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const total=slides.length;
+  const bar=document.getElementById('progressBar');
+  const ind=document.getElementById('pageInd');
+  const chip=document.getElementById('sectionChip');
+  const prevs=[...document.querySelectorAll('[data-prev]')];
+  const nexts=[...document.querySelectorAll('[data-next]')];
+  const overview=document.getElementById('overview');
+  const ovGrid=document.getElementById('ovGrid');
+  let cur=0;
+  function clamp(n){return Math.max(0,Math.min(total-1,n));}
+  function go(n,push){
+    n=clamp(n);
+    const dir=n<cur?'left':'right';
+    slides.forEach((s,i)=>{
+      s.classList.toggle('is-active',i===n);
+      s.classList.toggle('from-left',i<n);
+      s.setAttribute('aria-hidden',i===n?'false':'true');
+    });
+    cur=n;
+    bar.style.width=((n+1)/total*100)+'%';
+    bar.setAttribute('aria-valuenow',n+1);
+    ind.textContent=(n+1)+' / '+total;
+    chip.textContent=slides[n].dataset.section||'';
+    document.title=(slides[n].dataset.title||'幻灯片')+' · 初中部 AI 通识课程';
+    prevs.forEach(b=>b.disabled=n===0);
+    nexts.forEach(b=>b.disabled=n===total-1);
+    [...ovGrid.children].forEach((b,i)=>b.classList.toggle('cur',i===n));
+    if(push!==false){history.replaceState(null,'','#'+(n+1));}
+    slides[n].scrollTop=0;
+  }
+  const next=()=>go(cur+1), prev=()=>go(cur-1);
+  prevs.forEach(b=>b.addEventListener('click',prev));
+  nexts.forEach(b=>b.addEventListener('click',next));
+
+  // overview
+  slides.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='ov-item';
+    b.innerHTML='<b>第 '+(i+1)+' 页 · '+(s.dataset.section||'')+'</b>'+(s.dataset.title||'');
+    b.addEventListener('click',()=>{go(i);toggleOv(false);});
+    ovGrid.appendChild(b);
+  });
+  function toggleOv(force){
+    const open=force===undefined?!overview.classList.contains('open'):force;
+    overview.classList.toggle('open',open);
+    overview.setAttribute('aria-hidden',open?'false':'true');
+  }
+  document.querySelectorAll('[data-overview]').forEach(b=>b.addEventListener('click',()=>toggleOv()));
+
+  document.addEventListener('keydown',e=>{
+    const t=e.target;
+    if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+    const k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!(t&&t.closest&&t.closest('button,a')))){e.preventDefault(); if(overview.classList.contains('open'))toggleOv(false); next();}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault(); if(overview.classList.contains('open'))toggleOv(false); prev();}
+    else if(k==='Home'){e.preventDefault();go(0);}
+    else if(k==='End'){e.preventDefault();go(total-1);}
+    else if(k==='o'||k==='O'){toggleOv();}
+    else if(k==='Escape'){toggleOv(false);}
+    else if(k==='f'||k==='F'){ if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();} else {document.exitFullscreen&&document.exitFullscreen();} }
+  });
+
+  // touch swipe
+  const stage=document.getElementById('stage');
+  let sx=null,sy=null;
+  stage.addEventListener('touchstart',e=>{const p=e.changedTouches[0];sx=p.clientX;sy=p.clientY;},{passive:true});
+  stage.addEventListener('touchend',e=>{
+    if(sx===null)return;const p=e.changedTouches[0];const dx=p.clientX-sx,dy=p.clientY-sy;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){dx<0?next():prev();}
+    sx=sy=null;},{passive:true});
+
+  window.addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10); if(n>=1&&n<=total&&n-1!==cur)go(n-1,false);});
+  const start=parseInt(location.hash.slice(1),10);
+  go(start>=1&&start<=total?start-1:0,false);
+
+  // print all slides if ?print=all
+  if(/[?&]print=all/.test(location.search))document.body.classList.add('print-all');
+})();
+
+</script>
+</body>
+</html>

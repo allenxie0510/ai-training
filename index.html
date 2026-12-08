@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中学人工智能课件</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #5b6570;
+      --accent: #1d4f7a;
+      --accent-hover: #163e5f;
+      --shadow: 0 10px 30px rgba(31, 41, 51, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      letter-spacing: 0.02em;
+    }
+    p.lead {
+      margin: 0 0 32px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .cards {
+      display: grid;
+      gap: 16px;
+    }
+    a.card {
+      display: block;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(31, 41, 51, 0.06);
+    }
+    a.card:hover,
+    a.card:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .label {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .open {
+      display: inline-block;
+      margin-top: 16px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    a.card:hover .open {
+      color: var(--accent-hover);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>中学人工智能课件</h1>
+    <p class="lead">两份可在手机或电脑上直接打开的公开课件。</p>
+    <div class="cards">
+      <a class="card" href="middle_school_ai.html">
+        <span class="label">初中</span>
+        <h2>初中人工智能课件</h2>
+        <p>面向初中阶段的人工智能入门讲解。</p>
+        <span class="open">打开课件 →</span>
+      </a>
+      <a class="card" href="high_school_ai.html">
+        <span class="label">高中</span>
+        <h2>高中人工智能课件</h2>
+        <p>面向高中阶段的人工智能进阶讲解。</p>
+        <span class="open">打开课件 →</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
