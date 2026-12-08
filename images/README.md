@@ -1,8 +1,10 @@
-Generated clay JPGs on 2026-12-08
+# Clay illustrations (trendy teen style)
 
-# Clay illustration placeholders
+Regenerated trendy teen clay style 2026-12-08 (Asia/Shanghai).
 
-Replace these JPG files with real claymation assets. Filenames are referenced from the HTML decks.
+Polymer-clay / C4D toy render for middle & high school: teen proportions, fashionable student outfits, macaron pastels. **Male characters wear pants or shorts only (never skirts); short/medium-short hair.** Female characters may wear skirts or pants.
+
+Filenames are referenced from the HTML decks.
 
 ## Middle school (`middle_school_ai.html`)
 
