@@ -1,3 +1,5 @@
+Generated clay JPGs on 2026-12-08
+
 # Clay illustration placeholders
 
 Replace these JPG files with real claymation assets. Filenames are referenced from the HTML decks.
