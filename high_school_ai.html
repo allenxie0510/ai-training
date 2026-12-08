@@ -509,6 +509,39 @@ table.compact th, table.compact td { padding: 6px 9px; }
   .worksheet-slide, .worksheet-slide .slide-card, .worksheet-slide .slide-scroll, .worksheet-slide .layout { height: auto !important; min-height: 0 !important; }
   body.print-all .slide { display: block; page-break-after: always; break-after: page; }
 }
+
+
+/* --- Gestalt spacing + real image slots (2026-12-08) --- */
+body { line-height: 1.65; }
+.slide-scroll { padding: 34px 40px 28px; }
+.card { padding: 32px 34px; }
+.card h3 { margin-bottom: 12px; }
+.card p, .card ul, .card ol { line-height: 1.65; }
+.card li { margin: 8px 0; line-height: 1.65; }
+ul.clean li, ol.clean li { margin: 8px 0; line-height: 1.65; }
+p { margin: 0 0 12px; line-height: 1.65; }
+.lede { line-height: 1.7; margin-bottom: 14px; }
+h2 { margin-bottom: 16px; line-height: 1.25; }
+.stack { gap: 16px; }
+.grid-2, .grid-3 { gap: 18px; }
+.grid-4, .grid-12 { gap: 14px; }
+.layout { gap: 22px; }
+.quote-big { line-height: 1.55; margin: 12px 0; }
+.tip-card, .teacher-tip { padding: 18px 20px; margin: 10px 0; line-height: 1.65; }
+th, td { padding: 10px 12px; line-height: 1.55; }
+.lesson-tile { padding: 16px 18px; min-height: 130px; gap: 8px; }
+.pillar { padding: 14px 22px; }
+.img-slot { display:block; width:100%; max-width:600px; border-radius:24px; margin:20px 0;
+  background: linear-gradient(150deg, #FFF6EC, #FFE8E2 55%, #E8F7F4); box-shadow: var(--shadow-soft);
+  min-height:160px; object-fit:cover; border:3px solid rgba(255,255,255,.95); }
+.img-slot.wide { max-width:760px; min-height:180px; }
+.img-slot.hero { max-width:100%; min-height:280px; }
+.img-slot-wrap { margin: 0; display:flex; flex-direction:column; gap:10px; }
+.img-slot-wrap .ph-caption, .img-slot-wrap figcaption {
+  font-weight:800; font-size:14px; color: var(--ink-2); line-height:1.5;
+  background: rgba(255,253,248,.92); padding:8px 14px; border-radius:999px; box-shadow: var(--shadow-soft);
+}
+
 </style>
 </head>
 <body>
@@ -539,18 +572,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-cover">
-            <div class="clay k-butter sun"></div>
-            <div class="hill"></div>
-            <div class="clay k-coral stu eyes cheek"></div>
-            <div class="box"></div>
-            <div class="clay k-mint node n1"></div>
-            <div class="clay k-sky node n2"></div>
-            <div class="clay k-butter node n3"></div>
-          </div>
-          <div class="ph-caption">黏土风高中生站在小山坡上，身旁是一个半透明的分格“黑箱”，箱中彩色小球由细线相连，学生手持放大镜观察</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风高中生站在小山坡上，身旁是一个半透明的分格“黑箱”，箱中彩色小球由细线相连，学生手持放大镜观察 | file: images/hs-cover.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot hero" src="images/hs-cover.jpg" alt="黏土风高中生站在小山坡上，身旁是一个半透明的分格“黑箱”，箱中彩色小球由细线相连，学生手持放大镜观察" style="width:100%; max-width:100%; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风高中生站在小山坡上，身旁是一个半透明的分格“黑箱”，箱中彩色小球由细线相连，学生手持放大镜观察</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -590,17 +616,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         <div class="callout lav mt-16"><span class="quote-big">“按我的标准，它哪里还不够？我下一步改哪一项？”</span></div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-phil">
-            <div class="ground"></div>
-            <div class="clay k-peach judge eyes cheek"></div>
-            <div class="ant"></div>
-            <div class="clay k-butter antball"></div>
-            <div class="robot eyes"></div>
-            <div class="heart"></div>
-          </div>
-          <div class="ph-caption">黏土小人手持清单做取舍，旁边圆润的小机器人递来一张卡片，两者之间有一颗爱心形的“人的节点”</div>
-        </div>
+        <!-- Clay illustration slot: 黏土小人手持清单做取舍，旁边圆润的小机器人递来一张卡片，两者之间有一颗爱心形的“人的节点” | file: images/hs-philosophy-judge.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-philosophy-judge.jpg" alt="黏土小人手持清单做取舍，旁边圆润的小机器人递来一张卡片，两者之间有一颗爱心形的“人的节点”" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土小人手持清单做取舍，旁边圆润的小机器人递来一张卡片，两者之间有一颗爱心形的“人的节点”</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -635,16 +655,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-map">
-            <div class="path"></div>
-            <div class="clay k-coral pin p1 eyes">1</div>
-            <div class="clay k-butter pin p2">2</div>
-            <div class="clay k-mint pin p3">…</div>
-            <div class="clay k-lav pin p4">12</div>
-          </div>
-          <div class="ph-caption">黏土风弯弯曲曲的登山小路，沿途立着写有 1、2、…、12 的彩色路标小圆球，终点有一面小旗</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风弯弯曲曲的登山小路，沿途立着写有 1、2、…、12 的彩色路标小圆球，终点有一面小旗 | file: images/hs-map-12.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-map-12.jpg" alt="黏土风弯弯曲曲的登山小路，沿途立着写有 1、2、…、12 的彩色路标小圆球，终点有一面小旗" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风弯弯曲曲的登山小路，沿途立着写有 1、2、…、12 的彩色路标小圆球，终点有一面小旗</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -685,15 +700,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-probe">
-            <div class="blackbox"></div>
-            <div class="q">?</div>
-            <div class="mag"></div>
-            <div class="handle"></div>
-          </div>
-          <div class="ph-caption">黏土风放大镜对准一个圆角黑色小箱子，箱子正面有一个奶油色问号，周围散落彩色小探针</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风放大镜对准一个圆角黑色小箱子，箱子正面有一个奶油色问号，周围散落彩色小探针 | file: images/hs-l1-system.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l1-system.jpg" alt="黏土风放大镜对准一个圆角黑色小箱子，箱子正面有一个奶油色问号，周围散落彩色小探针" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风放大镜对准一个圆角黑色小箱子，箱子正面有一个奶油色问号，周围散落彩色小探针</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -732,13 +743,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-paper">
-            <div class="sheet"><b></b><b></b><b></b><b></b><u></u></div>
-            <div class="pencil"></div>
-          </div>
-          <div class="ph-caption">黏土风实验记录纸与一支圆滚滚的黄色铅笔，纸上画着空的系统图方框和表格线</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风实验记录纸与一支圆滚滚的黄色铅笔，纸上画着空的系统图方框和表格线 | file: images/hs-l1-lab.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l1-lab.jpg" alt="黏土风实验记录纸与一支圆滚滚的黄色铅笔，纸上画着空的系统图方框和表格线" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风实验记录纸与一支圆滚滚的黄色铅笔，纸上画着空的系统图方框和表格线</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -783,16 +792,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-sys">
-            <div class="fb"></div>
-            <div class="io in k-sky" style="background:linear-gradient(150deg,#E3F5FE,var(--sky));"></div>
-            <div class="clay k-lav core"></div>
-            <div class="io out" style="background:linear-gradient(150deg,#FFF6D6,var(--butter));"></div>
-            <div class="clay k-coral human eyes"></div>
-          </div>
-          <div class="ph-caption">黏土风系统流程图：左侧蓝色“输入”方块 → 中间紫色“模型”圆球 → 右侧黄色“输出”方块，上方一条白色弧线表示反馈回路，下方站着小人“人的节点”</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风系统流程图：左侧蓝色“输入”方块 → 中间紫色“模型”圆球 → 右侧黄色“输出”方块，上方一条白色弧线表示反馈回路，下方站着小人“人的节点” | file: images/hs-l1-loop.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l1-loop.jpg" alt="黏土风系统流程图：左侧蓝色“输入”方块 → 中间紫色“模型”圆球 → 右侧黄色“输出”方块，上方一条白色弧线表示反馈回路，下方站着小人“人的节点”" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风系统流程图：左侧蓝色“输入”方块 → 中间紫色“模型”圆球 → 右侧黄色“输出”方块，上方一条白色弧线表示反馈回路，下方站着小人“人的节点”</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -820,16 +824,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         <p class="fine mt-8">90 分钟版：开场压缩到 5′，互查并入 Breakdown，合计节省约 8′。</p>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-sys">
-            <div class="fb"></div>
-            <div class="io in" style="background:linear-gradient(150deg,#E3F5FE,var(--sky));"></div>
-            <div class="clay k-lav core"></div>
-            <div class="io out" style="background:linear-gradient(150deg,#FFF6D6,var(--butter));"></div>
-            <div class="clay k-mint human eyes"></div>
-          </div>
-          <div class="ph-caption">黏土风白板前，老师用彩色磁贴摆出“输入—模型—输出—反馈”的系统图，学生在下面举手提问</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风白板前，老师用彩色磁贴摆出“输入—模型—输出—反馈”的系统图，学生在下面举手提问 | file: images/hs-l1-script.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l1-script.jpg" alt="黏土风白板前，老师用彩色磁贴摆出“输入—模型—输出—反馈”的系统图，学生在下面举手提问" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风白板前，老师用彩色磁贴摆出“输入—模型—输出—反馈”的系统图，学生在下面举手提问</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -858,15 +857,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         <p class="fine mt-8">90 分钟版：三次探测减为两次，分享减为 2 组，合计约 90′；伦理检查与量规自评不得删除。</p>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-probe">
-            <div class="blackbox"></div>
-            <div class="q">P3</div>
-            <div class="mag"></div>
-            <div class="handle"></div>
-          </div>
-          <div class="ph-caption">黏土风学生用放大镜逐个检查标着 P1、P2、P3 的小探针卡片，旁边的黑箱微微打开一条缝</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风学生用放大镜逐个检查标着 P1、P2、P3 的小探针卡片，旁边的黑箱微微打开一条缝 | file: images/hs-l1-probes.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l1-probes.jpg" alt="黏土风学生用放大镜逐个检查标着 P1、P2、P3 的小探针卡片，旁边的黑箱微微打开一条缝" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风学生用放大镜逐个检查标着 P1、P2、P3 的小探针卡片，旁边的黑箱微微打开一条缝</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -917,13 +912,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-guide">
-            <div class="board"></div>
-            <div class="clay k-peach g eyes cheek"></div>
-          </div>
-          <div class="ph-caption">黏土风引导者站在薄荷绿小黑板前，黑板上贴着写有问号的彩色便签，手里拿着一张提示卡</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风引导者站在薄荷绿小黑板前，黑板上贴着写有问号的彩色便签，手里拿着一张提示卡 | file: images/hs-l1-tips.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l1-tips.jpg" alt="黏土风引导者站在薄荷绿小黑板前，黑板上贴着写有问号的彩色便签，手里拿着一张提示卡" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风引导者站在薄荷绿小黑板前，黑板上贴着写有问号的彩色便签，手里拿着一张提示卡</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -967,13 +960,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-paper">
-            <div class="sheet"><b></b><b></b><b></b><b></b><u></u></div>
-            <div class="pencil"></div>
-          </div>
-          <div class="ph-caption">黏土风论证写作纸，三段分别用珊瑚、薄荷、薰衣草色标出“假设”“证据”“局限”，一支铅笔斜放在旁边</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风论证写作纸，三段分别用珊瑚、薄荷、薰衣草色标出“假设”“证据”“局限”，一支铅笔斜放在旁边 | file: images/hs-l1-claims.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l1-claims.jpg" alt="黏土风论证写作纸，三段分别用珊瑚、薄荷、薰衣草色标出“假设”“证据”“局限”，一支铅笔斜放在旁边" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风论证写作纸，三段分别用珊瑚、薄荷、薰衣草色标出“假设”“证据”“局限”，一支铅笔斜放在旁边</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -1005,14 +996,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         <p class="small mt-8"><b>收束反思：</b>这个系统最不透明的一环是什么？作为使用者，你能负责的部分到哪里为止？</p>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-eth">
-            <div class="ground"></div>
-            <div class="shield"></div>
-            <div class="clay k-butter scale"></div>
-          </div>
-          <div class="ph-caption">黏土风薰衣草色盾牌，中间一个白色对勾，旁边是一架小天平，象征责任与权衡</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风薰衣草色盾牌，中间一个白色对勾，旁边是一架小天平，象征责任与权衡 | file: images/hs-l1-rubric.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l1-rubric.jpg" alt="黏土风薰衣草色盾牌，中间一个白色对勾，旁边是一架小天平，象征责任与权衡" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风薰衣草色盾牌，中间一个白色对勾，旁边是一架小天平，象征责任与权衡</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -1061,13 +1049,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-paper">
-            <div class="sheet"><b></b><b></b><b></b><b></b><u></u></div>
-            <div class="pencil"></div>
-          </div>
-          <div class="ph-caption">黏土风打印出来的 A4 工作纸，上面有系统图方框与探针日志表格，旁边放着铅笔和橡皮</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风打印出来的 A4 工作纸，上面有系统图方框与探针日志表格，旁边放着铅笔和橡皮 | file: images/hs-l1-worksheet-a.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l1-worksheet-a.jpg" alt="黏土风打印出来的 A4 工作纸，上面有系统图方框与探针日志表格，旁边放着铅笔和橡皮" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风打印出来的 A4 工作纸，上面有系统图方框与探针日志表格，旁边放着铅笔和橡皮</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -1124,14 +1110,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-eth">
-            <div class="ground"></div>
-            <div class="shield"></div>
-            <div class="clay k-peach scale"></div>
-          </div>
-          <div class="ph-caption">黏土风签署页：一支羽毛般圆润的笔正在签名栏上签字，旁边是薄荷绿盾牌印章</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风签署页：一支羽毛般圆润的笔正在签名栏上签字，旁边是薄荷绿盾牌印章 | file: images/hs-l1-worksheet-b.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l1-worksheet-b.jpg" alt="黏土风签署页：一支羽毛般圆润的笔正在签名栏上签字，旁边是薄荷绿盾牌印章" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风签署页：一支羽毛般圆润的笔正在签名栏上签字，旁边是薄荷绿盾牌印章</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -1170,15 +1153,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-mm">
-            <div class="poster"></div>
-            <div class="doc"><i></i><i></i><i></i><i></i></div>
-            <div class="clay k-sky speaker"></div>
-            <div class="ribbon"></div>
-          </div>
-          <div class="ph-caption">黏土风桌面上摆着海报、文稿和圆润的小音箱，一条薄荷绿丝带把三者连成一套材料</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风桌面上摆着海报、文稿和圆润的小音箱，一条薄荷绿丝带把三者连成一套材料 | file: images/hs-l2-multimodal.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l2-multimodal.jpg" alt="黏土风桌面上摆着海报、文稿和圆润的小音箱，一条薄荷绿丝带把三者连成一套材料" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风桌面上摆着海报、文稿和圆润的小音箱，一条薄荷绿丝带把三者连成一套材料</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -1218,15 +1197,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-mm">
-            <div class="poster"></div>
-            <div class="doc"><i></i><i></i><i></i><i></i></div>
-            <div class="clay k-butter speaker"></div>
-            <div class="ribbon"></div>
-          </div>
-          <div class="ph-caption">黏土风三张彩色卡片（图、文、声）围绕一张写有“意图说明书”的中心卡片排列，用细线相连</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风三张彩色卡片（图、文、声）围绕一张写有“意图说明书”的中心卡片排列，用细线相连 | file: images/hs-l2-intent.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l2-intent.jpg" alt="黏土风三张彩色卡片（图、文、声）围绕一张写有“意图说明书”的中心卡片排列，用细线相连" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风三张彩色卡片（图、文、声）围绕一张写有“意图说明书”的中心卡片排列，用细线相连</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -1258,15 +1233,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         <p class="fine mt-8">90 分钟版：音频简化为口播逐字稿 + 短试听，路演减为 3 组，合计约 90′；说明书锁定与两轮校验不得删除。</p>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-mm">
-            <div class="poster"></div>
-            <div class="doc"><i></i><i></i><i></i><i></i></div>
-            <div class="clay k-mint speaker"></div>
-            <div class="ribbon"></div>
-          </div>
-          <div class="ph-caption">黏土风时钟旁，三名学生围坐交叉检查海报、文稿与音频，桌上有一张彩色校验表</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风时钟旁，三名学生围坐交叉检查海报、文稿与音频，桌上有一张彩色校验表 | file: images/hs-l2-multimodal.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l2-crosscheck.jpg" alt="黏土风时钟旁，三名学生围坐交叉检查海报、文稿与音频，桌上有一张彩色校验表" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风时钟旁，三名学生围坐交叉检查海报、文稿与音频，桌上有一张彩色校验表</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -1316,13 +1287,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-guide">
-            <div class="board"></div>
-            <div class="clay k-lav g eyes cheek"></div>
-          </div>
-          <div class="ph-caption">黏土风引导者举着写有“先锁意图”的提示卡，身后黑板贴着图、文、声三色便签</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风引导者举着写有“先锁意图”的提示卡，身后黑板贴着图、文、声三色便签 | file: images/hs-l2-tips.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l2-tips.jpg" alt="黏土风引导者举着写有“先锁意图”的提示卡，身后黑板贴着图、文、声三色便签" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风引导者举着写有“先锁意图”的提示卡，身后黑板贴着图、文、声三色便签</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -1363,13 +1332,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-paper">
-            <div class="sheet"><b></b><b></b><b></b><b></b><u></u></div>
-            <div class="pencil"></div>
-          </div>
-          <div class="ph-caption">黏土风句式卡片，三张分别写着“说明书”“冲突”“来源”，叠放在一本圆角笔记本上</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风句式卡片，三张分别写着“说明书”“冲突”“来源”，叠放在一本圆角笔记本上 | file: images/hs-l2-stems.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l2-stems.jpg" alt="黏土风句式卡片，三张分别写着“说明书”“冲突”“来源”，叠放在一本圆角笔记本上" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风句式卡片，三张分别写着“说明书”“冲突”“来源”，叠放在一本圆角笔记本上</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -1401,14 +1368,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         <p class="small mt-8"><b>收束反思：</b>哪一次跨模态冲突是模型无法自行发现的？若明天要公开发布，你还缺哪一项人的审核？</p>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-eth">
-            <div class="ground"></div>
-            <div class="shield"></div>
-            <div class="clay k-sky scale"></div>
-          </div>
-          <div class="ph-caption">黏土风审核印章落在一套海报与文稿上，旁边薰衣草盾牌表示发布前的人的把关</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风审核印章落在一套海报与文稿上，旁边薰衣草盾牌表示发布前的人的把关 | file: images/hs-l2-gate.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l2-gate.jpg" alt="黏土风审核印章落在一套海报与文稿上，旁边薰衣草盾牌表示发布前的人的把关" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风审核印章落在一套海报与文稿上，旁边薰衣草盾牌表示发布前的人的把关</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -1459,13 +1423,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-paper">
-            <div class="sheet"><b></b><b></b><b></b><b></b><u></u></div>
-            <div class="pencil"></div>
-          </div>
-          <div class="ph-caption">黏土风意图说明书表格工作纸，左侧标签栏为薄荷绿，右侧为空白书写格</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风意图说明书表格工作纸，左侧标签栏为薄荷绿，右侧为空白书写格 | file: images/hs-l2-worksheet-a.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l2-worksheet-a.jpg" alt="黏土风意图说明书表格工作纸，左侧标签栏为薄荷绿，右侧为空白书写格" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风意图说明书表格工作纸，左侧标签栏为薄荷绿，右侧为空白书写格</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -1521,15 +1483,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-mm">
-            <div class="poster"></div>
-            <div class="doc"><i></i><i></i><i></i><i></i></div>
-            <div class="clay k-lav speaker"></div>
-            <div class="ribbon"></div>
-          </div>
-          <div class="ph-caption">黏土风校验表工作纸，表格中有“是 / 否”勾选框，旁边一支圆润铅笔正在打勾</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风校验表工作纸，表格中有“是 / 否”勾选框，旁边一支圆润铅笔正在打勾 | file: images/hs-l2-worksheet-b.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-l2-worksheet-b.jpg" alt="黏土风校验表工作纸，表格中有“是 / 否”勾选框，旁边一支圆润铅笔正在打勾" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风校验表工作纸，表格中有“是 / 否”勾选框，旁边一支圆润铅笔正在打勾</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -1555,13 +1513,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         <div class="callout mint mt-12 small"><b>递进逻辑：</b>第 1 课学会拆解别人的系统，第 3–4 课开始定义与改进自己的助手，第 5 课把外部规范变成项目决定。</div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-road">
-            <div class="road"></div>
-            <div class="clay k-mint car eyes"></div>
-          </div>
-          <div class="ph-caption">黏土风小汽车沿着奶油色小路前进，路边立着写有 3、4、5、6 的彩色里程碑</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风小汽车沿着奶油色小路前进，路边立着写有 3、4、5、6 的彩色里程碑 | file: images/hs-overview.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-overview.jpg" alt="黏土风小汽车沿着奶油色小路前进，路边立着写有 3、4、5、6 的彩色里程碑" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风小汽车沿着奶油色小路前进，路边立着写有 3、4、5、6 的彩色里程碑</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -1589,13 +1545,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         <p class="fine mt-8">第 11 课的“压力测试”是对自建系统的安全与伦理评估，重点是失败模式、偏见与误用，而不是对外部系统的侵入或破解。</p>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-road">
-            <div class="road"></div>
-            <div class="clay k-lav car eyes"></div>
-          </div>
-          <div class="ph-caption">黏土风多个彩色小机器人手拉手协作搬运积木，旁边一块写有“人的仲裁”的小牌子</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风多个彩色小机器人手拉手协作搬运积木，旁边一块写有“人的仲裁”的小牌子 | file: images/hs-illus-23.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-illus-23.jpg" alt="黏土风多个彩色小机器人手拉手协作搬运积木，旁边一块写有“人的仲裁”的小牌子" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风多个彩色小机器人手拉手协作搬运积木，旁边一块写有“人的仲裁”的小牌子</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -1650,15 +1604,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-show">
-            <div class="curtain-l"></div>
-            <div class="curtain-r"></div>
-            <div class="clay k-butter star"></div>
-            <div class="stage"></div>
-          </div>
-          <div class="ph-caption">黏土风小舞台，珊瑚红幕布向两侧拉开，舞台中央一颗奶油黄星星，台下坐着彩色小球观众</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风小舞台，珊瑚红幕布向两侧拉开，舞台中央一颗奶油黄星星，台下坐着彩色小球观众 | file: images/hs-capstone.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-capstone.jpg" alt="黏土风小舞台，珊瑚红幕布向两侧拉开，舞台中央一颗奶油黄星星，台下坐着彩色小球观众" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风小舞台，珊瑚红幕布向两侧拉开，舞台中央一颗奶油黄星星，台下坐着彩色小球观众</div>
+</div>
       </div>
     </div>
   </div></div>
@@ -1700,15 +1650,11 @@ table.compact th, table.compact td { padding: 6px 9px; }
         </div>
       </div>
       <div class="art">
-        <div class="img-placeholder">
-          <div class="ph-scene sc-close">
-            <div class="ground"></div>
-            <div class="out"></div>
-            <div class="printer"></div>
-            <div class="tray"></div>
-          </div>
-          <div class="ph-caption">黏土风圆角小打印机吐出一张 A4 工作纸，旁边叠放着彩色文件夹与铅笔</div>
-        </div>
+        <!-- Clay illustration slot: 黏土风圆角小打印机吐出一张 A4 工作纸，旁边叠放着彩色文件夹与铅笔 | file: images/hs-print-sheet.jpg -->
+<div class="img-slot-wrap">
+  <img class="img-slot" src="images/hs-print-sheet.jpg" alt="黏土风圆角小打印机吐出一张 A4 工作纸，旁边叠放着彩色文件夹与铅笔" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <div class="ph-caption">黏土风圆角小打印机吐出一张 A4 工作纸，旁边叠放着彩色文件夹与铅笔</div>
+</div>
       </div>
     </div>
   </div></div>

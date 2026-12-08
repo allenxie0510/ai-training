@@ -144,35 +144,7 @@ h3{font-size:21px;line-height:1.3;font-weight:900}
 .pill.coral{background:#FFE0DC}.pill.mint{background:#D7F0ED}.pill.butter{background:#FFF2C7}.pill.lav{background:#E9E0F8}.pill.sky{background:#DDF3FE}.pill.peach{background:#FFE3D9}
 
 /* ---------- image placeholder ---------- */
-.img-placeholder{position:relative;border-radius:28px;overflow:hidden;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:18px 16px 14px;text-align:center;isolation:isolate;
-  background:linear-gradient(150deg,#FFF7EC 0%,#FFE9D6 55%,#FFE0E6 100%);
-  box-shadow:0 3px 0 rgba(255,255,255,.9) inset,0 -10px 18px rgba(190,130,90,.10) inset,0 7px 0 rgba(190,130,90,.16),0 18px 32px rgba(120,80,60,.14);
-  border:3px dashed rgba(255,255,255,.9)}
-.img-placeholder .blob{position:absolute;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;z-index:-1;filter:saturate(1.05);
-  box-shadow:0 6px 0 rgba(0,0,0,.05) inset,0 -8px 14px rgba(0,0,0,.06) inset,0 10px 20px rgba(120,80,60,.14)}
-.img-placeholder .b1{width:58%;aspect-ratio:1.1;left:-10%;top:-14%;background:linear-gradient(145deg,#FFE082,#FFAB91)}
-.img-placeholder .b2{width:52%;aspect-ratio:1;right:-12%;bottom:-10%;background:linear-gradient(145deg,#80CBC4,#81D4FA)}
-.img-placeholder .b3{width:26%;aspect-ratio:1;right:10%;top:6%;background:linear-gradient(145deg,#E1D5F5,#B39DDB);border-radius:50%}
-.img-placeholder .emoji{font-size:64px;line-height:1;filter:drop-shadow(0 6px 6px rgba(120,80,60,.22));margin:6px 0 10px}
-.img-placeholder .emoji .e2{font-size:.8em;margin-left:-10px}
-.img-placeholder figcaption,.img-placeholder .cap{margin-top:auto;font-weight:800;font-size:15px;color:#5D4037;background:rgba(255,253,248,.86);
-  padding:6px 14px;border-radius:999px;box-shadow:var(--sh-soft)}
-.img-placeholder.t-mint{background:linear-gradient(150deg,#F1FBF9,#DDF4F1 60%,#E3F2FD)}
-.img-placeholder.t-mint .b1{background:linear-gradient(145deg,#B2DFDB,#80CBC4)}
-.img-placeholder.t-mint .b2{background:linear-gradient(145deg,#FFE082,#FFF9C4)}
-.img-placeholder.t-lav{background:linear-gradient(150deg,#F8F4FE,#ECE3FA 60%,#FCE4EC)}
-.img-placeholder.t-lav .b1{background:linear-gradient(145deg,#D1C4E9,#B39DDB)}
-.img-placeholder.t-lav .b2{background:linear-gradient(145deg,#FFCCBC,#FFAB91)}
-.img-placeholder.t-sky{background:linear-gradient(150deg,#F0FAFF,#DCF3FE 60%,#E0F2F1)}
-.img-placeholder.t-sky .b1{background:linear-gradient(145deg,#B3E5FC,#81D4FA)}
-.img-placeholder.t-sky .b2{background:linear-gradient(145deg,#C8E6C9,#80CBC4)}
-.img-placeholder.t-coral{background:linear-gradient(150deg,#FFF6F4,#FFE2DD 60%,#FFF3E0)}
-.img-placeholder.t-coral .b1{background:linear-gradient(145deg,#FFAB91,#FF8A80)}
-.img-placeholder.t-coral .b2{background:linear-gradient(145deg,#FFF59D,#FFE082)}
-.img-placeholder.wide{min-height:130px;flex-direction:row;gap:18px;justify-content:flex-start;text-align:left}
-.img-placeholder.wide .emoji{margin:0}
-.img-placeholder.wide figcaption{margin:0}
+/* (removed unused img-placeholder CSS; using .img-slot) */
 
 /* ---------- tables ---------- */
 table{width:100%;border-collapse:separate;border-spacing:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:var(--sh-soft);font-size:15.5px}
@@ -281,7 +253,6 @@ table.wt td{height:34px}
 
 /* ================= pure-CSS clay scenes ================= */
 .scene{position:relative;flex:1 1 auto;width:100%;min-height:150px;margin:4px 0 10px;pointer-events:none}
-.img-placeholder.wide .scene{flex:0 0 300px;min-height:140px;width:300px}
 .clay{position:absolute}
 /* clay material helper */
 .m{box-shadow:inset -8px -10px 16px rgba(120,70,50,.16), inset 7px 8px 12px rgba(255,255,255,.75), 0 10px 16px rgba(120,80,60,.20)}
@@ -433,6 +404,46 @@ table.wt td{height:34px}
 .slide::after{width:260px;height:220px;left:-90px;bottom:-100px;background:linear-gradient(145deg,#B2DFDB,#B3E5FC)}
 .slide{isolation:isolate}
 
+
+
+/* --- Gestalt spacing + real image slots (2026-12-08) --- */
+body{font-size:18px; line-height:1.65;}
+.slide{gap:20px; padding:8px;}
+.slide-head{gap:12px; margin-bottom:8px;}
+.slide-head h2{margin:4px 0 0;}
+.card{padding:32px 34px; border-radius:28px;}
+.card h3{margin:0 0 14px; font-size:22px; line-height:1.35;}
+.card p{margin:0 0 12px; line-height:1.65;}
+.card ul,.card ol{margin:8px 0 0; padding-left:24px;}
+.card li{margin:8px 0; line-height:1.65;}
+.kicker{margin-bottom:6px;}
+.lead,.lede{line-height:1.7; margin:10px 0 16px;}
+.grid{gap:20px;}
+.g2,.g3,.g4,.fbi,.flow{gap:18px;}
+.split,.split-l,.split-s{gap:22px;}
+.sheet{padding:28px 32px; gap:14px;}
+.wbox{padding:14px 16px; margin-bottom:4px;}
+.callout{padding:18px 22px; margin:12px 0; line-height:1.65;}
+.disclaimer{padding:16px 20px; line-height:1.65; margin-top:8px;}
+.meta-row{gap:14px;}
+.meta-row .card{padding:16px 20px;}
+h1{line-height:1.15; margin:0 0 8px;}
+h2{font-size:38px; line-height:1.25; margin:0 0 10px;}
+h3{line-height:1.35;}
+p{line-height:1.65;}
+ul,ol{line-height:1.65;}
+.stem{padding:14px 18px; margin:10px 0; line-height:1.65;}
+.arrow-note{padding:12px 18px; margin:10px 0;}
+table th,table td{padding:12px 14px; line-height:1.55;}
+.img-slot{display:block; width:100%; max-width:600px; border-radius:24px; margin:20px 0;
+  background:linear-gradient(150deg,#FFF6EA,#FFE8D6 55%,#E8F5F3); box-shadow:var(--sh-soft);
+  min-height:160px; object-fit:cover; border:3px solid rgba(255,255,255,.95);}
+.img-slot.wide{max-width:760px; min-height:180px;}
+.img-slot.hero{max-width:100%; min-height:280px;}
+figure.img-slot-wrap{margin:0; display:flex; flex-direction:column; align-items:flex-start; gap:10px;}
+figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; line-height:1.5;
+  background:rgba(255,253,248,.9); padding:8px 14px; border-radius:999px; box-shadow:var(--sh-soft);}
+
 </style>
 </head>
 <body>
@@ -460,11 +471,11 @@ table.wt td{height:34px}
         <div class="card c-sky"><b>第 12 课</b>可演示项目 + 伦理声明</div>
       </div>
     </div>
-    <figure class="img-placeholder t-coral" style="min-height:420px">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="kid floaty" style="left:4%;bottom:6%"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m up"></i><i class="body c-sk m"></i></div><div class="magnifier floaty d2" style="left:30%;bottom:40%"></div><div class="paper checklist" style="left:40%;bottom:8%;width:30%;height:58%;transform:rotate(-3deg)"><b style="font-size:14px;color:#6D4C41">标准清单</b><div class="ln m"><span class="tick"></span></div><div class="ln c"><span class="tick"></span></div><div class="ln"></div><div class="ln s"></div></div><div class="robot floaty d3" style="right:2%;bottom:6%"><i class="ant"></i><i class="ear l c-la m"></i><i class="ear r c-la m"></i><i class="head c-mi m"></i><i class="face"></i><i class="eye l"></i><i class="eye r"></i><i class="arm l c-mi m"></i><i class="arm r c-mi m"></i><i class="body c-mi m"></i><i class="belly"></i></div></div>
-      <figcaption>插画：黏土学生举着放大镜，和黏土机器人一起查看一张“标准清单”</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土学生举着放大镜，和黏土机器人一起查看一张“标准清单” | file: images/ms-cover.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot hero" src="images/ms-cover.jpg" alt="黏土学生举着放大镜，和黏土机器人一起查看一张“标准清单”" style="width:100%; max-width:100%; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土学生举着放大镜，和黏土机器人一起查看一张“标准清单”</figcaption>
+</figure>
   </div>
   <p class="disclaimer">文中对 AI4K12、Alpha School Guides 的提及仅为设计参考，不构成合作、认证、授权或效果承诺；工具只按“类型”描述，不绑定任何采购产品。</p>
 </section>
@@ -485,11 +496,11 @@ table.wt td{height:34px}
       <div class="card c-peach"><h3><span class="badge">06</span>收尾</h3><p>使用建议、打印说明、免责声明。</p></div>
     </div>
     <div class="grid" style="grid-template-rows:1fr auto">
-      <figure class="img-placeholder t-sky">
-        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><div class="path" style="left:8%;top:6%;width:84%;height:90%"></div><div class="house c-cr m floaty d1" style="left:12%;top:58%"></div><div class="house c-bu m floaty d2" style="left:30%;top:72%"></div><div class="house c-mi m floaty d3" style="left:52%;top:74%"></div><div class="house c-la m floaty d1" style="left:72%;top:60%"></div><div class="house c-sk m floaty d2" style="left:78%;top:22%"></div><div class="house c-pe m floaty d3" style="left:56%;top:8%"></div><div class="house c-cr m floaty d1" style="left:32%;top:6%"></div><div class="house c-bu m floaty d2" style="left:12%;top:20%"></div><div class="flag" style="right:8%;top:34%"></div></div>
-        <figcaption>插画：黏土地图小路串起 12 个彩色小屋</figcaption>
-      </figure>
+      <!-- Clay illustration slot: 插画：黏土地图小路串起 12 个彩色小屋 | file: images/ms-guide-map.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-guide-map.jpg" alt="黏土地图小路串起 12 个彩色小屋" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土地图小路串起 12 个彩色小屋</figcaption>
+</figure>
       <div class="card">
         <h3>⌨️ 翻页方式</h3>
         <ul>
@@ -532,11 +543,11 @@ table.wt td{height:34px}
         <p class="small muted">好看、流利、自信，都不等于正确。</p>
       </div>
     </div>
-    <figure class="img-placeholder t-mint">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="robot floaty d3" style="right:4%;bottom:6%;opacity:.92"><i class="ant"></i><i class="ear l c-la m"></i><i class="ear r c-la m"></i><i class="head c-la m"></i><i class="face"></i><i class="eye l"></i><i class="eye r"></i><i class="arm l c-la m"></i><i class="arm r c-la m"></i><i class="body c-la m"></i><i class="belly"></i></div><div class="kid floaty" style="left:6%;bottom:6%"><i class="hair c-bu m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-mi m"></i></div><div class="note floaty d2" style="left:30%;bottom:34%;width:34%;height:46%;transform:rotate(-5deg);font-size:15px">我想要……<br><span style="display:block;height:4px;background:#E0C97A;margin:8px 6px;border-radius:2px"></span><span style="display:block;height:4px;background:#E0C97A;margin:8px 6px;border-radius:2px;width:60%"></span></div></div>
-      <figcaption>插画：黏土学生先在便签上写下“我想要……”，身后的机器人才开机</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土学生先在便签上写下“我想要……”，身后的机器人才开机 | file: images/ms-philosophy-intent.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-philosophy-intent.jpg" alt="黏土学生先在便签上写下“我想要……”，身后的机器人才开机" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土学生先在便签上写下“我想要……”，身后的机器人才开机</figcaption>
+</figure>
   </div>
 </section>
 
@@ -571,11 +582,11 @@ table.wt td{height:34px}
         两者之间必须留一个明确的<b>人的节点</b>：复核、选择、拒绝或改写。</p>
       </div>
     </div>
-    <figure class="img-placeholder t-lav">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><div class="belt floaty" style="left:12%;top:4%;width:76%;height:86%"></div><div class="kid " style="left:50%;bottom:18%;margin-left:-48px;transform:scale(.85)"><i class="hair c-la m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-bu m"></i></div><div class="btn-round c-co m floaty d2" style="left:40%;top:4%;width:56px;height:56px">复核</div><div class="btn-round c-mi m floaty d3" style="right:6%;bottom:18%;width:40px;height:40px;font-size:18px">↻</div></div>
-      <figcaption>插画：黏土传送带绕成圆圈，学生站在中间按下一个“复核”按钮</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土传送带绕成圆圈，学生站在中间按下一个“复核”按钮 | file: images/ms-human-loop.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-human-loop.jpg" alt="黏土传送带绕成圆圈，学生站在中间按下一个“复核”按钮" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土传送带绕成圆圈，学生站在中间按下一个“复核”按钮</figcaption>
+</figure>
   </div>
 </section>
 
@@ -598,11 +609,11 @@ table.wt td{height:34px}
       </div>
       <div class="arrow-note">🔄 验证之后回到 Find：发现新的需求或更清楚的标准，再走一轮</div>
     </div>
-    <figure class="img-placeholder t-coral">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="door c-bu m" style="right:10%;bottom:8%"><i class="knob"></i><b style="position:absolute;left:0;right:0;top:14px;text-align:center;font-size:13px;color:#6D4C41">判断力</b></div><div class="kid floaty" style="left:6%;bottom:6%"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-la m"></i></div><div class="key c-bu m floaty d2" style="left:34%;bottom:62%">F</div><div class="key c-mi m floaty d3" style="left:40%;bottom:42%">B</div><div class="key c-sk m floaty" style="left:36%;bottom:22%">I</div></div>
-      <figcaption>插画：黏土小侦探拿着三把钥匙 F、B、I，打开一扇“判断力”的门</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土小侦探拿着三把钥匙 F、B、I，打开一扇“判断力”的门 | file: images/ms-fbi-keys.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-fbi-keys.jpg" alt="黏土小侦探拿着三把钥匙 F、B、I，打开一扇“判断力”的门" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土小侦探拿着三把钥匙 F、B、I，打开一扇“判断力”的门</figcaption>
+</figure>
   </div>
 </section>
 
@@ -636,11 +647,11 @@ table.wt td{height:34px}
         </div>
       </div>
     </div>
-    <figure class="img-placeholder t-sky">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="books" style="left:8%;bottom:10%"><i class="c-co m" style="height:100px"></i><i class="c-mi m" style="height:120px"></i><i class="c-bu m" style="height:90px"></i><i class="c-la m" style="height:112px;transform:rotate(8deg)"></i><i class="c-sk m" style="height:96px"></i></div><div class="compass m floaty" style="right:12%;bottom:30%"></div><div class="tag-card c-cr m" style="right:6%;bottom:8%;padding-left:22px">参考 ≠ 照搬</div></div>
-      <figcaption>插画：黏土书架旁一个小指南针，指向“参考”而不是“照搬”</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土书架旁一个小指南针，指向“参考”而不是“照搬” | file: images/ms-illus-06.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-illus-06.jpg" alt="黏土书架旁一个小指南针，指向“参考”而不是“照搬”" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土书架旁一个小指南针，指向“参考”而不是“照搬”</figcaption>
+</figure>
   </div>
 </section>
 
@@ -669,11 +680,11 @@ table.wt td{height:34px}
         <tr><td class="t">12 🏁</td><td>完整项目路演</td><td>3–5 分钟演示 + 书面伦理边界声明</td></tr>
       </tbody>
     </table>
-    <figure class="img-placeholder t-mint">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><div class="path" style="left:10%;top:8%;width:80%;height:84%;transform:rotate(20deg)"></div><div class="tag-card c-co m floaty" style="left:6%;bottom:10%;padding-left:22px">起点·分身</div><div class="house c-mi m" style="left:30%;top:50%;transform:scale(.7)"></div><div class="house c-bu m" style="left:50%;top:30%;transform:scale(.7)"></div><div class="house c-la m" style="left:62%;top:56%;transform:scale(.7)"></div><div class="flag floaty d2" style="right:10%;top:6%"></div><div class="tag-card c-bu m" style="right:2%;bottom:6%;padding-left:22px">终点·路演</div></div>
-      <figcaption>插画：黏土小路从起点“分身”蜿蜒到终点“路演旗”</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土小路从起点“分身”蜿蜒到终点“路演旗” | file: images/ms-illus-07.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-illus-07.jpg" alt="黏土小路从起点“分身”蜿蜒到终点“路演旗”" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土小路从起点“分身”蜿蜒到终点“路演旗”</figcaption>
+</figure>
   </div>
 </section>
 
@@ -695,11 +706,11 @@ table.wt td{height:34px}
       <div class="card"><h3>⏱️ 90 分钟版</h3><p class="small">压缩实践与分享，仍须完成<b>至少两轮</b>对照，伦理检查与验证不可删。</p></div>
       <div class="card"><h3>⏱️ 120 分钟版</h3><p class="small">增加第三轮迭代，分享更接近<b>路演式</b>陈述与问答。</p></div>
     </div>
-    <figure class="img-placeholder wide t-lav">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><div class="clay m" style="left:-5%;right:-5%;bottom:18%;height:34%;border-radius:50%;background:linear-gradient(90deg,#81D4FA,#B3E5FC,#81D4FA);transform:rotate(-4deg)"></div><div class="clay m" style="left:4%;bottom:30%;width:22%;height:34%;border-radius:50% 50% 0 0;border:10px solid #FF8A80;border-bottom:0;background:transparent;box-shadow:none"></div><div class="clay m" style="left:23%;bottom:32%;width:22%;height:34%;border-radius:50% 50% 0 0;border:10px solid #FFE082;border-bottom:0;background:transparent;box-shadow:none"></div><div class="clay m" style="left:42%;bottom:34%;width:22%;height:34%;border-radius:50% 50% 0 0;border:10px solid #80CBC4;border-bottom:0;background:transparent;box-shadow:none"></div><div class="clay m" style="left:61%;bottom:36%;width:22%;height:34%;border-radius:50% 50% 0 0;border:10px solid #B39DDB;border-bottom:0;background:transparent;box-shadow:none"></div><div class="clay m" style="left:80%;bottom:38%;width:22%;height:34%;border-radius:50% 50% 0 0;border:10px solid #FFAB91;border-bottom:0;background:transparent;box-shadow:none"></div></div>
-      <figcaption>插画：黏土小河沿同一条河床流过五种颜色的小桥</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土小河沿同一条河床流过五种颜色的小桥 | file: images/ms-illus-08.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot wide" src="images/ms-illus-08.jpg" alt="黏土小河沿同一条河床流过五种颜色的小桥" style="width:100%; max-width:760px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土小河沿同一条河床流过五种颜色的小桥</figcaption>
+</figure>
   </div>
 </section>
 
@@ -714,11 +725,11 @@ table.wt td{height:34px}
     <div class="card c-mint"><b>方法</b>FBI 首次完整走通</div>
     <div class="card c-lav"><b>理念</b>自然交互 · 社会影响</div>
   </div>
-  <figure class="img-placeholder wide t-coral" style="width:min(760px,100%)">
-    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="kid floaty" style="left:6%;bottom:8%"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-sk m"></i></div><div class="mirror floaty d2" style="right:8%;bottom:10%;width:46%;height:80%"><div class="robot" style="left:50%;bottom:6%;margin-left:-52px;transform:scale(.8);transform-origin:bottom center"><i class="ant"></i><i class="head c-la m" style="border-radius:50%"></i><i class="face"></i><i class="eye l"></i><i class="eye r"></i><i class="body c-bu m"></i></div></div><div class="star floaty d3" style="right:4%;top:6%"></div></div>
-    <figcaption>插画：黏土学生站在一面圆镜子前，镜中是一个黏土风格的原创角色，而不是本人照片</figcaption>
-  </figure>
+  <!-- Clay illustration slot: 插画：黏土学生站在一面圆镜子前，镜中是一个黏土风格的原创角色，而不是本人照片 | file: images/ms-l1-avatar.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot wide" src="images/ms-l1-avatar.jpg" alt="黏土学生站在一面圆镜子前，镜中是一个黏土风格的原创角色，而不是本人照片" style="width:100%; max-width:760px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土学生站在一面圆镜子前，镜中是一个黏土风格的原创角色，而不是本人照片</figcaption>
+</figure>
 </section>
 
 <!-- ============ 10 L1 学情与目标 ============ -->
@@ -747,11 +758,11 @@ table.wt td{height:34px}
           <li>尊重肖像与隐私，拒绝用他人面容当素材。</li></ul></div>
       </div>
     </div>
-    <figure class="img-placeholder t-mint">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><div class="clay m" style="left:6%;top:8%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#FFE082 0 22%,#FF8A80 23% 42%,#fff 43% 62%,#80CBC4 63% 100%)"></div><b style="position:absolute;left:6%;top:8%;width:120px;height:120px;display:grid;place-items:center;color:#5D4037;font-size:15px">标准</b><div class="pencil c-bu m" style="left:34%;top:2%"></div><div class="tag-card c-sk m floaty" style="right:6%;top:6%;padding-left:22px">知识</div><div class="tag-card c-mi m floaty d2" style="right:12%;top:38%;padding-left:22px">技能</div><div class="tag-card c-pe m floaty d3" style="right:4%;bottom:8%;padding-left:22px">态度</div></div>
-      <figcaption>插画：黏土飞镖靶心写着“标准”，旁边三张小卡片写着知识、技能、态度</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土飞镖靶心写着“标准”，旁边三张小卡片写着知识、技能、态度 | file: images/ms-l1-goals.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l1-goals.jpg" alt="黏土飞镖靶心写着“标准”，旁边三张小卡片写着知识、技能、态度" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土飞镖靶心写着“标准”，旁边三张小卡片写着知识、技能、态度</figcaption>
+</figure>
   </div>
 </section>
 
@@ -783,11 +794,11 @@ table.wt td{height:34px}
       <li>不收集学生证件照作“变脸”示范</li>
       <li>不要求模仿在世明星的可识别形象</li>
       <li>不把某商业工具写成“本校指定平台”</li></ul></div>
-    <figure class="img-placeholder t-lav">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="bag c-pe m" style="left:50%;bottom:6%;margin-left:-55px"><i class="pocket"></i></div><div class="paper" style="left:16%;bottom:40%;width:26%;height:50%;transform:rotate(-12deg)"><div class="ln c"></div><div class="ln"></div><div class="ln s"></div></div><div class="screen floaty d2" style="left:40%;bottom:52%;width:26%;height:40%"></div><div class="note floaty d3" style="right:12%;bottom:44%;width:22%;height:34%;transform:rotate(10deg)">便签</div></div>
-      <figcaption>插画：打开的黏土书包里装着平板、便签和工作纸</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：打开的黏土书包里装着平板、便签和工作纸 | file: images/ms-l1-materials.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l1-materials.jpg" alt="打开的黏土书包里装着平板、便签和工作纸" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：打开的黏土书包里装着平板、便签和工作纸</figcaption>
+</figure>
   </div>
 </section>
 
@@ -808,11 +819,11 @@ table.wt td{height:34px}
         <tr><td class="t">40–55</td><td><b>对照</b></td><td>全班暂停，示范如何标记“模型擅自添加的元素”。</td><td>逐项对照六项标准打 ✓ / ✗，注明模型自己加入了什么。</td></tr>
       </tbody>
     </table>
-    <figure class="img-placeholder t-sky">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="kid floaty" style="left:2%;bottom:6%;transform:scale(.9)"><i class="hair c-la m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m up"></i><i class="body c-mi m"></i></div><div class="clock floaty d2" style="left:28%;bottom:44%"><i class="knob"></i></div><div class="thumb c-bu m" style="right:22%;bottom:12%;width:22%;height:44%;transform:rotate(-6deg)"></div><div class="thumb c-sk m" style="right:4%;bottom:16%;width:22%;height:44%;transform:rotate(6deg)"></div><div class="kid " style="right:8%;bottom:2%;transform:scale(.55)"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-pe m"></i></div></div>
-      <figcaption>插画：黏土老师举着大号计时器，学生在桌前比较两张角色图</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土老师举着大号计时器，学生在桌前比较两张角色图 | file: images/ms-l1-script.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l1-script.jpg" alt="黏土老师举着大号计时器，学生在桌前比较两张角色图" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土老师举着大号计时器，学生在桌前比较两张角色图</figcaption>
+</figure>
   </div>
 </section>
 
@@ -833,11 +844,11 @@ table.wt td{height:34px}
       </tbody>
     </table>
     <div style="display:flex;flex-direction:column;gap:12px">
-      <figure class="img-placeholder t-lav grow">
-        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="kid floaty" style="left:2%;bottom:4%;transform:scale(.85)"><i class="hair c-bu m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-co m"></i></div><div class="screen floaty d2" style="left:30%;bottom:22%;width:40%;height:62%;padding:10px"><div style="font-size:12px;font-weight:900;color:#6A4FB3">提示词</div><div style="height:5px;background:#D1C4E9;border-radius:3px;margin:8px 0"></div><div style="height:5px;background:#FFAB91;border-radius:3px;margin:8px 0;width:70%"></div><div style="height:5px;background:#80CBC4;border-radius:3px;margin:8px 0;width:85%"></div></div><div class="robot floaty d3" style="right:0%;bottom:4%;transform:scale(.85)"><i class="ant"></i><i class="ear l c-la m"></i><i class="ear r c-la m"></i><i class="head c-mi m"></i><i class="face"></i><i class="eye l"></i><i class="eye r"></i><i class="arm l c-mi m"></i><i class="arm r c-mi m"></i><i class="body c-mi m"></i><i class="belly"></i></div></div>
-        <figcaption>插画：学生和黏土机器人一起改提示词</figcaption>
-      </figure>
+      <!-- Clay illustration slot: 插画：学生和黏土机器人一起改提示词 | file: images/ms-l1-worksheet-b.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l1-worksheet-b.jpg" alt="学生和黏土机器人一起改提示词" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：学生和黏土机器人一起改提示词</figcaption>
+</figure>
       <div class="callout small">缓冲时间用于登录延误或深度互评，不可用来“再多生成几张玩玩”而不做对照。</div>
     </div>
   </div>
@@ -880,11 +891,11 @@ table.wt td{height:34px}
       <div class="card c-sky" style="grid-column:1/-1"><h3>🪜 差异化</h3>
         <p class="small"><b>支持：</b>标准模板 + 示例提示，只完成两轮，可口头先说再写。　　<b>延伸：</b>同一意图做三套风格系统；或为分身写简短角色设定，并指出哪些设定模型无法可靠遵守。</p></div>
     </div>
-    <figure class="img-placeholder t-coral">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="ladder" style="left:36%;bottom:4%"><i style="top:14%"></i><i style="top:36%"></i><i style="top:58%"></i><i style="top:80%"></i></div><div class="kid " style="left:4%;bottom:4%;transform:scale(.85)"><i class="hair c-la m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-sk m"></i></div><div class="kid floaty" style="left:34%;bottom:30%;transform:scale(.7)"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m up"></i><i class="body c-bu m"></i></div><div class="star floaty d2" style="right:18%;top:2%"></div><div class="tag-card c-bu m" style="right:4%;top:30%;padding-left:22px">标准</div></div>
-      <figcaption>插画：黏土老师扶着梯子，学生向上够一张高处的“标准”星星</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土老师扶着梯子，学生向上够一张高处的“标准”星星 | file: images/ms-l1-tips.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l1-tips.jpg" alt="黏土老师扶着梯子，学生向上够一张高处的“标准”星星" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土老师扶着梯子，学生向上够一张高处的“标准”星星</figcaption>
+</figure>
   </div>
 </section>
 
@@ -913,11 +924,11 @@ table.wt td{height:34px}
       <div class="stem"><b>验证：</b>六项里已满足______；仍不足______；模型擅自加入了______，我的决定是保留 / 删除，因为______。</div>
       <div class="stem"><b>互评：</b>按照你的第__项标准，我觉得这张图______；你可以试试______。</div>
     </div>
-    <figure class="img-placeholder t-mint">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="blocks" style="left:6%;bottom:8%"><i class="c-co m"></i><i class="c-bu m" style="height:44px"></i><i class="c-mi m"></i><i class="c-la m" style="height:50px"></i></div><div class="bubble c-bu m floaty" style="right:6%;top:6%;width:56%;height:70%;border-radius:46% 54% 50% 50%/55% 55% 45% 45%">句式支架<br>我的意图是……</div></div>
-      <figcaption>插画：黏土积木一块块拼成一个对话气泡</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土积木一块块拼成一个对话气泡 | file: images/ms-l1-stems.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l1-stems.jpg" alt="黏土积木一块块拼成一个对话气泡" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土积木一块块拼成一个对话气泡</figcaption>
+</figure>
   </div>
 </section>
 
@@ -941,11 +952,11 @@ table.wt td{height:34px}
           <li>“征得同意”在这里具体意味着什么？</li>
         </ul></div>
     </div>
-    <figure class="img-placeholder t-sky">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="shield c-sk m floaty" style="left:50%;bottom:10%;margin-left:-45px"><i class="tick"></i></div><div class="btn-round c-co m floaty d1" style="left:8%;top:10%;width:34px;height:34px">✓</div><div class="btn-round c-bu m floaty d2" style="right:8%;top:8%;width:34px;height:34px">✓</div><div class="btn-round c-mi m floaty d3" style="left:4%;bottom:16%;width:34px;height:34px">✓</div><div class="btn-round c-la m floaty d1" style="right:6%;bottom:14%;width:34px;height:34px">✓</div><div class="btn-round c-pe m floaty d2" style="left:40%;top:0;width:34px;height:34px">✓</div></div>
-      <figcaption>插画：黏土小盾牌上贴着五个彩色对勾贴纸</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土小盾牌上贴着五个彩色对勾贴纸 | file: images/ms-l1-ethics.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l1-ethics.jpg" alt="黏土小盾牌上贴着五个彩色对勾贴纸" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土小盾牌上贴着五个彩色对勾贴纸</figcaption>
+</figure>
   </div>
 </section>
 
@@ -969,11 +980,11 @@ table.wt td{height:34px}
       </table>
       <div class="callout small"><b>收束反思：</b>如果没有你写下的标准，模型最可能把“你”简化成什么？哪些决定是模型无法替代的？</div>
     </div>
-    <figure class="img-placeholder t-lav">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><div class="steps3" style="left:8%"><i class="c-sk m" style="height:40px"></i><i class="c-mi m" style="height:70px"></i><i class="c-bu m" style="height:100px"></i><i class="c-co m" style="height:130px"></i></div><div class="star floaty" style="right:12%;top:2%"></div><b style="position:absolute;left:9%;bottom:2%;font-size:12px;color:#6D4C41">起步</b><b style="position:absolute;right:8%;bottom:2%;font-size:12px;color:#6D4C41">优秀</b></div>
-      <figcaption>插画：四级黏土台阶，最高一级放着一颗星星</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：四级黏土台阶，最高一级放着一颗星星 | file: images/ms-l1-rubric.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l1-rubric.jpg" alt="四级黏土台阶，最高一级放着一颗星星" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：四级黏土台阶，最高一级放着一颗星星</figcaption>
+</figure>
   </div>
 </section>
 
@@ -1017,11 +1028,11 @@ table.wt td{height:34px}
         <p class="small"><span class="check"></span>不上传他人照片　<span class="check"></span>不使用同学正脸　<span class="check"></span>不写明星 / 真人姓名　<span class="check"></span>角色是创作，不用于冒充</p></div>
     </div>
     <div class="side-illus grid" style="grid-template-rows:1fr auto">
-      <figure class="img-placeholder t-coral">
-        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="kid floaty" style="left:2%;bottom:6%;transform:scale(.85)"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-mi m"></i></div><div class="paper" style="left:34%;bottom:8%;width:56%;height:70%;transform:rotate(-3deg)"><b style="font-size:12px;color:#6D4C41">FBI 工作纸</b><div class="ln m"></div><div class="ln"></div><div class="ln c"></div><div class="ln s"></div></div><div class="pencil c-bu m" style="right:6%;top:0%"></div></div>
-        <figcaption>插画：黏土学生趴在桌上填写一张彩色工作纸</figcaption>
-      </figure>
+      <!-- Clay illustration slot: 插画：黏土学生趴在桌上填写一张彩色工作纸 | file: images/ms-l1-worksheet-a.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l1-worksheet-a.jpg" alt="黏土学生趴在桌上填写一张彩色工作纸" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土学生趴在桌上填写一张彩色工作纸</figcaption>
+</figure>
       <div class="card small"><b>教师用法：</b>A 页在第 0–22 分钟完成；六项标准未写完，不开工具。</div>
     </div>
   </div>
@@ -1080,11 +1091,11 @@ table.wt td{height:34px}
         <div class="wl"></div><div class="wl"></div></div>
     </div>
     <div class="side-illus grid" style="grid-template-rows:1fr auto">
-      <figure class="img-placeholder t-lav">
-        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="folder c-bu m" style="left:50%;bottom:8%;margin-left:-60px;width:70%;height:60%"></div><div class="paper" style="left:18%;bottom:34%;width:24%;height:52%;transform:rotate(-8deg)"><div class="ln c"></div><div class="ln"></div></div><div class="paper" style="left:40%;bottom:40%;width:24%;height:52%"><div class="ln m"></div><div class="ln"></div></div><div class="thumb c-la m ok floaty" style="right:10%;bottom:40%;width:22%;height:46%;transform:rotate(8deg)"></div></div>
-        <figcaption>插画：黏土文件夹里装着几轮提示词卡片和一张交付稿</figcaption>
-      </figure>
+      <!-- Clay illustration slot: 插画：黏土文件夹里装着几轮提示词卡片和一张交付稿 | file: images/ms-l1-process-folder.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l1-process-folder.jpg" alt="黏土文件夹里装着几轮提示词卡片和一张交付稿" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土文件夹里装着几轮提示词卡片和一张交付稿</figcaption>
+</figure>
       <div class="card small"><b>教师用法：</b>B 页对应 22–110 分钟；收课时检查三样是否齐全：提示原文、输出、决策记录。</div>
     </div>
   </div>
@@ -1101,11 +1112,11 @@ table.wt td{height:34px}
     <div class="card c-mint"><b>方法</b>控制变量的对照实验</div>
     <div class="card c-lav"><b>理念</b>感知 · 系统思维</div>
   </div>
-  <figure class="img-placeholder wide t-mint" style="width:min(780px,100%)">
-    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="kid floaty" style="left:2%;bottom:4%;transform:scale(.85)"><i class="hair c-la m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-bu m"></i></div><div class="magnifier floaty d2" style="left:26%;bottom:30%;transform:scale(.8)"></div><div class="tag-card c-sk m" style="left:46%;bottom:10%;padding:14px 14px 14px 24px;transform:rotate(-5deg)">艺术展<br>标签</div><div class="robot floaty d3" style="right:0%;bottom:4%;transform:scale(.8)"><i class="ant"></i><i class="ear l c-la m"></i><i class="ear r c-la m"></i><i class="head c-cr m"></i><i class="face"></i><i class="eye l"></i><i class="eye r"></i><i class="arm l c-cr m"></i><i class="arm r c-cr m"></i><i class="body c-cr m"></i><i class="belly"></i></div><b style="position:absolute;right:8%;top:4%;font-size:30px;color:#6A4FB3" class="floaty">?</b></div>
-    <figcaption>插画：黏土小侦探用放大镜观察一张校园艺术展标签，旁边一台黏土机器人露出困惑的表情</figcaption>
-  </figure>
+  <!-- Clay illustration slot: 插画：黏土小侦探用放大镜观察一张校园艺术展标签，旁边一台黏土机器人露出困惑的表情 | file: images/ms-l2-detective.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot wide" src="images/ms-l2-detective.jpg" alt="黏土小侦探用放大镜观察一张校园艺术展标签，旁边一台黏土机器人露出困惑的表情" style="width:100%; max-width:760px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土小侦探用放大镜观察一张校园艺术展标签，旁边一台黏土机器人露出困惑的表情</figcaption>
+</figure>
 </section>
 
 <!-- ============ 21 L2 目标与材料 ============ -->
@@ -1134,11 +1145,11 @@ table.wt td{height:34px}
           <li><b>禁止</b>使用监控画面，禁止识别同学面容或声音。</li></ul></div>
       </div>
     </div>
-    <figure class="img-placeholder t-sky">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><div class="clay m" style="left:4%;right:4%;bottom:6%;height:22%;border-radius:20px;background:linear-gradient(#FFE0B2,#FFCC80)"></div><div class="tag-card c-sk m floaty" style="left:10%;bottom:26%;padding:12px 14px 12px 24px;transform:rotate(-6deg)">艺术展</div><div class="sign c-mi m floaty d2" style="left:42%;bottom:28%;width:60px;height:50px">→</div><div class="bell c-bu m floaty d3" style="right:12%;bottom:30%"></div></div>
-      <figcaption>插画：桌上摆着黏土做的艺术展标签、导向标识和一个小铃铛</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：桌上摆着黏土做的艺术展标签、导向标识和一个小铃铛 | file: images/ms-l2-case.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l2-case.jpg" alt="桌上摆着黏土做的艺术展标签、导向标识和一个小铃铛" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：桌上摆着黏土做的艺术展标签、导向标识和一个小铃铛</figcaption>
+</figure>
   </div>
 </section>
 
@@ -1159,11 +1170,11 @@ table.wt td{height:34px}
         <tr><td class="t">40–60</td><td><b>实验 · 改变一个变量</b></td><td>提醒：<i>“只动一个旋钮。”</i>若一组同时改变多个变量，请他们回到基线重做。</td><td>逐步加重干扰（如遮挡 1/4 → 1/2，噪音逐级增加），记录从成功到失败的<b>转折点</b>。</td></tr>
       </tbody>
     </table>
-    <figure class="img-placeholder t-mint">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><div class="clay m" style="left:4%;right:4%;bottom:6%;height:24%;border-radius:20px;background:linear-gradient(#D7CCC8,#BCAAA4)"></div><div class="knob-dial c-co m floaty" style="left:50%;bottom:26%;margin-left:-40px"></div><div class="tag-card c-bu m floaty d2" style="left:50%;top:6%;transform:translateX(-50%);padding-left:22px">只改一个变量</div></div>
-      <figcaption>插画：黏土实验台上只有一个旋钮，标签写着“只改一个变量”</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土实验台上只有一个旋钮，标签写着“只改一个变量” | file: images/ms-l2-control.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l2-control.jpg" alt="黏土实验台上只有一个旋钮，标签写着“只改一个变量”" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土实验台上只有一个旋钮，标签写着“只改一个变量”</figcaption>
+</figure>
   </div>
 </section>
 
@@ -1184,11 +1195,11 @@ table.wt td{height:34px}
       </tbody>
     </table>
     <div style="display:flex;flex-direction:column;gap:12px">
-      <figure class="img-placeholder t-lav grow">
-        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><div class="flowbox" style="left:4%;top:30%"><b class="c-sk m">输入</b><span>→</span><b class="c-la m">模型</b><span>→</span><b class="c-bu m">输出</b><span>→</span><b class="human c-co m">人</b></div><div class="kid floaty" style="right:6%;bottom:2%;transform:scale(.55)"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-mi m"></i></div></div>
-        <figcaption>插画：黏土积木排成“输入→模型→输出→人”的流程图，人那一块被红圈圈住</figcaption>
-      </figure>
+      <!-- Clay illustration slot: 插画：黏土积木排成“输入→模型→输出→人”的流程图，人那一块被红圈圈住 | file: images/ms-l2-system.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l2-system.jpg" alt="黏土积木排成“输入→模型→输出→人”的流程图，人那一块被红圈圈住" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土积木排成“输入→模型→输出→人”的流程图，人那一块被红圈圈住</figcaption>
+</figure>
       <div class="callout small">90 分钟版：压缩实验与分享，仍须产出一张系统图和一个边界发现。</div>
     </div>
   </div>
@@ -1222,11 +1233,11 @@ table.wt td{height:34px}
       <div class="card c-sky" style="grid-column:1/-1"><h3>🪜 差异化</h3>
         <p class="small"><b>支持：</b>只做图像线，使用教师给的变量清单与句式。　　<b>延伸：</b>比较两类工具在同一干扰下的表现，或起草一页“人机分工协议”。</p></div>
     </div>
-    <figure class="img-placeholder t-coral">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><div class="cork" style="left:6%;top:4%;width:88%;height:80%"></div><div class="paper" style="left:14%;top:18%;width:26%;height:30%;transform:rotate(-6deg);font-size:11px;font-weight:900;color:#C62828"><i class="pin" style="left:50%;top:-6px"></i>反光</div><div class="paper" style="left:52%;top:14%;width:26%;height:30%;transform:rotate(5deg);font-size:11px;font-weight:900;color:#C62828"><i class="pin" style="left:50%;top:-6px"></i>噪音</div><div class="paper" style="left:34%;top:50%;width:26%;height:28%;font-size:11px;font-weight:900;color:#C62828"><i class="pin" style="left:50%;top:-6px"></i>遮挡</div><div style="position:absolute;left:30%;top:34%;width:36%;height:3px;background:#E53935;transform:rotate(-6deg)"></div><div style="position:absolute;left:30%;top:40%;width:30%;height:3px;background:#E53935;transform:rotate(40deg)"></div><div class="kid " style="right:-2%;bottom:-4%;transform:scale(.55)"><i class="hair c-la m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-bu m"></i></div></div>
-      <figcaption>插画：黏土侦探在软木板上钉着“失败线索”卡片，用红线连起来</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土侦探在软木板上钉着“失败线索”卡片，用红线连起来 | file: images/ms-l2-clues.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l2-clues.jpg" alt="黏土侦探在软木板上钉着“失败线索”卡片，用红线连起来" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土侦探在软木板上钉着“失败线索”卡片，用红线连起来</figcaption>
+</figure>
   </div>
 </section>
 
@@ -1252,11 +1263,11 @@ table.wt td{height:34px}
       <div class="stem"><b>系统：</b>人必须在______环节介入，因为模型无法判断______。</div>
       <div class="stem"><b>建议：</b>这类工具可以用于______的草稿或辅助，但不可以自动执行______。</div>
     </div>
-    <figure class="img-placeholder t-sky">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="magnifier floaty" style="left:14%;bottom:18%"></div><div class="clay m floaty d2" style="right:14%;bottom:30%;width:90px;height:80px;border-radius:50% 50% 20% 20%;border:14px solid #B39DDB;border-bottom-color:transparent;background:transparent;box-shadow:none"></div><div class="clay m" style="right:10%;bottom:22%;width:26px;height:44px;border-radius:10px;background:radial-gradient(circle at 35% 30%,#EBE2FA,#9575CD)"></div><div class="clay m" style="right:38%;bottom:22%;width:26px;height:44px;border-radius:10px;background:radial-gradient(circle at 35% 30%,#EBE2FA,#9575CD)"></div><div class="note-music floaty d3" style="right:26%;top:4%">♪</div></div>
-      <figcaption>插画：黏土放大镜和耳机并排，代表图像线与声音线两条侦探路线</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土放大镜和耳机并排，代表图像线与声音线两条侦探路线 | file: images/ms-l2-two-tracks.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l2-two-tracks.jpg" alt="黏土放大镜和耳机并排，代表图像线与声音线两条侦探路线" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土放大镜和耳机并排，代表图像线与声音线两条侦探路线</figcaption>
+</figure>
   </div>
 </section>
 
@@ -1286,11 +1297,11 @@ table.wt td{height:34px}
         </tbody>
       </table>
     </div>
-    <figure class="img-placeholder t-mint">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="paper" style="left:16%;bottom:6%;width:68%;height:86%;transform:rotate(-2deg)"><b style="font-size:13px;color:#6D4C41">实验记录</b><div class="ln"></div><div class="ln s"></div><div class="ln m"></div><div class="ln"></div></div><div class="btn-round floaty" style="left:6%;top:10%;width:50px;height:50px;font-size:26px;background:radial-gradient(circle at 35% 30%,#C8E6C9,#66BB6A)">✓</div><div class="btn-round floaty d2" style="right:6%;top:16%;width:50px;height:50px;font-size:26px;background:radial-gradient(circle at 35% 30%,#FFCDD2,#EF5350)">✗</div></div>
-      <figcaption>插画：黏土记录本上同时贴着一个绿色对勾和一个红色叉叉</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土记录本上同时贴着一个绿色对勾和一个红色叉叉 | file: images/ms-illus-26.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-illus-26.jpg" alt="黏土记录本上同时贴着一个绿色对勾和一个红色叉叉" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土记录本上同时贴着一个绿色对勾和一个红色叉叉</figcaption>
+</figure>
   </div>
 </section>
 
@@ -1350,11 +1361,11 @@ table.wt td{height:34px}
       </div>
     </div>
     <div class="side-illus grid" style="grid-template-rows:1fr auto">
-      <figure class="img-placeholder t-sky">
-        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene" aria-hidden="true"><i class="ground"></i><div class="kid floaty" style="left:2%;bottom:4%;transform:scale(.85)"><i class="hair c-la m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m up"></i><i class="body c-bu m"></i></div><div class="paper floaty d2" style="left:32%;bottom:20%;width:36%;height:66%;transform:rotate(-4deg)"><div class="ln c"></div><div class="ln"></div><div class="ln m"></div><div class="ln s"></div></div><div class="kid floaty d3" style="right:0%;bottom:4%;transform:scale(.85)"><i class="hair c-bu m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-pe m"></i></div></div>
-        <figcaption>插画：黏土侦探把一张贴满记录的工作纸举给同伴看</figcaption>
-      </figure>
+      <!-- Clay illustration slot: 插画：黏土侦探把一张贴满记录的工作纸举给同伴看 | file: images/ms-l2-worksheet.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-l2-worksheet.jpg" alt="黏土侦探把一张贴满记录的工作纸举给同伴看" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土侦探把一张贴满记录的工作纸举给同伴看</figcaption>
+</figure>
       <div class="card small"><b>教师用法：</b>内容较多时可双面打印或拆成两张 A4；系统图也可用彩笔另画。</div>
     </div>
   </div>
@@ -1365,17 +1376,11 @@ table.wt td{height:34px}
   <span class="kicker lav">概览 · 第 3–12 课</span>
   <h1 style="font-size:56px">从创意作品到<span class="lav-t">可路演的项目</span></h1>
   <p class="lead" style="max-width:900px">第 3–11 课沿用同一条 FBI 河床：<b>场景 → 焦点 → 伦理钩子 → 交付物</b>。第 12 课交付可演示项目与伦理声明。</p>
-  <figure class="img-placeholder wide t-lav" style="width:min(820px,100%);min-height:220px">
-    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-    <div class="scene">
-      <div class="film" style="left:2%;bottom:20%"><i class="c-co m"></i><i class="c-bu m"></i><i class="c-mi m"></i></div>
-      <div class="note-music floaty" style="left:44%;top:6%">♪</div>
-      <div class="disc m floaty d2" style="left:40%;bottom:10%"></div>
-      <div class="chart" style="right:4%;bottom:14%"><i class="c-sk m" style="height:40px"></i><i class="c-pe m" style="height:70px"></i><i class="c-la m" style="height:54px"></i></div>
-      <div class="trophy c-bu m floaty d3" style="right:30%;top:10%"></div>
-    </div>
-    <figcaption>插画：黏土胶片、音符、柱状图和奖杯排成一列，代表第 3–12 课的多样项目</figcaption>
-  </figure>
+  <!-- Clay illustration slot: 插画：黏土胶片、音符、柱状图和奖杯排成一列，代表第 3–12 课的多样项目 | file: images/ms-illus-28.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot wide" src="images/ms-illus-28.jpg" alt="黏土胶片、音符、柱状图和奖杯排成一列，代表第 3–12 课的多样项目" style="width:100%; max-width:760px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土胶片、音符、柱状图和奖杯排成一列，代表第 3–12 课的多样项目</figcaption>
+</figure>
 </section>
 
 <!-- ============ 29 3-5 ============ -->
@@ -1400,16 +1405,11 @@ table.wt td{height:34px}
       <p class="small"><b>🛡️ 伦理钩子：</b>不歧视真实同学；谨慎对待敏感属性。</p>
       <p class="small"><b>📦 交付物：</b>对照记录 + “公平问题在哪里”短述。</p></div>
   </div>
-  <figure class="img-placeholder wide t-coral">
-    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-    <div class="scene">
-      <div class="film" style="left:2%;bottom:14%"><i class="c-bu m"></i><i class="c-sk m"></i><i class="c-pe m"></i><i class="c-la m"></i></div>
-      <div class="note-music floaty" style="left:56%;top:4%">♫</div>
-      <div class="disc m floaty d2" style="left:60%;bottom:8%"></div>
-      <div class="clay m" style="right:2%;bottom:12%;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,#FF8A80 0 48%,#B2DFDB 49% 100%)"></div>
-    </div>
-    <figcaption>插画：黏土故事板胶片、音符唱片与一半珊瑚一半薄荷的“公平天平”圆盘</figcaption>
-  </figure>
+  <!-- Clay illustration slot: 插画：黏土故事板胶片、音符唱片与一半珊瑚一半薄荷的“公平天平”圆盘 | file: images/ms-illus-29.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot wide" src="images/ms-illus-29.jpg" alt="黏土故事板胶片、音符唱片与一半珊瑚一半薄荷的“公平天平”圆盘" style="width:100%; max-width:760px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土故事板胶片、音符唱片与一半珊瑚一半薄荷的“公平天平”圆盘</figcaption>
+</figure>
 </section>
 
 <!-- ============ 30 6-8 ============ -->
@@ -1434,16 +1434,11 @@ table.wt td{height:34px}
       <p class="small"><b>🛡️ 伦理钩子：</b>不替代作业诚实；不采集同伴私密数据。</p>
       <p class="small"><b>📦 交付物：</b>职责说明书 + 三次试用记录。</p></div>
   </div>
-  <figure class="img-placeholder wide t-sky">
-    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-    <div class="scene">
-      <div class="clay m" style="left:2%;bottom:14%;width:90px;height:54px;border-radius:26px;background:radial-gradient(circle at 35% 30%,#EBE2FA,#B39DDB)"><i style="position:absolute;left:14px;top:22px;width:22px;height:6px;background:#fff;border-radius:3px"></i><i style="position:absolute;left:22px;top:14px;width:6px;height:22px;background:#fff;border-radius:3px"></i><i style="position:absolute;right:14px;top:18px;width:12px;height:12px;border-radius:50%;background:#FF8A80"></i></div>
-      <div class="film floaty" style="left:34%;bottom:14%"><i class="c-mi m"></i><i class="c-mi m"></i><i class="c-bu m"></i></div>
-      <div class="robot floaty d2" style="right:16%;bottom:8%;transform:scale(.7)"><i class="ant"></i><i class="ear l c-la m"></i><i class="ear r c-la m"></i><i class="head c-la m"></i><i class="face"></i><i class="eye l"></i><i class="eye r"></i><i class="arm l c-la m"></i><i class="arm r c-la m"></i><i class="body c-la m"></i><i class="belly"></i></div>
-      <div class="books" style="right:2%;bottom:10%"><i class="c-co m" style="height:50px"></i><i class="c-bu m" style="height:64px"></i></div>
-    </div>
-    <figcaption>插画：黏土游戏手柄、分镜胶片和戴眼镜读书的黏土小助手</figcaption>
-  </figure>
+  <!-- Clay illustration slot: 插画：黏土游戏手柄、分镜胶片和戴眼镜读书的黏土小助手 | file: images/ms-illus-30.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot wide" src="images/ms-illus-30.jpg" alt="黏土游戏手柄、分镜胶片和戴眼镜读书的黏土小助手" style="width:100%; max-width:760px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土游戏手柄、分镜胶片和戴眼镜读书的黏土小助手</figcaption>
+</figure>
 </section>
 
 <!-- ============ 31 9-11 ============ -->
@@ -1468,16 +1463,11 @@ table.wt td{height:34px}
       <p class="small"><b>🛡️ 伦理钩子：</b>测试不以捉弄他人为目的；记录剩余风险。</p>
       <p class="small"><b>📦 交付物：</b>测试清单 + 改版对照 + 仍未解决的问题。</p></div>
   </div>
-  <figure class="img-placeholder wide t-mint">
-    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-    <div class="scene">
-      <div class="chart" style="left:2%;bottom:10%"><i class="c-bu m" style="height:36px"></i><i class="c-co m" style="height:64px"></i><i class="c-sk m" style="height:48px"></i><i class="c-la m" style="height:78px"></i></div>
-      <div class="house c-cr m floaty" style="left:40%;bottom:22%;transform:scale(1.3)"></div>
-      <div class="magnifier floaty d2" style="right:10%;bottom:6%;transform:scale(.85)"></div>
-      <div class="btn-round c-mi m" style="right:2%;top:4%;width:40px;height:40px;font-size:22px">✓</div>
-    </div>
-    <figcaption>插画：黏土柱状图、校园小屋和拿放大镜做测试的场景</figcaption>
-  </figure>
+  <!-- Clay illustration slot: 插画：黏土柱状图、校园小屋和拿放大镜做测试的场景 | file: images/ms-illus-31.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot wide" src="images/ms-illus-31.jpg" alt="黏土柱状图、校园小屋和拿放大镜做测试的场景" style="width:100%; max-width:760px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土柱状图、校园小屋和拿放大镜做测试的场景</figcaption>
+</figure>
 </section>
 
 <!-- ============ 32 12 路演 ============ -->
@@ -1503,17 +1493,11 @@ table.wt td{height:34px}
           <div class="stem small"><b>伦理声明句式：</b>本项目使用了______；我们不______；若出现______，由______负责复核。</div></div>
       </div>
     </div>
-    <figure class="img-placeholder t-coral">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene">
-        <div class="clay m" style="left:6%;right:6%;bottom:4%;height:20%;border-radius:18px;background:linear-gradient(#FFCC80,#FFB74D)"></div>
-        <div class="kid floaty" style="left:12%;bottom:20%;transform:scale(.85)"><i class="hair c-co m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m up"></i><i class="body c-sk m"></i></div>
-        <div class="screen" style="right:6%;bottom:22%;width:38%;height:50%"></div>
-        <div class="shield c-mi m floaty" style="right:10%;top:2%;transform:scale(.55);transform-origin:top right"><i class="tick"></i></div>
-        <div class="star floaty d2" style="left:6%;top:4%"></div>
-      </div>
-      <figcaption>插画：黏土学生在小舞台上对着屏幕路演，旁边立着一块伦理盾牌</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土学生在小舞台上对着屏幕路演，旁边立着一块伦理盾牌 | file: images/ms-capstone-stage.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-capstone-stage.jpg" alt="黏土学生在小舞台上对着屏幕路演，旁边立着一块伦理盾牌" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土学生在小舞台上对着屏幕路演，旁边立着一块伦理盾牌</figcaption>
+</figure>
   </div>
 </section>
 
@@ -1538,16 +1522,11 @@ table.wt td{height:34px}
         <li>美术、音乐、科学探究、写作都可以用 FBI。</li>
         <li>课外：社交平台、作业与个人项目中独立走完“标准—引导—验证—伦理”。</li></ul></div>
     </div>
-    <figure class="img-placeholder t-mint">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene">
-        <div class="kid floaty" style="left:4%;bottom:4%;transform:scale(.85)"><i class="hair c-bu m"></i><i class="head c-pe m"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i><i class="arm l c-pe m "></i><i class="arm r c-pe m "></i><i class="body c-pe m"></i></div>
-        <div class="clay m floaty" style="right:14%;bottom:34%;width:50px;height:70px;border-radius:50% 50% 50% 0;background:radial-gradient(circle at 35% 30%,#C8E6C9,#66BB6A);transform:rotate(-30deg)"></div>
-        <div class="clay m floaty d2" style="right:30%;bottom:40%;width:44px;height:60px;border-radius:50% 50% 0 50%;background:radial-gradient(circle at 35% 30%,#DCEDC8,#9CCC65);transform:rotate(20deg)"></div>
-        <i class="ground"></i>
-      </div>
-      <figcaption>插画：黏土学生给一株刚冒芽的小苗浇水，象征判断力的迁移生长</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：黏土学生给一株刚冒芽的小苗浇水，象征判断力的迁移生长 | file: images/ms-illus-33.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-illus-33.jpg" alt="黏土学生给一株刚冒芽的小苗浇水，象征判断力的迁移生长" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：黏土学生给一株刚冒芽的小苗浇水，象征判断力的迁移生长</figcaption>
+</figure>
   </div>
 </section>
 
@@ -1568,15 +1547,11 @@ table.wt td{height:34px}
         <li>手机左右滑动翻页；网址 #数字 可直达某页。</li></ul></div>
       <div class="disclaimer" style="grid-column:1/-1"><b>免责声明：</b>本课件中对 <b>AI4K12</b> 的提及仅为课程设计的思维参考，不构成认证或合作；对 <b>Alpha School Guides</b> 的提及仅为教师角色参考，不代表合作，也不承诺任何学习结果。课件不出现任何学校名称或背书，不虚构数据；工具仅按“类型”描述，具体平台由学校依据自身政策选择。</div>
     </div>
-    <figure class="img-placeholder t-lav">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="scene">
-        <div class="clay m" style="left:10%;right:10%;top:10%;height:46%;border-radius:18px;background:linear-gradient(#ECEFF1,#CFD8DC)"></div>
-        <div class="paper floaty" style="left:24%;top:34%;width:52%;height:56%"><div class="ln c"></div><div class="ln"></div><div class="ln m"></div><div class="ln s"></div></div>
-        <div class="clay m" style="left:18%;right:18%;top:44%;height:12px;border-radius:6px;background:#90A4AE"></div>
-      </div>
-      <figcaption>插画：一台圆滚滚的黏土打印机吐出一张彩色工作纸</figcaption>
-    </figure>
+    <!-- Clay illustration slot: 插画：一台圆滚滚的黏土打印机吐出一张彩色工作纸 | file: images/ms-print-sheet.jpg -->
+<figure class="img-slot-wrap">
+  <img class="img-slot" src="images/ms-print-sheet.jpg" alt="一台圆滚滚的黏土打印机吐出一张彩色工作纸" style="width:100%; max-width:600px; border-radius:24px; margin:20px 0;">
+  <figcaption>插画：一台圆滚滚的黏土打印机吐出一张彩色工作纸</figcaption>
+</figure>
   </div>
   <p class="lead" style="text-align:center"><b>人的判断与意图，永远是主导。</b></p>
 </section>
