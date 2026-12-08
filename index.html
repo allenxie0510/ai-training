@@ -3,105 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>中学人工智能课件</title>
+  <title>AI Future Builders Lab</title>
   <style>
     :root {
       color-scheme: light;
-      --bg: #f6f3ee;
+      --bg: #fff8ec;
       --card: #ffffff;
-      --text: #1f2933;
-      --muted: #5b6570;
-      --accent: #1d4f7a;
-      --accent-hover: #163e5f;
-      --shadow: 0 10px 30px rgba(31, 41, 51, 0.08);
+      --text: #4e342e;
+      --muted: #8d6e63;
+      --accent: #4fa69d;
+      --accent2: #e7665c;
+      --shadow: 0 10px 30px rgba(120, 80, 60, 0.12);
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
+      margin: 0; min-height: 100vh;
       font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      background:
+        radial-gradient(900px 500px at 8% 0%, #ffe7d6 0%, transparent 60%),
+        radial-gradient(800px 500px at 95% 10%, #e3f2fd 0%, transparent 60%),
+        var(--bg);
+      color: var(--text); line-height: 1.6;
     }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 48px 20px 64px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.6rem, 4vw, 2.1rem);
-      letter-spacing: 0.02em;
-    }
-    p.lead {
-      margin: 0 0 32px;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-    .cards {
-      display: grid;
-      gap: 16px;
-    }
+    main { max-width: 820px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: 0.02em; }
+    .tag { display:inline-block; padding:6px 14px; border-radius:999px; background:linear-gradient(135deg,#ffe082,#ffab91); font-weight:700; font-size:0.85rem; margin-bottom:12px; }
+    p.lead { margin: 0 0 12px; color: var(--muted); font-size: 1.08rem; }
+    p.slogan { margin: 0 0 28px; font-weight: 700; font-size: 1.15rem; }
+    .cards { display: grid; gap: 16px; }
     a.card {
-      display: block;
-      background: var(--card);
-      border-radius: 16px;
-      padding: 24px;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(31, 41, 51, 0.06);
+      display: block; background: var(--card); border-radius: 18px; padding: 24px;
+      text-decoration: none; color: inherit; box-shadow: var(--shadow);
+      border: 1px solid rgba(78, 52, 46, 0.06);
     }
-    a.card:hover,
-    a.card:focus-visible {
-      outline: none;
-      border-color: var(--accent);
-    }
-    .label {
-      display: inline-block;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 1.35rem;
-    }
-    .card p {
-      margin: 0;
-      color: var(--muted);
-    }
-    .open {
-      display: inline-block;
-      margin-top: 16px;
-      color: var(--accent);
-      font-weight: 600;
-    }
-    a.card:hover .open {
-      color: var(--accent-hover);
-    }
+    a.card:hover, a.card:focus-visible { outline: none; border-color: var(--accent); }
+    .label { display: inline-block; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; font-weight:700; }
+    .card h2 { margin: 0 0 8px; font-size: 1.35rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .open { display: inline-block; margin-top: 16px; color: var(--accent2); font-weight: 700; }
+    .foot { margin-top: 28px; font-size: 0.92rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <main>
-    <h1>中学人工智能课件</h1>
-    <p class="lead">两份可在手机或电脑上直接打开的公开课件。</p>
+    <span class="tag">AI Future Builders Lab</span>
+    <h1>AI 未来创造者实验室</h1>
+    <p class="slogan">One Lesson, One Project, One Insight. · 一节课，一个项目，一次认知突破。</p>
+    <p class="lead">面向国际学校初中与高中：以真实问题为起点、项目创造为载体，融合技能、原理、思维、人文与科技伦理。FBI = Find → Build → Iterate。</p>
     <div class="cards">
       <a class="card" href="middle_school_ai.html">
-        <span class="label">初中</span>
-        <h2>初中人工智能课件</h2>
-        <p>面向初中阶段的人工智能入门讲解。</p>
-        <span class="open">打开课件 →</span>
+        <span class="label">初中 · Grade 6–8</span>
+        <h2>AI Explorer 探索者 · 16 课</h2>
+        <p>无代码/低代码 · 趣味实验与创意作品 · 认识风险与边界 · 创意探索作品集</p>
+        <span class="open">打开初中课件 →</span>
       </a>
       <a class="card" href="high_school_ai.html">
-        <span class="label">高中</span>
-        <h2>高中人工智能课件</h2>
-        <p>面向高中阶段的人工智能进阶讲解。</p>
-        <span class="open">打开课件 →</span>
+        <span class="label">高中 · Grade 9–12</span>
+        <h2>AI Builder 创造者 · 18 课</h2>
+        <p>AI Coding / 数据 / API · MVP 产品原型 · 评估风险与设计责任 · 创新项目作品集</p>
+        <span class="open">打开高中课件 →</span>
       </a>
     </div>
+    <p class="foot">Don't just learn AI. Learn to think, create, and make a difference.<br>Human Intelligence × Artificial Intelligence · 以人为本 · 技术赋能 · 独立思考 · 负责任的创造</p>
   </main>
 </body>
 </html>
