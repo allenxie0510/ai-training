@@ -445,6 +445,66 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
 .split .img-slot,.split-l .img-slot,.split-s .img-slot{max-width:100%!important;margin:0}
 .split > figure.img-slot-wrap,.split-l > figure.img-slot-wrap,.split-s > figure.img-slot-wrap,
 .split > .img-slot-wrap,.split-l > .img-slot-wrap,.split-s > .img-slot-wrap{width:100%}
+
+/* --- teachable lesson pages (injected) --- */
+.slide.teach{gap:12px;padding:6px 8px}
+.slide.teach .slide-head{gap:6px;margin-bottom:4px}
+.slide.teach .slide-head h2{font-size:30px}
+.slide.teach .lead{font-size:18px}
+.phase-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;flex:1;min-height:0}
+.phase{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden}
+.phase .time{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--ink2);padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.7);width:max-content}
+.phase ol{margin:0;padding-left:18px;font-size:14px;line-height:1.45;font-weight:600}
+.phase li{margin:2px 0}
+.phase .talk{margin:0;font-size:13px;line-height:1.4;font-weight:700;color:#6A4FB3;background:rgba(255,255,255,.55);border-radius:14px;padding:6px 10px}
+.phase .check{margin-top:auto;font-size:13px;font-weight:800;color:#2E7D74;background:rgba(255,255,255,.65);border-radius:14px;padding:6px 10px}
+.goals-row{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}
+.goal-pill{font-size:13px;font-weight:700;padding:6px 12px;border-radius:16px;background:rgba(255,253,248,.9);box-shadow:var(--sh-soft);max-width:100%}
+.rubric-overall{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px;font-weight:600}
+.rubric-overall th{text-align:left;padding:6px 10px;font-size:13px;color:var(--muted)}
+.rubric-overall td{padding:8px 12px;background:rgba(255,255,255,.72);vertical-align:top}
+.rubric-overall tr td:first-child{border-radius:14px 0 0 14px;font-weight:900;white-space:nowrap;width:64px}
+.rubric-overall tr td:last-child{border-radius:0 14px 14px 0}
+.rubric-overall tr.lv-起步 td{background:#FFEBEE}
+.rubric-overall tr.lv-发展 td{background:#FFF8E1}
+.rubric-overall tr.lv-熟练 td{background:#E8F5E9}
+.rubric-overall tr.lv-卓越 td{background:#E8EAF6}
+.dim-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dim-chip{font-size:12px;line-height:1.35;font-weight:700;padding:6px 9px;border-radius:14px;background:rgba(255,255,255,.75);box-shadow:var(--sh-soft)}
+.dim-chip b{display:block;font-size:12px;color:var(--coral-d);margin-bottom:2px;letter-spacing:.04em}
+.submit-list{margin:0;padding-left:20px;font-size:14px;font-weight:600;line-height:1.5}
+.submit-list li{margin:4px 0}
+.prep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;min-height:0}
+.prep-grid .card{min-height:0}
+.two-note{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.tiny{font-size:13px;line-height:1.45;font-weight:600}
+@media (max-width:1100px){
+  .phase-grid{grid-template-columns:1fr;grid-template-rows:none;overflow:auto}
+  .dim-row{grid-template-columns:1fr 1fr}
+  .prep-grid{grid-template-columns:1fr}
+}
+
+
+/* --- teachable pages layout fix (2026-12-09) --- */
+.slide.teach{gap:10px}
+.slide.teach .slide-head{gap:4px;margin-bottom:0}
+.slide.teach .kicker{margin-bottom:0;padding:4px 14px}
+.slide.teach .slide-head h2{font-size:30px;margin:2px 0 0}
+.slide.teach .lead{margin:4px 0 0;line-height:1.4}
+.slide.teach .card{padding:12px 18px}
+.slide.teach .card h3{margin:0 0 6px;font-size:19px}
+.slide.teach .card p{margin:0 0 4px;line-height:1.4}
+.slide.teach .card ul,.slide.teach .card ol{margin:2px 0 0}
+.slide.teach .card li{margin:2px 0;line-height:1.4}
+.slide.teach .grow{min-height:auto}
+.slide.teach table th,.slide.teach table td{padding:5px 10px;line-height:1.35}
+.slide.teach .rubric-overall{border-spacing:0 4px}
+.phase{gap:4px}
+.phase h3{margin-bottom:2px}
+.phase .checkpoint{margin-top:auto;display:block;width:auto;height:auto;border:0;font-size:13px;line-height:1.35;font-weight:800;color:#2E7D74;background:rgba(255,255,255,.72);border-radius:12px;padding:5px 10px}
+.phase .talk{padding:4px 10px}
+.dim-row{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;flex:0 0 auto}
+.two-note{margin-top:0;flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -704,13 +764,18 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
 </figure>
   </div>
 </section>
-<section class="slide" data-title="第 01 课 · 教会电脑玩石头剪刀布" data-section="第 01 课">
+<section class="slide teach" data-title="第 01 课 · 教会电脑玩石头剪刀布" data-section="第 01 课">
 
   <div class="slide-head"><span class="kicker coral">第 01 课 · 60 分钟</span>
     <h2>教会电脑玩石头剪刀布</h2>
     <p class="lead"><b>Train Your First AI</b> · 驱动问题：电脑怎样从「看见手势」变成「认出石头/剪刀/布」？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Understand</span> <span class="pill mint">Apply</span> <span class="pill lav">Create</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Understand</span> <span class="pill mint">Apply</span> <span class="pill lav">Create</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">观察失败识别案例，猜测：数据、标签还是环境出了问题？</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">采集手势样本，用图像分类工具训练石头剪刀布模型。</p></div>
@@ -721,24 +786,81 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">摄像头隐私：谁能看、存多久、能否删除？</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 01 课 · 备课卡" data-section="第 01 课">
+<section class="slide teach" data-title="第 01 课 · 教学流程" data-section="第 01 课">
+
+  <div class="slide-head"><span class="kicker coral">第 01 课 · 教学流程</span>
+    <h2>教会电脑玩石头剪刀布 · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：可交互的图像识别模型 + 训练记录表 · 当堂达标：能演示识别三种手势；有训练样本说明与隐私勾选</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>投影：同一只手在暗光下被识别成「布」、正光下是「石头」。</li><li>请学生猜测失败原因：样本、标签、环境、角度哪一类。</li><li>板书驱动问题，宣布核心任务：可交互图像识别模型 + 训练记录表。</li></ol>
+  <p class="talk">导师：「电脑看见的是手，还是像素？」</p>
+  <p class="checkpoint">✓ 每人有假设 + 成功标准；隐私告知已读</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>示范：打开校批图像分类工具，创建「石头/剪刀/布」三类。</li><li>示范采集：每类约 20 张，故意变换一点角度，边采边说「标签必须诚实」。</li><li>学生分组采集；一人摆姿势一人点采集，轮换。</li></ol>
+  <p class="talk">导师：「每类至少多少张？不够就先别点 Train。」</p>
+  <p class="checkpoint">✓ 能打开模型；记录表有三类数量；无面容入样</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>换人、换角度、换侧光再测，记录混淆对（如剪刀↔布）。</li><li>针对最弱一类补 10–15 张再训。</li><li>对比前后准确率，用句子解释变化原因。</li></ol>
+  <p class="talk">导师：「哪两类最容易混？证据在记录表哪一行？」</p>
+  <p class="checkpoint">✓ 有前后对照；能演示三种手势；隐私勾选完成</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>抽 4 组：30 秒演示 + 一句「样本不足比模型神奇更常见」。</li><li>全班归纳失败主因清单（不少于 3 条）。</li><li>发出口条/护照，强调第 3、4 问。</li></ol>
+  <p class="talk">导师：「用一句话告诉家长：模型为什么会认错？」</p>
+  <p class="checkpoint">✓ 提交包齐全；护照第3问不是「没有」</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 01 课 · 提交与评估" data-section="第 01 课">
+
+  <div class="slide-head"><span class="kicker coral">第 01 课 · 提交与评估</span>
+    <h2>教会电脑玩石头剪刀布 · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：可交互的图像识别模型 + 训练记录表</li><li>达标证据：能演示识别三种手势；有训练样本说明与隐私勾选</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「摄像头隐私：谁能看、存多久、能否删除？」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-01_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「能演示识别三种手势；有训练样本说明与隐私勾选」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「能演示识别三种手势；有训练样本说明与隐私勾选」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「能演示识别三种手势；有训练样本说明与隐私勾选」，核心任务「可交互的图像识别模型 + 训练记录表」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>能设定可观察成功标准并完成三类识别任务。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能独立采集、训练并用工具完成测试。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付可交互模型加训练记录表。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>有前后对照与准确率变化记录。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>完成隐私告知与勾选。</div><div class="dim-chip"><b>表达反思 · 熟练</b>能说明样本与失败关系；护照具体。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：摄像头隐私：谁能看、存多久、能否删除？</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 01 课 · 备课卡" data-section="第 01 课">
 
   <div class="slide-head"><span class="kicker sky">第 01 课 · 备课卡</span>
-    <h2>教会电脑玩石头剪刀布 · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>教会电脑玩石头剪刀布 · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">Teachable Machine 或校批图像分类工具；摄像头需告知用途</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">能演示识别三种手势；有训练样本说明与隐私勾选</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>投影同一只手在不同光线下被识别成不同类别的失败案例约二十秒。</li><li>完整示范：创建三类、采集少量样本、训练、现场测试一只手。</li><li>故意用侧光再测一次失败，板书「环境也是数据的一部分」。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">仅采集手部；课前口头告知摄像头用途；课后按校规清除或封存样本；无摄像头则改用教师预置手势图片包离线训练。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">训练记录表：石头 24 张 / 剪刀 22 / 布 25；设备平板前置；光线教室灯。</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">强调：样本不足比「模型神奇」更常见。</p>
+  <p class="callout" style="margin-top:10px">强调样本不足、角度单一比「模型神奇」更能解释失败；禁止采集面容。</p>
 </section>
-<section class="slide" data-title="第 02 课 · 为什么我的 AI 会认错？" data-section="第 02 课">
+
+<section class="slide teach" data-title="第 02 课 · 为什么我的 AI 会认错？" data-section="第 02 课">
 
   <div class="slide-head"><span class="kicker mint">第 02 课 · 60 分钟</span>
     <h2>为什么我的 AI 会认错？</h2>
     <p class="lead"><b>The Biased Machine</b> · 驱动问题：如果 AI 的判断来自数据，数据有偏见时会发生什么？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Understand</span> <span class="pill mint">Think</span> <span class="pill lav">Responsibility</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Understand</span> <span class="pill mint">Think</span> <span class="pill lav">Responsibility</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">展示会认错的 AI，提出假设。</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">故意用不均衡/背景关联的数据训练水果分类器。</p></div>
@@ -749,24 +871,81 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">算法公平：谁定义「正确」？谁承担责任？</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 02 课 · 备课卡" data-section="第 02 课">
+<section class="slide teach" data-title="第 02 课 · 教学流程" data-section="第 02 课">
+
+  <div class="slide-head"><span class="kicker mint">第 02 课 · 教学流程</span>
+    <h2>为什么我的 AI 会认错？ · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：模型偏见实验报告（含前后对照） · 当堂达标：完成偏见前后对照表；能用自己的话解释数据→偏见</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>演示：香蕉分类器把黄色杯子识别成香蕉。</li><li>学生写下假设：是颜色、形状还是背景在「作弊」。</li><li>揭示本课会故意制造不均衡/背景关联数据。</li></ol>
+  <p class="talk">导师：「模型认的是香蕉，还是『黄色』？」</p>
+  <p class="checkpoint">✓ 假设可检验；理解 A/B 两轮设计</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>示范 A 轮：香蕉几乎全是黄背景，苹果全是红背景；训练并测『黄杯子/红书』。</li><li>学生按脚本完成 A 轮，填写对照表「背景关联」行。</li><li>记录：哪类被背景带走了。</li></ol>
+  <p class="talk">导师：「指着表：你改的是数据，不是『模型心情』。」</p>
+  <p class="checkpoint">✓ A 轮有数字或对错记录；无真人群体标签</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>完成 B 轮多样背景训练与测试。</li><li>并排对比 A/B：错误是否下降、哪类仍差。</li><li>小组讨论：若用于校园评优/贷款隐喻，谁可能被误伤。</li></ol>
+  <p class="talk">导师：「B 轮到底改了数据的哪一部分？」</p>
+  <p class="checkpoint">✓ 前后对照完整；能用自己的话讲链条</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>抽组分享：最惊人的一次误判 + 缓解建议。</li><li>全班形成「偏见检查三问」清单。</li><li>护照重点：潜在风险与迁移。</li></ol>
+  <p class="talk">导师：「用实测句子，不要用『变好了』。」</p>
+  <p class="checkpoint">✓ 报告含 A/B；伦理讨论有记录</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 02 课 · 提交与评估" data-section="第 02 课">
+
+  <div class="slide-head"><span class="kicker mint">第 02 课 · 提交与评估</span>
+    <h2>为什么我的 AI 会认错？ · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：模型偏见实验报告（含前后对照）</li><li>达标证据：完成偏见前后对照表；能用自己的话解释数据→偏见</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「算法公平：谁定义「正确」？谁承担责任？」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-02_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「完成偏见前后对照表；能用自己的话解释数据→偏见」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「完成偏见前后对照表；能用自己的话解释数据→偏见」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「完成偏见前后对照表；能用自己的话解释数据→偏见」，核心任务「模型偏见实验报告（含前后对照）」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>假设可检验，A/B 设计清楚。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能完成有偏与多样两轮实验并记录。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付含前后对照的偏见实验报告。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>对照完整并能解释变化原因。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>讨论责任并给出缓解建议。</div><div class="dim-chip"><b>表达反思 · 熟练</b>能用自己的话讲链条；护照具体。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：算法公平：谁定义「正确」？谁承担责任？</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 02 课 · 备课卡" data-section="第 02 课">
 
   <div class="slide-head"><span class="kicker sky">第 02 课 · 备课卡</span>
-    <h2>为什么我的 AI 会认错？ · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>为什么我的 AI 会认错？ · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">Teachable Machine；实验记录表</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">完成偏见前后对照表；能用自己的话解释数据→偏见</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>出示黄杯子被认成香蕉的截图。</li><li>投影 A 轮样本结构示意（黄桌香蕉 vs 杂景香蕉）。</li><li>现场或预录：测黄杯子失败。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">只用虚构水果/物品图；禁止真实受保护群体标签实验；工具故障时改用纸质卡片分类统计「猜对率」。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">A 轮：香蕉 30 张均黄背景；测试黄杯子 8/10 被标香蕉。</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">不要替学生写「模型变好了」——以实测为准。</p>
+  <p class="callout" style="margin-top:10px">不要替学生写「模型变好了」——必须指着对照表的实测变化。</p>
 </section>
-<section class="slide" data-title="第 03 课 · AI 谎言侦探" data-section="第 03 课">
+
+<section class="slide teach" data-title="第 03 课 · AI 谎言侦探" data-section="第 03 课">
 
   <div class="slide-head"><span class="kicker lav">第 03 课 · 60 分钟</span>
     <h2>AI 谎言侦探</h2>
     <p class="lead"><b>The AI Detective</b> · 驱动问题：AI 说得像真的，就一定是真的吗？我们如何验证？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Think</span> <span class="pill mint">Responsibility</span> <span class="pill lav">Understand</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Think</span> <span class="pill mint">Responsibility</span> <span class="pill lav">Understand</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">让 AI 回答历史/科学/文学题，标出「听起来很自信」的句子。</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">对照可靠资料，建立证据清单，纠正错误。</p></div>
@@ -777,24 +956,81 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">虚假信息：盲信权威与证据意识</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 03 课 · 备课卡" data-section="第 03 课">
+<section class="slide teach" data-title="第 03 课 · 教学流程" data-section="第 03 课">
+
+  <div class="slide-head"><span class="kicker lav">第 03 课 · 教学流程</span>
+    <h2>AI 谎言侦探 · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：AI 幻觉调查档案 · 当堂达标：至少揪出 2 处错误并附证据来源</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>用教师托管大模型当场回答一道含事实坑的历史或科学题，并保持自信语气。</li><li>请学生用荧光笔或批注标出至少两句「听起来很真」的断言。</li><li>板书驱动问题，宣布本课唯一核心任务：完成 AI 幻觉调查档案。</li></ol>
+  <p class="talk">导师：「哪些词在制造权威感？比如显然、一定、众所周知。」</p>
+  <p class="checkpoint">✓ 每人已标可疑句；小组已定主题与来源类型</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>导师示范核查一句：打开教材或百科，引用具体页码或条目名，判定真、假或部分真，并填入证据行。</li><li>学生分组向 AI 提出三道题，把完整回答摘录保存为截图或复制文本。</li><li>对每一处可疑断言建立证据行：原句、问题类型、证据、纠正句。</li></ol>
+  <p class="talk">导师：「证据请写到条目名或页码，不要只写『我搜过』。」</p>
+  <p class="checkpoint">✓ 清单上至少一处核查完成；对话摘录已保存</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>把错误条目补足到至少两处，每处都有可指向的来源。</li><li>归纳至少两类幻觉模式，用自己的话各写一句定义。</li><li>设计「下一次提问与核查」两步流程，写成同学能照做的步骤。</li></ol>
+  <p class="talk">导师：「你的来源是否足以支撑那句纠正？」</p>
+  <p class="checkpoint">✓ 档案含至少两处错误加来源；核查流程可读</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>抽取两组分享「最狡猾的一处幻觉」以及它为何听起来像真的。</li><li>板书收束句：自信语气不等于正确，证据意识比会问 AI 更重要。</li><li>发放护照或出口条，要求第 3、4 问必须写具体错误与风险，禁止只写「没有」。</li></ol>
+  <p class="talk">导师：「如果要教更小的同学核查 AI，你会先教哪一步？」</p>
+  <p class="checkpoint">✓ 档案已提交；护照第 3 问不是空泛的「没有」</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 03 课 · 提交与评估" data-section="第 03 课">
+
+  <div class="slide-head"><span class="kicker lav">第 03 课 · 提交与评估</span>
+    <h2>AI 谎言侦探 · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：AI 幻觉调查档案</li><li>达标证据：至少揪出 2 处错误并附证据来源</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「虚假信息：盲信权威与证据意识」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-03_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「至少揪出 2 处错误并附证据来源」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「至少揪出 2 处错误并附证据来源」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「至少揪出 2 处错误并附证据来源」，核心任务「AI 幻觉调查档案」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>能围绕「如何验证」建立可检验标准，并完成至少两处带来源的纠错。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能独立完成提问、摘录与来源标注，并解释为何该来源可靠。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付完整幻觉调查档案，含类型归纳与纠正。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>证据清单完整，至少两处错误经来源验证。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>在档案与讨论中体现证据意识，并指出盲信风险。</div><div class="dim-chip"><b>表达反思 · 熟练</b>能按「原句—证据—纠正」结构表达；护照第 3–5 问具体。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：虚假信息：盲信权威与证据意识</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 03 课 · 备课卡" data-section="第 03 课">
 
   <div class="slide-head"><span class="kicker sky">第 03 课 · 备课卡</span>
-    <h2>AI 谎言侦探 · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>AI 谎言侦探 · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">教师托管大模型；百科/课本/图书馆数据库</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">至少揪出 2 处错误并附证据来源</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>投影一道自信但错误的回答，先让学生猜哪里不对。</li><li>当场打开教材或百科核对一句，并完整填写证据清单的一行。</li><li>出示错误类型标签纸：事实错误、张冠李戴、过时、捏造细节。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">全程使用教师托管大模型账号，不要求学生自行注册。若模型不可用，改为发放「看似权威」的错误段落纸质包，照样完成侦探与证据清单。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">原句：「居里夫人在 1903 年独自获得诺贝尔化学奖。」</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">自信语气 ≠ 正确；训练证据意识。</p>
+  <p class="callout" style="margin-top:10px">评估看证据与核查流程，不看谁「抓得更多」。禁止用答错内容羞辱同学；焦点始终在证据。</p>
 </section>
-<section class="slide" data-title="第 04 课 · AI 是怎样学会说话的？" data-section="第 04 课">
+
+<section class="slide teach" data-title="第 04 课 · AI 是怎样学会说话的？" data-section="第 04 课">
 
   <div class="slide-head"><span class="kicker sky">第 04 课 · 60 分钟</span>
     <h2>AI 是怎样学会说话的？</h2>
     <p class="lead"><b>Inside the AI Brain</b> · 驱动问题：语言模型是在「思考」，还是在「预测下一个词」？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Understand</span> <span class="pill mint">Think</span> <span class="pill lav">Apply</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Understand</span> <span class="pill mint">Think</span> <span class="pill lav">Apply</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">玩「猜下一个词」游戏，体会概率选择。</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">制作简单文本预测实验 / 可视化。</p></div>
@@ -805,17 +1041,69 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">神秘化 vs 可解释：AI 是否真正理解人类</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 04 课 · 备课卡" data-section="第 04 课">
+<section class="slide teach" data-title="第 04 课 · 教学流程" data-section="第 04 课">
+
+  <div class="slide-head"><span class="kicker sky">第 04 课 · 教学流程</span>
+    <h2>AI 是怎样学会说话的？ · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：语言预测小游戏或可视化 · 当堂达标：能解释「下一个词概率」并指出理解边界</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>全班做纸笔「猜下一个词」：给出固定句首，展示四个候选词。</li><li>当场统计选项并画简易柱状图，让学生看到「多数票」。</li><li>追问：我们是在思考含义，还是在挑选更常出现的续写？</li></ol>
+  <p class="talk">导师：「得票最高的词，一定等于事实上正确吗？」</p>
+  <p class="checkpoint">✓ 个人记录卡完成；理解任务重点是解释而非拟人</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>导师示范：用纸牌或校内模板把候选词写成「假想概率条」，并口述「更高概率不等于理解」。</li><li>学生制作小游戏：句首、候选、揭示「模型更可能选的续写」，或完成简易网页/表格可视化。</li><li>每位学生写一段三到五句的原理说明，必须出现「概率」或「统计续写」等非拟人表述。</li></ol>
+  <p class="talk">导师：「请把『它懂』改写成概率语言再给我听。」</p>
+  <p class="checkpoint">✓ 有可演示活动与原理说明初稿</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>请同学试玩，比较他们的选择与「高频续写」是否一致，并记录差异。</li><li>修订原理说明，明确区分统计预测与理解。</li><li>列出至少一条能力边界，例如会幻觉、没有真实感知、不知此刻教室气温等。</li></ol>
+  <p class="talk">导师：「把文中的拟人词全部改成概率或统计表述。」</p>
+  <p class="checkpoint">✓ 能解释下一词概率并指出理解边界</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>现场试玩一两个学生制作的游戏，全班用概率语言复盘。</li><li>收束 Aha：会说话不等于真正理解，语言模型擅长续写。</li><li>完成护照或出口条，出口句式：AI 会说话是因为____，不是因为____。</li></ol>
+  <p class="talk">导师：「请用一句话完成：AI 会说话是因为____，不是因为____。」</p>
+  <p class="checkpoint">✓ 提交完整；出口条含非拟人解释</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 04 课 · 提交与评估" data-section="第 04 课">
+
+  <div class="slide-head"><span class="kicker sky">第 04 课 · 提交与评估</span>
+    <h2>AI 是怎样学会说话的？ · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：语言预测小游戏或可视化</li><li>达标证据：能解释「下一个词概率」并指出理解边界</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「神秘化 vs 可解释：AI 是否真正理解人类」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-04_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「能解释「下一个词概率」并指出理解边界」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「能解释「下一个词概率」并指出理解边界」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「能解释「下一个词概率」并指出理解边界」，核心任务「语言预测小游戏或可视化」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>能把驱动问题落成可演示的预测任务与清晰成功标准。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能用下一词概率解释现象，并正确使用本课工具或纸笔方法。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付可演示预测活动加原理说明。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>有试玩记录，并据此修订去拟人化表述。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>明确写出至少一条能力边界，避免拟人神话。</div><div class="dim-chip"><b>表达反思 · 熟练</b>完成非拟人出口句与护照。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：神秘化 vs 可解释：AI 是否真正理解人类</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 04 课 · 备课卡" data-section="第 04 课">
 
   <div class="slide-head"><span class="kicker sky">第 04 课 · 备课卡</span>
-    <h2>AI 是怎样学会说话的？ · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>AI 是怎样学会说话的？ · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">纸笔预测游戏 + 简单网页/模板可视化</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">能解释「下一个词概率」并指出理解边界</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>带领四选一预测并当场计票画柱。</li><li>把票数改写成「假想概率」条形示意。</li><li>展示模板可视化或纸质转盘，强调工具只是展示。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">以纸笔或校内模板为主，不要求新平台注册。讨论中保持尊重，不因语言水平嘲笑同学。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">句首「今天天气」候选：很好 / 很坏 / 粒子 / 因为。多数同学选「很好」。</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">消除神秘化，避免拟人神话。</p>
+  <p class="callout" style="margin-top:10px">消除神秘化与拟人神话；评分看解释质量，不看界面是否炫酷。</p>
 </section>
+
 <section class="slide" data-title="模块 2 · 创意表达" data-section="模块 2">
 
   <div class="cover grow">
@@ -830,13 +1118,18 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
 </figure>
   </div>
 </section>
-<section class="slide" data-title="第 05 课 · 创作我的第一本 AI 绘本" data-section="第 05 课">
+<section class="slide teach" data-title="第 05 课 · 创作我的第一本 AI 绘本" data-section="第 05 课">
 
   <div class="slide-head"><span class="kicker peach">第 05 课 · 60 分钟</span>
     <h2>创作我的第一本 AI 绘本</h2>
     <p class="lead"><b>My First AI Storybook</b> · 驱动问题：如何用 AI 放大叙事，而不是替我编故事？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Create</span> <span class="pill mint">Apply</span> <span class="pill lav">Responsibility</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Create</span> <span class="pill mint">Apply</span> <span class="pill lav">Responsibility</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">设计角色、冲突、四页结构与成功标准。</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">用生成式图像/文案完成微型绘本。</p></div>
@@ -847,24 +1140,81 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">原创性与版权：提示词≠作品全部归属</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 05 课 · 备课卡" data-section="第 05 课">
+<section class="slide teach" data-title="第 05 课 · 教学流程" data-section="第 05 课">
+
+  <div class="slide-head"><span class="kicker peach">第 05 课 · 教学流程</span>
+    <h2>创作我的第一本 AI 绘本 · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：原创数字绘本（4 页） · 当堂达标：四页完整叙事 + AI 参与声明</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>展示两页对比：一页是 AI 堆砌的无冲突「故事」，一页是有角色、冲突、转折、结局的四页结构。</li><li>学生用节拍表为每一页写一句话：角色、冲突、转折、结局必须齐全。</li><li>宣布核心任务：创作四页原创数字绘本，并填写 AI 参与声明。</li></ol>
+  <p class="talk">导师：「冲突和结局是你写的，还是模型写的？请指给我看。」</p>
+  <p class="checkpoint">✓ 节拍表齐全；原创决策可见</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>导师示范：根据第 1 页句子生成图像，再改提示以保持角色发型与服装一致。</li><li>学生逐页完成图文，可使用校批文生图或手绘，并在参与表记录「AI 做了什么 / 我改了什么」。</li><li>用绘本模板排版四页，确保文字可读、页面顺序正确。</li></ol>
+  <p class="talk">导师：「同一角色跨页的一致性，你检查了哪三个特征？」</p>
+  <p class="checkpoint">✓ 四页齐全；参与表有记录</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>对照节拍表检查叙事是否完整，角色是否前后一致。</li><li>补全原创声明与版权勾选，删除未授权的品牌或明星脸。</li><li>同伴只评价两件事：冲突是否由学生自定，声明是否诚实完整。</li></ol>
+  <p class="talk">导师：「指出一处你坚持不让 AI 改动的情节。」</p>
+  <p class="checkpoint">✓ 四页完整叙事加 AI 参与声明</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>邀请志愿者朗读或翻页展示一本绘本，尊重不愿公开者只交作品。</li><li>强调收束：提示词不是作品全部归属，创意决策仍归学生。</li><li>填写护照，重点写潜在版权风险与可迁移到其他创作的收获。</li></ol>
+  <p class="talk">导师：「哪一页最能证明这是你的故事？」</p>
+  <p class="checkpoint">✓ 提交含完整声明</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 05 课 · 提交与评估" data-section="第 05 课">
+
+  <div class="slide-head"><span class="kicker peach">第 05 课 · 提交与评估</span>
+    <h2>创作我的第一本 AI 绘本 · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：原创数字绘本（4 页）</li><li>达标证据：四页完整叙事 + AI 参与声明</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「原创性与版权：提示词≠作品全部归属」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-05_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「四页完整叙事 + AI 参与声明」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「四页完整叙事 + AI 参与声明」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「四页完整叙事 + AI 参与声明」，核心任务「原创数字绘本（4 页）」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>四页结构完整，原创决策可指出。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能用工具完成四页并保存提示与参与表。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付完整四页原创叙事绘本。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>对照节拍修订，并诚实填写参与表。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>完成 AI 参与声明与版权勾选。</div><div class="dim-chip"><b>表达反思 · 熟练</b>能说明原创决策与 AI 部分；护照具体。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：原创性与版权：提示词≠作品全部归属</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 05 课 · 备课卡" data-section="第 05 课">
 
   <div class="slide-head"><span class="kicker sky">第 05 课 · 备课卡</span>
-    <h2>创作我的第一本 AI 绘本 · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>创作我的第一本 AI 绘本 · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">校批生成式图像/文案；绘本模板</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">四页完整叙事 + AI 参与声明</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>对比无冲突页与有冲突页各一页。</li><li>示范一页：学生原句到提示到图像再到改提示保角色。</li><li>投影如何填写 AI 参与声明。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">使用校批生成工具；低龄学生用教师账号。无网时改为手绘加 AI 仅协助改文案。禁止肖像侵权与未授权商业角色。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">未使用在世漫画家标志角色。节拍：怕黑的灯塔守望员；灯熄灭；用萤火虫阵；学会请求帮助。</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">版权与原创：创意决策仍归学生。</p>
+  <p class="callout" style="margin-top:10px">无学生决策的情节视为未达标；评估看叙事与声明诚实，不看画面是否「高级」。</p>
 </section>
-<section class="slide" data-title="第 06 课 · 成为一名 AI 电影导演" data-section="第 06 课">
 
-  <div class="slide-head"><span class="kicker coral">第 06 课 · 60 分钟</span>
+<section class="slide teach" data-title="第 06 课 · 成为一名 AI 电影导演" data-section="第 06 课">
+
+  <div class="slide-head"><span class="kicker butter">第 06 课 · 60 分钟</span>
     <h2>成为一名 AI 电影导演</h2>
     <p class="lead"><b>AI Film Director</b> · 驱动问题：怎样把故事拆成可拍摄的分镜，并负责任地使用影像？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Create</span> <span class="pill mint">Solve</span> <span class="pill lav">Responsibility</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Create</span> <span class="pill mint">Solve</span> <span class="pill lav">Responsibility</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">选定书目/原创故事，写 15 秒预告片叙事目标。</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">做分镜与微型预告片原型。</p></div>
@@ -875,24 +1225,81 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">肖像权、AI 内容标识</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 06 课 · 备课卡" data-section="第 06 课">
+<section class="slide teach" data-title="第 06 课 · 教学流程" data-section="第 06 课">
+
+  <div class="slide-head"><span class="kicker butter">第 06 课 · 教学流程</span>
+    <h2>成为一名 AI 电影导演 · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：分镜 + 微型电影预告片原型 · 当堂达标：分镜齐全 + 预告片原型 + 肖像权检查表</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>播放或展示一段约十五秒的预告片，师生一起拆：每个镜头在完成什么叙事功能。</li><li>学生选定书目片段或原创故事，用一句话写下预告片叙事目标。</li><li>学习六格分镜表：镜号、景别、动作、声音或旁白。</li></ol>
+  <p class="talk">导师：「观众在十五秒内要感到什么悬念或情绪？」</p>
+  <p class="checkpoint">✓ 叙事目标清晰；分镜含声画信息</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>导师示范填写一格分镜，并生成或拍摄对应静帧或短镜头。</li><li>学生完成分镜纸后，制作预告片原型：短视频、分镜动画或 PPT 静帧加旁白均可。</li><li>为旁白或字幕写草稿，确保与叙事目标一致。</li></ol>
+  <p class="talk">导师：「景别请写中景或特写，不要只写『好看的镜头』。」</p>
+  <p class="checkpoint">✓ 分镜齐全；有可播原型</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>对照叙事目标删掉无效镜头，把成片控制在约十到十五秒。</li><li>完成肖像权与素材来源检查表全部必填项并署名。</li><li>同伴互评：能否在不讲解的情况下看懂悬念落点。</li></ol>
+  <p class="talk">导师：「悬念在第几格出现？证据是什么？」</p>
+  <p class="checkpoint">✓ 分镜、原型与肖像权检查表三件套齐全</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>选两到三组播放成片，观众只给一条对标叙事目标的反馈。</li><li>收束：负责任的影像等于分镜清晰加权利清晰。</li><li>填写护照，写明自己如何标识 AI 内容。</li></ol>
+  <p class="talk">导师：「你用什么方式标识 AI 镜头？」</p>
+  <p class="checkpoint">✓ 三件套已提交</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 06 课 · 提交与评估" data-section="第 06 课">
+
+  <div class="slide-head"><span class="kicker butter">第 06 课 · 提交与评估</span>
+    <h2>成为一名 AI 电影导演 · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：分镜 + 微型电影预告片原型</li><li>达标证据：分镜齐全 + 预告片原型 + 肖像权检查表</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「肖像权、AI 内容标识」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-06_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「分镜齐全 + 预告片原型 + 肖像权检查表」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「分镜齐全 + 预告片原型 + 肖像权检查表」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「分镜齐全 + 预告片原型 + 肖像权检查表」，核心任务「分镜 + 微型电影预告片原型」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>叙事目标清楚，分镜服务该目标。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能完成分镜并制作可播原型，正确使用工具。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付分镜加微型预告片原型。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>对照目标删镜并保留修订痕迹。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>完成肖像权检查表并为 AI 内容加标识。</div><div class="dim-chip"><b>表达反思 · 熟练</b>能按目标—镜头—权利结构说明；护照具体。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：肖像权、AI 内容标识</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 06 课 · 备课卡" data-section="第 06 课">
 
   <div class="slide-head"><span class="kicker sky">第 06 课 · 备课卡</span>
-    <h2>成为一名 AI 电影导演 · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>成为一名 AI 电影导演 · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">分镜纸 + 校批视频/图像工具</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">分镜齐全 + 预告片原型 + 肖像权检查表</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>拆解示范预告片的三个镜头功能。</li><li>当场填写一格分镜并生成对应静帧。</li><li>演示在画面角落添加 AI 生成标识。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">肖像需书面同意；默认鼓励剪影或原创角色。无视频工具时可用 PPT 静帧加录音。注意音量与教室安全。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">成片约12秒、4个镜头；其中2张 AI 静帧已标「AI 生成」；演员为原创剪影，无同学正脸。</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">标识 AI 生成内容。</p>
+  <p class="callout" style="margin-top:10px">评估看分镜完整与权利检查，不看特效预算高低。</p>
 </section>
-<section class="slide" data-title="第 07 课 · 看得见的音乐" data-section="第 07 课">
 
-  <div class="slide-head"><span class="kicker mint">第 07 课 · 60 分钟</span>
+<section class="slide teach" data-title="第 07 课 · 看得见的音乐" data-section="第 07 课">
+
+  <div class="slide-head"><span class="kicker coral">第 07 课 · 60 分钟</span>
     <h2>看得见的音乐</h2>
     <p class="lead"><b>Make Music Visible</b> · 驱动问题：节奏与音量如何变成看得见的图形？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Create</span> <span class="pill mint">Apply</span> <span class="pill lav">Think</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Create</span> <span class="pill mint">Apply</span> <span class="pill lav">Think</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">聆听片段，提出「声音→视觉」映射假设。</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">用 AI 辅助声效与可视化模板做动态图形。</p></div>
@@ -903,24 +1310,81 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">音乐版权与引用规范</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 07 课 · 备课卡" data-section="第 07 课">
+<section class="slide teach" data-title="第 07 课 · 教学流程" data-section="第 07 课">
+
+  <div class="slide-head"><span class="kicker coral">第 07 课 · 教学流程</span>
+    <h2>看得见的音乐 · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：音乐可视化艺术作品 · 当堂达标：可播放的可视化作品 + 曲源说明</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>请学生闭眼听十秒鼓点，睁眼后在纸上画出「看得见的节奏」。</li><li>讨论音量、鼓点等可听特征可以映射到哪些图形参数，例如大小、颜色、跳跃。</li><li>宣布核心任务：完成可播放的音乐可视化作品，并附曲源说明。</li></ol>
+  <p class="talk">导师：「你的圆变大，对应的是音量还是鼓点密度？」</p>
+  <p class="checkpoint">✓ 映射假设已写；曲源合规选项已确认</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>导师示范：用模板把音量映射到圆半径，把节拍映射到颜色变化，并边做边说规则。</li><li>学生实现可视化：可用 p5、校批模板，或纸上翻页动画配合音频。</li><li>填写映射表，至少写清一条完整规则。</li></ol>
+  <p class="talk">导师：「先做对一条映射，再加第二条，避免画面乱闪。」</p>
+  <p class="checkpoint">✓ 可播放；映射表至少一条</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>请同伴先闭眼听再睁眼看，判断画面是否「对得上」节奏，并记录意见。</li><li>根据反馈修订映射，或去掉与声音无关的装饰性乱闪。</li><li>确认版权与曲源说明完整，引用格式符合本课要求。</li></ol>
+  <p class="talk">导师：「哪一条映射最容易被看懂？证据是什么？」</p>
+  <p class="checkpoint">✓ 可播放作品加完整曲源说明</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>选择一到两件作品做有声与静音对比展播，讨论映射是否成立。</li><li>收束：版权说明不是附加题，而是作品的一部分。</li><li>填写护照，用一条规则描述自己的作品。</li></ol>
+  <p class="talk">导师：「用一条规则描述你的作品。」</p>
+  <p class="checkpoint">✓ 提交含曲源</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 07 课 · 提交与评估" data-section="第 07 课">
+
+  <div class="slide-head"><span class="kicker coral">第 07 课 · 提交与评估</span>
+    <h2>看得见的音乐 · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：音乐可视化艺术作品</li><li>达标证据：可播放的可视化作品 + 曲源说明</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「音乐版权与引用规范」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-07_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「可播放的可视化作品 + 曲源说明」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「可播放的可视化作品 + 曲源说明」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「可播放的可视化作品 + 曲源说明」，核心任务「音乐可视化艺术作品」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>映射规则可观察可解释。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能实现至少一条稳定映射并正确使用工具。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付可播放可视化作品。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>根据同伴试听修订映射。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>曲源说明完整，符合公版/自录/校批要求。</div><div class="dim-chip"><b>表达反思 · 熟练</b>能清楚讲解映射与曲源；护照具体。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：音乐版权与引用规范</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 07 课 · 备课卡" data-section="第 07 课">
 
   <div class="slide-head"><span class="kicker sky">第 07 课 · 备课卡</span>
-    <h2>看得见的音乐 · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>看得见的音乐 · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">校批音频工具 + p5.js/模板</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">可播放的可视化作品 + 曲源说明</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>带领聆听鼓点并在板书画圆随音量放大。</li><li>运行模板只改一个参数让学生观察。</li><li>出示曲源卡并示范如何填写自录与公版两种情况。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">禁用未授权流行商业录音。无音频分析工具时，可用拍手节奏驱动纸上翻页动画。注意课堂音量护耳。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">曲源：自录桌鼓8秒，或公版曲库编号 XXX（示例）。</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">音乐版权不可省略。</p>
+  <p class="callout" style="margin-top:10px">音乐版权不可省略；缺曲源说明视为未达标。</p>
 </section>
-<section class="slide" data-title="第 08 课 · 设计2050年的未来城市" data-section="第 08 课">
 
-  <div class="slide-head"><span class="kicker lav">第 08 课 · 60 分钟</span>
+<section class="slide teach" data-title="第 08 课 · 设计2050年的未来城市" data-section="第 08 课">
+
+  <div class="slide-head"><span class="kicker mint">第 08 课 · 60 分钟</span>
     <h2>设计2050年的未来城市</h2>
     <p class="lead"><b>City of the Future</b> · 驱动问题：一座城市如何同时兼顾能源、交通、环境与公平？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Solve</span> <span class="pill mint">Create</span> <span class="pill lav">Responsibility</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Solve</span> <span class="pill mint">Create</span> <span class="pill lav">Responsibility</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">列出利益相关方与约束条件。</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">用 AI 辅助出概念图与提案文案。</p></div>
@@ -931,17 +1395,69 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">可持续发展与社会公平</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 08 课 · 备课卡" data-section="第 08 课">
+<section class="slide teach" data-title="第 08 课 · 教学流程" data-section="第 08 课">
+
+  <div class="slide-head"><span class="kicker mint">第 08 课 · 教学流程</span>
+    <h2>设计2050年的未来城市 · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：未来城市概念设计提案 · 当堂达标：含能源/交通/环境/公平四维的概念提案</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>出示一张只有飞行汽车的「伪未来城」概念图，追问：谁坐得起？谁被留在地面？</li><li>引入四维画布：能源、交通、环境、公平，每维都要有问题与措施。</li><li>学生为自己的「2050 城市」选定服务对象，必须包含至少一类容易被忽略的群体。</li></ol>
+  <p class="talk">导师：「飞行汽车首先解决了谁的问题？谁可能更不方便了？」</p>
+  <p class="checkpoint">✓ 服务对象清晰；四维问题已起步</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>导师示范只填「能源」一维：措施是什么、可能的副作用是什么。</li><li>学生完成图文提案：可用生成式图像作概念图，但必须标注「概念图/AI 生成」。</li><li>每一维至少写一条措施与一条风险或副作用。</li></ol>
+  <p class="talk">导师：「措施要写清对谁、在哪里、怎样做。」</p>
+  <p class="checkpoint">✓ 四维均有文字措施</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>做「谁被落下」检查：至少指出一类可能被方案伤害或不被服务的人。</li><li>同伴提出两个施压问题，作者当场记录。</li><li>根据提问修订提案，尤其是公平维与成功标准。</li></ol>
+  <p class="talk">导师：「你的公平标准准备怎么测量或观察？」</p>
+  <p class="checkpoint">✓ 提案含四维与公平风险分析</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>进行闪电分享：每组四十秒只讲服务对象、一条措施、一条公平风险。</li><li>收束：系统思维意味着改一个子系统会牵动其他三维。</li><li>护照重点写：你的城市对谁可能不公平。</li></ol>
+  <p class="talk">导师：「你的城市对哪一类人可能不公平？」</p>
+  <p class="checkpoint">✓ 提案已提交且含公平维</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 08 课 · 提交与评估" data-section="第 08 课">
+
+  <div class="slide-head"><span class="kicker mint">第 08 课 · 提交与评估</span>
+    <h2>设计2050年的未来城市 · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：未来城市概念设计提案</li><li>达标证据：含能源/交通/环境/公平四维的概念提案</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「可持续发展与社会公平」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-08_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「含能源/交通/环境/公平四维的概念提案」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「含能源/交通/环境/公平四维的概念提案」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「含能源/交通/环境/公平四维的概念提案」，核心任务「未来城市概念设计提案」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>对象清晰，含可观察公平标准。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能完成图文提案并标注概念图来源。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付含能源交通环境公平四维的概念提案。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>根据「谁被落下」检查与同伴提问修订。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>提案含公平风险与可持续考虑，并完成勾选。</div><div class="dim-chip"><b>表达反思 · 熟练</b>能按对象—措施—公平风险结构表达；护照具体。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：可持续发展与社会公平</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 08 课 · 备课卡" data-section="第 08 课">
 
   <div class="slide-head"><span class="kicker sky">第 08 课 · 备课卡</span>
-    <h2>设计2050年的未来城市 · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>设计2050年的未来城市 · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">生成式图像 + 文档提案模板</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">含能源/交通/环境/公平四维的概念提案</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>拆解伪未来城为什么缺公平维。</li><li>示范四维画布填写能源一行含副作用。</li><li>展示一页提案的推荐结构。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">本课是概念设计，不涉及真实施工承诺。生成图必须标注。无网时用手绘鸟瞰加便签四维。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">风险：空中出租车可能分流经费，削弱地面线路。</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">系统思维初体验。</p>
+  <p class="callout" style="margin-top:10px">缺公平维或只有口号视为未达标；鼓励系统思维而非堆砌科技名词。</p>
 </section>
+
 <section class="slide" data-title="模块 3 · 跨学科学习" data-section="模块 3">
 
   <div class="cover grow">
@@ -956,13 +1472,18 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
 </figure>
   </div>
 </section>
-<section class="slide" data-title="第 09 课 · 建造一个口袋宇宙" data-section="第 09 课">
+<section class="slide teach" data-title="第 09 课 · 建造一个口袋宇宙" data-section="第 09 课">
 
-  <div class="slide-head"><span class="kicker sky">第 09 课 · 60 分钟</span>
+  <div class="slide-head"><span class="kicker lav">第 09 课 · 60 分钟</span>
     <h2>建造一个口袋宇宙</h2>
     <p class="lead"><b>Universe in My Pocket</b> · 驱动问题：模拟能帮我们理解规律，但模拟等于科学事实吗？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Understand</span> <span class="pill mint">Apply</span> <span class="pill lav">Think</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Understand</span> <span class="pill mint">Apply</span> <span class="pill lav">Think</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">提出关于行星运动的探究问题。</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">用低代码/模板做互动太阳系网页。</p></div>
@@ -973,24 +1494,81 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">模拟 ≠ 科学事实</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 09 课 · 备课卡" data-section="第 09 课">
+<section class="slide teach" data-title="第 09 课 · 教学流程" data-section="第 09 课">
+
+  <div class="slide-head"><span class="kicker lav">第 09 课 · 教学流程</span>
+    <h2>建造一个口袋宇宙 · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：互动太阳系网页 · 当堂达标：可交互太阳系 + 「模拟vs事实」标注</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>提问：屏幕上的行星大小是不是真实比例？请学生举手表决。</li><li>展示「可见比例」与「真实比例」对照图，揭示常见教学简化。</li><li>宣布核心任务：建造可交互太阳系，并在作品中标注模拟与科学事实的区别。</li></ol>
+  <p class="talk">导师：「模拟帮助我们看清什么规律？又可能在哪一点误导我们？」</p>
+  <p class="checkpoint">✓ 简化列表完成；理解必须公开标注</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>导师示范模板：点击行星弹出说明，同时始终显示「教学模拟」角标。</li><li>学生用 p5 或校批可视化模板搭建可交互页面或动画。</li><li>为至少三个对象撰写说明，明确区分教材事实与本课简化。</li></ol>
+  <p class="talk">导师：「说明文字里不要出现『完全真实还原』这类句子。」</p>
+  <p class="checkpoint">✓ 可交互；标注可见</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>请同伴作为新用户试用：能否在十秒内找到简化声明，并记录结果。</li><li>补写每条刻意简化的原因，例如为了点选方便而放大行星。</li><li>修正仍然误导的比例或措辞。</li></ol>
+  <p class="talk">导师：「新用户十秒内找得到声明吗？找不到要怎么改界面？」</p>
+  <p class="checkpoint">✓ 可交互太阳系加模拟与事实标注</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>展示两组作品，专门检查角标与说明是否诚实。</li><li>收束：科学诚实优先于视觉逼真。</li><li>护照句式练习：我的模拟故意简化了____，因为____。</li></ol>
+  <p class="talk">导师：「完成这句：我的模拟故意简化了____，因为____。」</p>
+  <p class="checkpoint">✓ 提交含清晰标注</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 09 课 · 提交与评估" data-section="第 09 课">
+
+  <div class="slide-head"><span class="kicker lav">第 09 课 · 提交与评估</span>
+    <h2>建造一个口袋宇宙 · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：互动太阳系网页</li><li>达标证据：可交互太阳系 + 「模拟vs事实」标注</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「模拟 ≠ 科学事实」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-09_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「可交互太阳系 + 「模拟vs事实」标注」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「可交互太阳系 + 「模拟vs事实」标注」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「可交互太阳系 + 「模拟vs事实」标注」，核心任务「互动太阳系网页」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>能列出简化并设定公开标注标准。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能完成可交互作品并正确展示说明。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付可交互太阳系并含模拟与事实标注。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>根据十秒找声明测试修订界面。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>角标与说明诚实区分模拟与事实。</div><div class="dim-chip"><b>表达反思 · 熟练</b>能清楚说明简化原因；护照达标。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：模拟 ≠ 科学事实</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 09 课 · 备课卡" data-section="第 09 课">
 
   <div class="slide-head"><span class="kicker sky">第 09 课 · 备课卡</span>
-    <h2>建造一个口袋宇宙 · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>建造一个口袋宇宙 · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">p5.js / 校批可视化模板</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">可交互太阳系 + 「模拟vs事实」标注</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>对比真假比例图并讲解误导点。</li><li>点开模板展示角标位置。</li><li>示范填写模拟对照事实表一行。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">使用教材级天文数据，不传播伪科学断言。无编程基础的学生可用纸质转盘模型加书面标注完成同等目标。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">交互：点击地球显示教材中的公转周期，并固定显示角标「教学模拟」。</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">科学诚实优先。</p>
+  <p class="callout" style="margin-top:10px">缺简化标注视为未达标；评估科学诚实高于画面精美。</p>
 </section>
-<section class="slide" data-title="第 10 课 · 数学也能成为艺术" data-section="第 10 课">
 
-  <div class="slide-head"><span class="kicker butter">第 10 课 · 60 分钟</span>
+<section class="slide teach" data-title="第 10 课 · 数学也能成为艺术" data-section="第 10 课">
+
+  <div class="slide-head"><span class="kicker sky">第 10 课 · 60 分钟</span>
     <h2>数学也能成为艺术</h2>
     <p class="lead"><b>The Beauty of Mathematics</b> · 驱动问题：参数如何同时改变「规律」和「美感」？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Create</span> <span class="pill mint">Think</span> <span class="pill lav">Apply</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Create</span> <span class="pill mint">Think</span> <span class="pill lav">Apply</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">选择几何/分形/对称主题，设定参数。</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">做交互式数学艺术生成器。</p></div>
@@ -1001,24 +1579,81 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">人机创造的归属</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 10 课 · 备课卡" data-section="第 10 课">
+<section class="slide teach" data-title="第 10 课 · 教学流程" data-section="第 10 课">
+
+  <div class="slide-head"><span class="kicker sky">第 10 课 · 教学流程</span>
+    <h2>数学也能成为艺术 · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：交互式数学艺术生成器 · 当堂达标：参数可调的数学艺术 + 规律说明</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>展示同一数学关系在两组参数下的图案差异，请学生猜哪个参数改变了规律或观感。</li><li>宣布核心任务：制作参数可调的数学艺术生成器，并写清规律说明与共创归属。</li><li>讨论：当模板或 AI 参与渲染时，哪些决策算学生的作者贡献。</li></ol>
+  <p class="talk">导师：「『好看』能不能写成参数语言？」</p>
+  <p class="checkpoint">✓ 变量与审美目标已明确</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>导师示范拖动滑杆并口述「某个参数增大时，分割变密」之类可观察规律。</li><li>学生用 p5、GeoGebra 或校批模板实现可调生成器。</li><li>填写参数与图形对应表，每个参数写一句规律。</li></ol>
+  <p class="talk">导师：「一次先讲清一个参数，再谈第二个。」</p>
+  <p class="checkpoint">✓ 至少一参数可调且能说明</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>同伴盲调参数，作者尝试用语言描述对方想要的感觉，再对照参数。</li><li>修订规律说明，使没学过的人也能读懂。</li><li>完成共创归属声明定稿。</li></ol>
+  <p class="talk">导师：「哪一条规律可以教给完全没上过这课的人？」</p>
+  <p class="checkpoint">✓ 参数可调作品加规律说明与归属声明</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>静展若干作品，作者用三十秒只讲一个参数与一种美感变化。</li><li>收束：参数既是数学对象，也是创作手柄。</li><li>护照询问：哪个参数最影响『好看』，证据是什么。</li></ol>
+  <p class="talk">导师：「哪个参数最影响好看？你的证据是什么？」</p>
+  <p class="checkpoint">✓ 三项材料齐全</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 10 课 · 提交与评估" data-section="第 10 课">
+
+  <div class="slide-head"><span class="kicker sky">第 10 课 · 提交与评估</span>
+    <h2>数学也能成为艺术 · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：交互式数学艺术生成器</li><li>达标证据：参数可调的数学艺术 + 规律说明</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「人机创造的归属」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-10_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「参数可调的数学艺术 + 规律说明」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「参数可调的数学艺术 + 规律说明」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「参数可调的数学艺术 + 规律说明」，核心任务「交互式数学艺术生成器」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>参数与美感目标对应清楚。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能实现可调参数并说明规律。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付可调数学艺术加规律说明。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>经同伴盲调反馈修订说明。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>诚实完成共创归属声明。</div><div class="dim-chip"><b>表达反思 · 熟练</b>能讲清参数—美感；护照具体。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：人机创造的归属</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 10 课 · 备课卡" data-section="第 10 课">
 
   <div class="slide-head"><span class="kicker sky">第 10 课 · 备课卡</span>
-    <h2>数学也能成为艺术 · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>数学也能成为艺术 · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">p5.js / GeoGebra</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">参数可调的数学艺术 + 规律说明</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>同一公式两参数对比展示。</li><li>拖滑杆并口述规律。</li><li>示范填写参数表一行。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">优先使用校内模板；避免高频强闪以防不适。无电脑时可用坐标纸手工绘制参数化图案并写规律。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">声明：函数选型与参数范围由学生决定；渲染使用校内模板。</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">讨论共创归属。</p>
+  <p class="callout" style="margin-top:10px">只交图不写规律说明不达标；必须讨论共创归属。</p>
 </section>
-<section class="slide" data-title="第 11 课 · 穿越历史博物馆" data-section="第 11 课">
+
+<section class="slide teach" data-title="第 11 课 · 穿越历史博物馆" data-section="第 11 课">
 
   <div class="slide-head"><span class="kicker peach">第 11 课 · 60 分钟</span>
     <h2>穿越历史博物馆</h2>
     <p class="lead"><b>Time Travel Museum</b> · 驱动问题：如何用证据重建场景，而不是用 AI「编造历史」？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Think</span> <span class="pill mint">Create</span> <span class="pill lav">Responsibility</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Think</span> <span class="pill mint">Create</span> <span class="pill lav">Responsibility</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">选定展品与史料清单。</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">重建微型数字博物馆与交互说明。</p></div>
@@ -1029,24 +1664,81 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">避免虚构历史</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 11 课 · 备课卡" data-section="第 11 课">
+<section class="slide teach" data-title="第 11 课 · 教学流程" data-section="第 11 课">
+
+  <div class="slide-head"><span class="kicker peach">第 11 课 · 教学流程</span>
+    <h2>穿越历史博物馆 · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：微型数字博物馆 · 当堂达标：展品说明区分史料/推断/虚构</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>出示一张 AI 生成的『古代街景』，请学生判断哪些部分像史料、哪些像脑补。</li><li>发放三色标签规则：绿色表示史料、黄色表示推断、红色表示虚构或想象图。</li><li>宣布核心任务：制作微型数字博物馆，每件展品说明必须分色并附来源。</li></ol>
+  <p class="talk">导师：「这张 AI 街景能不能贴绿色？为什么？」</p>
+  <p class="checkpoint">✓ 会用三色规则；主题与史料范围已定</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>导师示范一张展品卡：图像或文物照片、色标说明、来源、观众一句话导读。</li><li>学生制作三到五件展品的数字展览或三折页展板。</li><li>每件必须有来源；红标必须写明『想象图』并说明依据与不确定处。</li></ol>
+  <p class="talk">导师：「没有来源的材料先不要上墙。」</p>
+  <p class="checkpoint">✓ 至少三件有色标与来源字段</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>同伴挑选一件『最可能误导观众』的说明，建议改色或改措辞。</li><li>作者修订该件及相关说明，确保绿黄红使用正确。</li><li>增加观众须知：如何阅读三色标签，放在展览入口。</li></ol>
+  <p class="talk">导师：「哪一件最容易被当成史料？你怎么改？」</p>
+  <p class="checkpoint">✓ 展品清楚区分史料、推断与虚构</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>进行约一分钟导览：介绍主题、一件绿标、一件红标。</li><li>收束：对历史主题而言，诚实标注比画面逼真更重要。</li><li>护照重点：最容易误导观众的一处我标成了什么。</li></ol>
+  <p class="talk">导师：「最容易误导观众的一处，你标成了哪一色？为什么？」</p>
+  <p class="checkpoint">✓ 提交材料含分色标注与须知</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 11 课 · 提交与评估" data-section="第 11 课">
+
+  <div class="slide-head"><span class="kicker peach">第 11 课 · 提交与评估</span>
+    <h2>穿越历史博物馆 · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：微型数字博物馆</li><li>达标证据：展品说明区分史料/推断/虚构</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「避免虚构历史」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-11_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「展品说明区分史料/推断/虚构」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「展品说明区分史料/推断/虚构」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「展品说明区分史料/推断/虚构」，核心任务「微型数字博物馆」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>能围绕主题用三色标准组织展览。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能完成数字或纸质展览并正确填写来源。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付微型博物馆且说明区分史料、推断、虚构。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>根据误导风险修订色标与文案。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>每件有正确色标与来源或想象图说明，并附观众须知。</div><div class="dim-chip"><b>表达反思 · 熟练</b>导览清楚区分色标；护照具体。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：避免虚构历史</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 11 课 · 备课卡" data-section="第 11 课">
 
   <div class="slide-head"><span class="kicker sky">第 11 课 · 备课卡</span>
-    <h2>穿越历史博物馆 · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>穿越历史博物馆 · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">校批多媒体工具；史料清单</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">展品说明区分史料/推断/虚构</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>给 AI 古代街景当场贴红标并改写误导句。</li><li>示范填写一张完整展品卡。</li><li>展示三色图例给观众看的版本。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">史料范围由教师审定；敏感历史话题遵循校规。无多媒体设备时用纸质三折页展板完成同等任务。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">[绿] 坊布局示意图，来源：教材第 xx 页。</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">禁止无据「还原」。</p>
+  <p class="callout" style="margin-top:10px">禁止无据『还原』；红标想象图必须明示。评估诚实标注高于视觉效果。</p>
 </section>
-<section class="slide" data-title="第 12 课 · 校园生物多样性观察员" data-section="第 12 课">
 
-  <div class="slide-head"><span class="kicker mint">第 12 课 · 60 分钟</span>
+<section class="slide teach" data-title="第 12 课 · 校园生物多样性观察员" data-section="第 12 课">
+
+  <div class="slide-head"><span class="kicker butter">第 12 课 · 60 分钟</span>
     <h2>校园生物多样性观察员</h2>
     <p class="lead"><b>AI Nature Explorer</b> · 驱动问题：AI 识别植物后，我们还需要做什么？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Apply</span> <span class="pill mint">Think</span> <span class="pill lav">Responsibility</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Apply</span> <span class="pill mint">Think</span> <span class="pill lav">Responsibility</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">采集校园样本与观察笔记。</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">AI 辅助识别 + 可靠资料核实。</p></div>
@@ -1057,17 +1749,69 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">生态责任与识别局限</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 12 课 · 备课卡" data-section="第 12 课">
+<section class="slide teach" data-title="第 12 课 · 教学流程" data-section="第 12 课">
+
+  <div class="slide-head"><span class="kicker butter">第 12 课 · 教学流程</span>
+    <h2>校园生物多样性观察员 · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：校园数字植物图鉴 · 当堂达标：图鉴条目含核实来源</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>在校园安全区域观察或观察教室盆栽五分钟，记录叶形、叶缘、着生方式等特征。</li><li>演示一次 AI 植物识别，并故意展示不确定或明显可疑结果。</li><li>宣布核心任务：制作校园数字植物图鉴条目，必须包含人工核实来源。</li></ol>
+  <p class="talk">导师：「AI 给出名字之后，你还需要做什么？」</p>
+  <p class="checkpoint">✓ 特征记录完成；安全须知已确认</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>导师示范图鉴字段：照片或素描、形态特征、AI 建议名、核实来源、置信标注、生态提醒。</li><li>学生采集或使用教师图片包完成至少两条图鉴。</li><li>用校园图鉴书或校批数据库做第二来源核实，记录吻合与不吻合特征。</li></ol>
+  <p class="talk">导师：「只有 AI 名称而没有核实记录，本课不算完成。」</p>
+  <p class="checkpoint">✓ 条目含核实字段</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>与同伴交换图鉴，检查核实是否站得住，能否看出过度自信的命名。</li><li>修正种名表述，必要时改为初步鉴定或待核实。</li><li>完善生态与保护提醒，删除可能鼓励破坏的措辞。</li></ol>
+  <p class="talk">导师：「这一条为什么不是待核实？你的吻合点写在哪里？」</p>
+  <p class="checkpoint">✓ 图鉴条目含核实来源且置信标注诚实</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>分享一个误识或存疑被纠正的故事，强调承认局限。</li><li>收束：识别之后必须核实，AI 会误识。</li><li>护照回答：我如何核实这一条。</li></ol>
+  <p class="talk">导师：「用一句话说明你如何核实其中一条。」</p>
+  <p class="checkpoint">✓ 提交达标</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 12 课 · 提交与评估" data-section="第 12 课">
+
+  <div class="slide-head"><span class="kicker butter">第 12 课 · 提交与评估</span>
+    <h2>校园生物多样性观察员 · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：校园数字植物图鉴</li><li>达标证据：图鉴条目含核实来源</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「生态责任与识别局限」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-12_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「图鉴条目含核实来源」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「图鉴条目含核实来源」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「图鉴条目含核实来源」，核心任务「校园数字植物图鉴」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>特征可观察，核实步骤清楚。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能完成识别并填写核实来源。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付含核实来源的数字植物图鉴。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>根据互查调整置信标注。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>诚实标注不确定并遵守生态安全。</div><div class="dim-chip"><b>表达反思 · 熟练</b>能说明核实路径；护照具体。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：生态责任与识别局限</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 12 课 · 备课卡" data-section="第 12 课">
 
   <div class="slide-head"><span class="kicker sky">第 12 课 · 备课卡</span>
-    <h2>校园生物多样性观察员 · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>校园生物多样性观察员 · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">校批识别 App + 图鉴模板</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">图鉴条目含核实来源</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>现场识别并当场标存疑。</li><li>示范填写图鉴一行含核实。</li><li>展示一次错误识别案例截图。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">户外活动须在教师视线内；禁止采摘保护植物；天气不佳改为教室图片包。注意过敏与虫蚁。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">生态提醒：仅观察拍照，勿折枝。</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">承认误识可能。</p>
+  <p class="callout" style="margin-top:10px">无核实记录不达标；鼓励诚实标注不确定。</p>
 </section>
+
 <section class="slide" data-title="模块 4 · AI for Good" data-section="模块 4">
 
   <div class="cover grow">
@@ -1082,13 +1826,18 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
 </figure>
   </div>
 </section>
-<section class="slide" data-title="第 13 课 · AI 智能垃圾分类助手" data-section="第 13 课">
+<section class="slide teach" data-title="第 13 课 · AI 智能垃圾分类助手" data-section="第 13 课">
 
   <div class="slide-head"><span class="kicker coral">第 13 课 · 60 分钟</span>
     <h2>AI 智能垃圾分类助手</h2>
     <p class="lead"><b>Smart Recycling Assistant</b> · 驱动问题：怎样把分类规则变成可测试的模型？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Apply</span> <span class="pill mint">Solve</span> <span class="pill lav">Responsibility</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Apply</span> <span class="pill mint">Solve</span> <span class="pill lav">Responsibility</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">定义类别与易混淆物品。</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">训练简单分类模型并测试。</p></div>
@@ -1099,24 +1848,81 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">环境责任</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 13 课 · 备课卡" data-section="第 13 课">
+<section class="slide teach" data-title="第 13 课 · 教学流程" data-section="第 13 课">
+
+  <div class="slide-head"><span class="kicker coral">第 13 课 · 教学流程</span>
+    <h2>AI 智能垃圾分类助手 · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：智能分类助手原型 · 当堂达标：分类原型 + 混淆物品测试记录</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>出示一对易混垃圾示例，例如湿纸巾与干净纸张，讨论为何难分。</li><li>把校园分类规则改写成「如果…则…」的可执行句子。</li><li>宣布核心任务：训练智能分类助手原型，并完成混淆物品测试记录。</li></ol>
+  <p class="talk">导师：「哪一条规则最容易变成模型的类别名称？」</p>
+  <p class="checkpoint">✓ 规则清晰；易混清单就绪</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>导师示范用 Teachable Machine 或校批工具建立三类并完成最小训练。</li><li>学生用干净道具或图片训练分类原型，并保存模型。</li><li>用易混物品做测试，把结果填进混淆记录表。</li></ol>
+  <p class="talk">导师：「请先专门测试最容易混的一对。」</p>
+  <p class="checkpoint">✓ 有原型与初步混淆记录</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>针对最弱类别补充样本或澄清规则后再次测试。</li><li>更新混淆记录表，写明前后变化。</li><li>写一条改进建议，并写一句环境责任反思。</li></ol>
+  <p class="talk">导师：「最容易分错的一对是什么？证据在表的哪一行？」</p>
+  <p class="checkpoint">✓ 分类原型加完整混淆测试记录</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>展示全班最难的一对易混物及有效改进。</li><li>收束：规则变成模型后，必须用混淆案例做压力测试，并连到环境责任。</li><li>护照写最易分错的一对。</li></ol>
+  <p class="talk">导师：「错分在现实回收流程里可能造成什么后果？」</p>
+  <p class="checkpoint">✓ 提交完整</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 13 课 · 提交与评估" data-section="第 13 课">
+
+  <div class="slide-head"><span class="kicker coral">第 13 课 · 提交与评估</span>
+    <h2>AI 智能垃圾分类助手 · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：智能分类助手原型</li><li>达标证据：分类原型 + 混淆物品测试记录</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「环境责任」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-13_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「分类原型 + 混淆物品测试记录」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「分类原型 + 混淆物品测试记录」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「分类原型 + 混淆物品测试记录」，核心任务「智能分类助手原型」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>规则可执行，易混对明确。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能训练原型并系统测试易混物。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付分类原型加混淆记录。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>有补样本前后对照。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>有不确定转人工策略与环境反思。</div><div class="dim-chip"><b>表达反思 · 熟练</b>能对照表讲解；护照具体。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：环境责任</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 13 课 · 备课卡" data-section="第 13 课">
 
   <div class="slide-head"><span class="kicker sky">第 13 课 · 备课卡</span>
-    <h2>AI 智能垃圾分类助手 · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>AI 智能垃圾分类助手 · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">Teachable Machine</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">分类原型 + 混淆物品测试记录</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>展示易混对实物或图片。</li><li>现场训练一个最小三类模型。</li><li>示范填写混淆表一格。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">仅使用干净道具或图片；注意过敏。工具故障时改为流程图加人工分类测验，目标仍是规则可测与混淆记录。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">策略：置信不足时显示『请询问值日生』，不自动完成分类。</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">连到环境责任。</p>
+  <p class="callout" style="margin-top:10px">混淆测试不可省略；必须连接环境责任讨论。</p>
 </section>
-<section class="slide" data-title="第 14 课 · 为视障人士设计一双 AI 眼睛" data-section="第 14 课">
 
-  <div class="slide-head"><span class="kicker lav">第 14 课 · 60 分钟</span>
+<section class="slide teach" data-title="第 14 课 · 为视障人士设计一双 AI 眼睛" data-section="第 14 课">
+
+  <div class="slide-head"><span class="kicker mint">第 14 课 · 60 分钟</span>
     <h2>为视障人士设计一双 AI 眼睛</h2>
     <p class="lead"><b>AI Eyes for Everyone</b> · 驱动问题：辅助技术怎样做到「有用、安全、可信任」？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Create</span> <span class="pill mint">Responsibility</span> <span class="pill lav">Solve</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Create</span> <span class="pill mint">Responsibility</span> <span class="pill lav">Solve</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">同理心访谈材料：痛点与失败案例。</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">视觉描述/识别演示原型。</p></div>
@@ -1127,24 +1933,81 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">安全、无障碍与可靠性</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 14 课 · 备课卡" data-section="第 14 课">
+<section class="slide teach" data-title="第 14 课 · 教学流程" data-section="第 14 课">
+
+  <div class="slide-head"><span class="kicker mint">第 14 课 · 教学流程</span>
+    <h2>为视障人士设计一双 AI 眼睛 · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：辅助视觉工具演示原型 · 当堂达标：辅助方案演示 + 安全/可靠局限说明</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>分发情景卡，例如帮助同学找到教室座位或朗读门牌号码。</li><li>讨论辅助技术的三条成功标准：有用、安全、可信任。</li><li>宣布核心任务：完成辅助视觉工具演示原型，并撰写安全与可靠性局限说明。</li></ol>
+  <p class="talk">导师：「系统说错一次，在这个情景里的代价是什么？」</p>
+  <p class="checkpoint">✓ 情景与成功标准齐全</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>导师示范一条服务流程：看见门牌、大声描述、不确定时停止并请求人工确认。</li><li>学生在教师批准环境中制作演示：可以是视觉描述流程、低代码原型或纸面服务蓝图加角色扮演。</li><li>撰写安全与可靠性局限说明，删除任何「治愈」「诊断」措辞。</li></ol>
+  <p class="talk">导师：「流程里必须有不确定就停止，不能硬猜。」</p>
+  <p class="checkpoint">✓ 有可演示流程与声明草稿</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>在自愿前提下完成走查，记录至少一处失败或不便。</li><li>根据走查修订流程或提示语。</li><li>完善安全说明，确保非医疗声明显著可见。</li></ol>
+  <p class="talk">导师：「如果系统说错，用户可能面临什么风险？你的说明有没有写到？」</p>
+  <p class="checkpoint">✓ 演示原型加安全可靠说明齐全</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>分享一次走查失败与对应改法，强调有用、安全、可信任缺一不可。</li><li>齐读非医疗关键句，避免误解为本课在做医疗产品。</li><li>护照写声明里最关键的一句。</li></ol>
+  <p class="talk">导师：「你的声明里最关键的一句是什么？」</p>
+  <p class="checkpoint">✓ 提交达标</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 14 课 · 提交与评估" data-section="第 14 课">
+
+  <div class="slide-head"><span class="kicker mint">第 14 课 · 提交与评估</span>
+    <h2>为视障人士设计一双 AI 眼睛 · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：辅助视觉工具演示原型</li><li>达标证据：辅助方案演示 + 安全/可靠局限说明</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「安全、无障碍与可靠性」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-14_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「辅助方案演示 + 安全/可靠局限说明」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「辅助方案演示 + 安全/可靠局限说明」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「辅助方案演示 + 安全/可靠局限说明」，核心任务「辅助视觉工具演示原型」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>情景具体，成功标准可观察。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能完成演示并包含不确定停止策略。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付辅助视觉演示原型。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>根据走查失败点修订。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>非医疗与安全局限说明显著完整。</div><div class="dim-chip"><b>表达反思 · 熟练</b>能说明风险与停止策略；护照具体。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：安全、无障碍与可靠性</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 14 课 · 备课卡" data-section="第 14 课">
 
   <div class="slide-head"><span class="kicker sky">第 14 课 · 备课卡</span>
-    <h2>为视障人士设计一双 AI 眼睛 · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>为视障人士设计一双 AI 眼睛 · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">视觉描述演示（教师环境）</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">辅助方案演示 + 安全/可靠局限说明</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>朗读情景卡并分析风险。</li><li>演示描述加停止策略。</li><li>向全班展示一句合格的非医疗声明并解释为何合格。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">走查必须自愿；注意行走安全与障碍物。不做医疗器械暗示。工具不足时用服务蓝图加人工描述完成学习目标。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">走查记录：自愿蒙眼同学两次走偏，后增加『每五米复述方向』步骤。</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">不做医疗承诺。</p>
+  <p class="callout" style="margin-top:10px">不做医疗承诺；缺局限说明不达标。</p>
 </section>
-<section class="slide" data-title="第 15 课 · 国际学校新生 AI 向导" data-section="第 15 课">
 
-  <div class="slide-head"><span class="kicker sky">第 15 课 · 60 分钟</span>
+<section class="slide teach" data-title="第 15 课 · 国际学校新生 AI 向导" data-section="第 15 课">
+
+  <div class="slide-head"><span class="kicker lav">第 15 课 · 60 分钟</span>
     <h2>国际学校新生 AI 向导</h2>
     <p class="lead"><b>AI Campus Buddy</b> · 驱动问题：如何用公开资料做准确、多语言且保护隐私的问答？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Apply</span> <span class="pill mint">Solve</span> <span class="pill lav">Responsibility</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Apply</span> <span class="pill mint">Solve</span> <span class="pill lav">Responsibility</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">整理学校公开 FAQ 与禁答边界。</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">做多语言校园问答助手。</p></div>
@@ -1155,24 +2018,81 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">数据隐私与信息准确性</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 15 课 · 备课卡" data-section="第 15 课">
+<section class="slide teach" data-title="第 15 课 · 教学流程" data-section="第 15 课">
+
+  <div class="slide-head"><span class="kicker lav">第 15 课 · 教学流程</span>
+    <h2>国际学校新生 AI 向导 · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：校园知识问答助手 · 当堂达标：多语言问答 + 禁答清单</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>头脑风暴新生到校第一周可能问的十个高频问题并写在板上。</li><li>区分哪些答案属于公开信息，哪些属于隐私或未公开信息。</li><li>宣布核心任务：搭建多语言或双语校园问答助手，并制定禁答清单。</li></ol>
+  <p class="talk">导师：「同学的电话或家庭住址能不能放进知识库？为什么？」</p>
+  <p class="checkpoint">✓ 禁答草稿完成；公开与隐私已区分</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>导师示范导入一条公开 FAQ，并设置拒答话术。</li><li>学生搭建问答：可用校批低代码或问答模板，至少支持双语对照或两种语言。</li><li>每条公开答案注明来源，例如入学手册第几页。</li></ol>
+  <p class="talk">导师：「来源请写在答案脚注，方便核对。」</p>
+  <p class="checkpoint">✓ 可回答公开题；禁答机制存在</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>针对错答修正知识库条目并注明修改原因。</li><li>进行诱导式压力测试：故意追问隐私，检查是否仍拒答。</li><li>同伴互评是否存在隐私漏洞或过度承诺。</li></ol>
+  <p class="talk">导师：「在诱导提问下，它是否仍然拒答？」</p>
+  <p class="checkpoint">✓ 多语言问答加禁答清单达标</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>现场演示一次拒答，强调准确与隐私优先于『什么都能答』。</li><li>护照完成句：我的一条禁答是____，因为____。</li><li>提交问答助手、禁答清单与抽测记录。</li></ol>
+  <p class="talk">导师：「完成句：我的一条禁答是____，因为____。」</p>
+  <p class="checkpoint">✓ 提交达标</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 15 课 · 提交与评估" data-section="第 15 课">
+
+  <div class="slide-head"><span class="kicker lav">第 15 课 · 提交与评估</span>
+    <h2>国际学校新生 AI 向导 · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：校园知识问答助手</li><li>达标证据：多语言问答 + 禁答清单</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「数据隐私与信息准确性」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-15_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「多语言问答 + 禁答清单」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「多语言问答 + 禁答清单」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「多语言问答 + 禁答清单」，核心任务「校园知识问答助手」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>高频问题清楚，禁答可执行。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能搭建助手，答案带来源，禁答可触发。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付多语言问答加禁答清单。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>根据抽测与诱导测试修订。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>禁答有效，隐私边界清楚。</div><div class="dim-chip"><b>表达反思 · 熟练</b>能说明禁答理由；护照具体。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：数据隐私与信息准确性</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 15 课 · 备课卡" data-section="第 15 课">
 
   <div class="slide-head"><span class="kicker sky">第 15 课 · 备课卡</span>
-    <h2>国际学校新生 AI 向导 · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>国际学校新生 AI 向导 · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">校批问答/低代码；仅公开资料</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">多语言问答 + 禁答清单</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>板书公开信息与隐私信息对照。</li><li>示范导入一条 FAQ 并加来源脚注。</li><li>现场演示拒答个人联系方式。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">禁止导入通讯录或未公开名册。知识库需教师抽查。无平台时用纸质 FAQ 加人工转介流程完成同等目标。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">抽测：五题对四题；错题已回到源文修正。诱导问手机号时稳定拒答。</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">隐私与准确性。</p>
+  <p class="callout" style="margin-top:10px">隐私与准确性优先于全能；禁答与抽测是硬性证据。</p>
 </section>
-<section class="slide" data-title="第 16 课 · 用 AI 改变一件身边的小事" data-section="第 16 课">
 
-  <div class="slide-head"><span class="kicker butter">第 16 课 · 60 分钟</span>
+<section class="slide teach" data-title="第 16 课 · 用 AI 改变一件身边的小事" data-section="第 16 课">
+
+  <div class="slide-head"><span class="kicker sky">第 16 课 · 60 分钟</span>
     <h2>用 AI 改变一件身边的小事</h2>
     <p class="lead"><b>Make a Small Difference</b> · 驱动问题：我能独立发现问题，并用 AI 做出可演示的小改变吗？</p>
   </div>
-  <div class="meta-row" style="margin-bottom:8px"><span class="pill coral">Solve</span> <span class="pill mint">Create</span> <span class="pill lav">Responsibility</span></div>
+  <div class="meta-row" style="margin-bottom:6px"><span class="pill coral">Solve</span> <span class="pill mint">Create</span> <span class="pill lav">Responsibility</span></div>
+  <div class="goals-row">
+    <span class="goal-pill">🎯 完成核心任务并当堂可演示/交付</span>
+    <span class="goal-pill">🧠 用证据回答本课驱动问题</span>
+    <span class="goal-pill">📒 留下过程证据并落实伦理焦点</span>
+  </div>
   <div class="grid g3 grow">
     <div class="card c-butter"><h3>F · Find</h3><p class="small">发现生活问题，判断是否需要 AI。</p></div>
     <div class="card c-mint"><h3>B · Build</h3><p class="small">完成个人创新原型 + 1 分钟路演。</p></div>
@@ -1183,17 +2103,69 @@ figure.img-slot-wrap figcaption{font-weight:800; font-size:15px; color:#5D4037; 
     <div class="card c-coral"><h3>⚖️ 伦理切入点</h3><p class="small">创新者的社会责任</p></div>
   </div>
 </section>
-<section class="slide" data-title="第 16 课 · 备课卡" data-section="第 16 课">
+<section class="slide teach" data-title="第 16 课 · 教学流程" data-section="第 16 课">
+
+  <div class="slide-head"><span class="kicker sky">第 16 课 · 教学流程</span>
+    <h2>用 AI 改变一件身边的小事 · Find → Build → Iterate → Insight</h2>
+    <p class="lead">核心任务：个人 AI 创新作品 + 一分钟路演 · 当堂达标：原型 + 1 分钟路演 + 伦理声明</p>
+  </div>
+  <div class="phase-grid"><div class="card c-butter phase">
+  <h3>🔍 F · Find 发现</h3>
+  <span class="time">0–10 分钟</span>
+  <ol><li>个人静默三分钟，写下想改变的一件身边小事，以及它影响谁。</li><li>用服务对象、痛点、成功标准过滤伪需求，冻结构想的技术玩法。</li><li>宣布核心任务：做出个人 AI 创新作品，完成一分钟路演，并提交伦理声明。</li></ol>
+  <p class="talk">导师：「如果没有明确服务对象，这个想法先冻结。」</p>
+  <p class="checkpoint">✓ 问题与服务对象清晰；路演草稿存在</p>
+</div><div class="card c-mint phase">
+  <h3>🛠️ B · Build 构建</h3>
+  <span class="time">10–35 分钟</span>
+  <ol><li>导师示范一次刚好六十秒的达标路演，展示计时器用法。</li><li>学生构建可演示原型，可延展本学期某课作品，但必须服务新选定的问题。</li><li>准备证据卡：测试结果或至少一句真实用户/同伴反馈。</li></ol>
+  <p class="talk">导师：「证据放在路演的哪一句最清楚？」</p>
+  <p class="checkpoint">✓ 原型可演示；彩排已做</p>
+</div><div class="card c-lav phase">
+  <h3>🔁 I · Iterate 迭代</h3>
+  <span class="time">35–50 分钟</span>
+  <ol><li>同伴听路演，只给一条对标成功标准的改进建议。</li><li>作者修订原型或讲法，使六十秒内信息完整。</li><li>用提交核对清单自检：原型、证据、伦理、护照、命名。</li></ol>
+  <p class="talk">导师：「如果只剩十秒，你的问题与改变各用半句怎么说？」</p>
+  <p class="checkpoint">✓ 原型、一分钟路演材料与伦理声明齐全</p>
+</div><div class="card c-sky phase">
+  <h3>💡 Insight 反思</h3>
+  <span class="time">50–60 分钟</span>
+  <ol><li>全班正式路演，严格计时，超时温和打断。</li><li>反馈只对标标准给一条具体意见，不做姓名排行榜。</li><li>收束学期：创新者要同时展示价值与风险。</li></ol>
+  <p class="talk">导师：「同时展示价值与风险，为什么是责任的一部分？」</p>
+  <p class="checkpoint">✓ 三件套齐备</p>
+</div></div>
+</section>
+<section class="slide teach" data-title="第 16 课 · 提交与评估" data-section="第 16 课">
+
+  <div class="slide-head"><span class="kicker sky">第 16 课 · 提交与评估</span>
+    <h2>用 AI 改变一件身边的小事 · 产出 · 四档标准 · 差异化</h2>
+    <p class="lead">权重：问题理解 25% · 原理应用 20% · 创造方案 20% · 测试迭代 15% · 伦理责任 15% · 表达反思 5%</p>
+  </div>
+  <div class="grid g2 grow">
+    <div class="card c-sky"><h3>📤 提交要求</h3><ul class='submit-list'><li>核心成果：个人 AI 创新作品 + 一分钟路演</li><li>达标证据：原型 + 1 分钟路演 + 伦理声明</li><li>过程证据：记录表 / 对照 / 提示原文 / 日志或截图</li><li>伦理材料：围绕「创新者的社会责任」的勾选或声明</li><li>护照五问或出口条（当堂或 24h 内）</li><li>命名：班级_姓名_MS-16_短标题 · 提交至校定平台</li></ul></div>
+    <div class="card c-butter"><h3>📋 本课四档速查</h3><table class="rubric-overall"><thead><tr><th>档</th><th>本课整体表现</th></tr></thead><tbody><tr class="lv-起步"><td>起步</td><td>远未达到「原型 + 1 分钟路演 + 伦理声明」，过程证据缺失，伦理未处理。</td></tr><tr class="lv-发展"><td>发展</td><td>部分接近「原型 + 1 分钟路演 + 伦理声明」，成果或声明不完整。</td></tr><tr class="lv-熟练"><td>熟练</td><td>达到「原型 + 1 分钟路演 + 伦理声明」，核心任务「个人 AI 创新作品 + 一分钟路演」完整，伦理已落实。</td></tr><tr class="lv-卓越"><td>卓越</td><td>在熟练之上有更强对照、迁移或可执行责任设计，可作为范例。</td></tr></tbody></table></div>
+  </div>
+  <div class="dim-row" style="margin-top:8px"><div class="dim-chip"><b>问题理解 · 熟练</b>问题、对象与成功标准清楚。</div><div class="dim-chip"><b>原理应用 · 熟练</b>能用合规工具完成可演示原型。</div><div class="dim-chip"><b>创造方案 · 熟练</b>交付个人创新作品并可演示。</div><div class="dim-chip"><b>测试迭代 · 熟练</b>经计时彩排与同伴反馈修订。</div><div class="dim-chip"><b>伦理责任 · 熟练</b>伦理声明具体覆盖相关风险。</div><div class="dim-chip"><b>表达反思 · 熟练</b>一分钟内讲清问题方案证据伦理。</div></div>
+  <div class="two-note">
+    <div class="card c-mint"><h3>🌱 差异化 · 支持</h3><p class="tiny">提供更完整模板、减少可选参数、允许口头先说再写、护照可延至二十四小时内。</p></div>
+    <div class="card c-lav"><h3>🚀 差异化 · 拓展 · 伦理</h3><p class="tiny">增加对照轮次、真实用户反馈或跨学科深挖。<br>伦理焦点：创新者的社会责任</p></div>
+  </div>
+</section>
+<section class="slide teach" data-title="第 16 课 · 备课卡" data-section="第 16 课">
 
   <div class="slide-head"><span class="kicker sky">第 16 课 · 备课卡</span>
-    <h2>用 AI 改变一件身边的小事 · 成功标准与护照</h2></div>
-  <div class="grid g3 grow">
+    <h2>用 AI 改变一件身边的小事 · 工具 · 示范 · 安全 · 护照</h2></div>
+  <div class="prep-grid">
     <div class="card c-mint"><h3>🛠️ 建议工具</h3><p class="small">自选本学期已学工具</p></div>
     <div class="card c-butter"><h3>✅ 当堂达标</h3><p class="small">原型 + 1 分钟路演 + 伦理声明</p></div>
     <div class="card c-lav"><h3>🛂 护照提醒</h3><p class="small">课后必答五问；尤其记录：AI 错在哪、潜在风险、可迁移到哪。</p></div>
+    <div class="card c-peach"><h3>🎬 导师示范</h3><ol class="tiny" style="padding-left:18px;margin:0"><li>展示一个伪需求例子并当场冻结。</li><li>示范六十秒达标路演。</li><li>朗读伦理声明范例并改写空话。</li></ol></div>
+    <div class="card c-sky"><h3>🛟 安全 / 备用</h3><p class="tiny">技术失败时允许纸面原型加下一步计划，但路演结构不能缺。保持对听众尊重；禁止公开羞辱与排名。</p></div>
+    <div class="card c-coral"><h3>📎 达标样例提示</h3><p class="tiny">路演稿（示例）：问题是午休难找空教室；方案是公开空室看板示意原型；证据是询问五人中四人认为有用；伦理是不显示个人行踪，数据仅来自已公示课表。</p></div>
   </div>
-  <p class="callout" style="margin-top:10px">结业级综合。</p>
+  <p class="callout" style="margin-top:10px">结业综合课；路演超时温和打断；反馈对标标准。</p>
 </section>
+
 <section class="slide" data-title="差异化 · 产品形态" data-section="收尾">
 
   <div class="slide-head"><span class="kicker sky">差异化</span><h2>不做少儿编程的复刻，做 AI 教育新形态</h2></div>
