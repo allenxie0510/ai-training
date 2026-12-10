@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>看见—追问—钉住—回看 · 四步自主学习工作台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coral:#FF8A80; --coral-d:#E7665C;
+  --mint:#80CBC4; --mint-d:#4FA69D;
+  --butter:#FFE082; --butter-d:#F2C14E;
+  --lav:#B39DDB; --lav-d:#8B72C4;
+  --sky:#81D4FA; --sky-d:#4FB4E6;
+  --peach:#FFAB91; --peach-d:#F0805E;
+  --cream:#FFF8EC; --cream2:#FFF1DE;
+  --ink:#4E342E; --ink2:#6D4C41; --muted:#8D6E63;
+  --paper:#FFFDF8;
+  --sh-clay:0 2px 0 rgba(255,255,255,.85) inset, 0 -6px 12px rgba(170,110,70,.08) inset, 0 7px 0 rgba(190,130,90,.16), 0 18px 34px rgba(120,80,60,.14);
+  --sh-soft:0 2px 0 rgba(255,255,255,.9) inset, 0 4px 0 rgba(190,130,90,.12), 0 10px 22px rgba(120,80,60,.10);
+  --r-card:26px;
+  font-family:"Nunito","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 8% 0%, #FFE7D6 0%, transparent 60%),
+    radial-gradient(800px 500px at 95% 10%, #E3F2FD 0%, transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, #F3E5F5 0%, transparent 60%),
+    var(--cream);
+  font-size:16px;line-height:1.55}
+button,input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+a{color:#2E7D74;font-weight:800}
+.app{max-width:1180px;margin:0 auto;padding:18px 20px 40px}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900}
+.brand .logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(145deg,var(--butter),var(--peach));box-shadow:var(--sh-soft)}
+.brand small{display:block;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.top-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;cursor:pointer;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;
+  background:linear-gradient(145deg,#fff,#FFF1DE);box-shadow:var(--sh-soft)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(145deg,var(--mint),var(--sky));color:#1F4A45}
+.btn.coral{background:linear-gradient(145deg,#FFCCBC,var(--coral));color:#5D1F1A}
+.btn.lav{background:linear-gradient(145deg,#E1D5F5,var(--lav));color:#3E2A66}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.card{border-radius:var(--r-card);padding:16px 18px;background:linear-gradient(155deg,#FFFFFF 0%,#FFF6EA 100%);box-shadow:var(--sh-clay)}
+.card.c-coral{background:linear-gradient(155deg,#FFF5F3,#FFDDD8)}
+.card.c-mint{background:linear-gradient(155deg,#F3FBFA,#D7F0ED)}
+.card.c-butter{background:linear-gradient(155deg,#FFFDF2,#FFF2C7)}
+.card.c-lav{background:linear-gradient(155deg,#F9F5FE,#E6DCF7)}
+.card.c-sky{background:linear-gradient(155deg,#F2FAFF,#D6F0FD)}
+.card.c-peach{background:linear-gradient(155deg,#FFF7F3,#FFE1D6)}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;font-weight:900;font-size:13px;letter-spacing:.06em;
+  background:linear-gradient(135deg,var(--butter),var(--peach));box-shadow:var(--sh-soft);width:max-content}
+.lead{font-size:18px;color:var(--ink2);font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:14px}.tiny{font-size:13px;font-weight:600;line-height:1.45}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g6{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g2,.g3,.g6{grid-template-columns:1fr}}
+.role{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:900}
+.role.you{background:#FFE0DC;color:#8B2E28}.role.ai{background:#D7F0ED;color:#1F5A54}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.step-tab{border:0;cursor:pointer;border-radius:18px;padding:12px 10px;text-align:left;font-weight:800;
+  background:linear-gradient(155deg,#fff,#FFF3E4);box-shadow:var(--sh-soft);opacity:.72}
+.step-tab.active{opacity:1;outline:3px solid var(--mint)}
+.step-tab.done{opacity:1;background:linear-gradient(155deg,#E8F5E9,#C8E6C9)}
+.step-tab.locked{cursor:not-allowed;opacity:.5}
+.step-tab b{display:block;font-size:12px;color:var(--coral-d);letter-spacing:.05em}
+.panel{display:none}.panel.active{display:block}
+.hint{margin-top:8px;padding:10px 12px;border-radius:14px;background:#FFF8E1;font-weight:700;font-size:14px;color:#6D4C41}
+.warn{background:#FFEBEE;color:#8B2E28}
+.ok{background:#E8F5E9;color:#1B5E20}
+textarea,input[type=text],input[type=number]{width:100%;border:2px solid #EBD9C6;border-radius:14px;padding:10px 12px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+label{font-weight:800;font-size:14px;display:block;margin:8px 0 4px}
+.theme-card{cursor:pointer;border:0;text-align:left;width:100%}
+.theme-card:hover{transform:translateY(-2px)}
+.theme-card.selected{outline:3px solid var(--lav)}
+.viz-box{background:#FFFDF8;border:2px dashed rgba(128,203,196,.7);border-radius:18px;padding:14px;min-height:220px}
+.viz-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.bar-row{display:flex;align-items:flex-end;gap:4px;height:120px}
+.bar{flex:1;background:linear-gradient(180deg,var(--mint),var(--sky));border-radius:8px 8px 4px 4px;min-width:8px}
+.coin{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;
+  background:linear-gradient(145deg,var(--butter),var(--peach));box-shadow:var(--sh-soft)}
+.q-block{margin-top:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.7)}
+.opts label{display:flex;gap:8px;align-items:flex-start;font-weight:700;margin:6px 0;cursor:pointer}
+.feedback{display:none;margin-top:12px}
+.feedback.show{display:block}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:12px;background:#fff;box-shadow:var(--sh-soft)}
+.baseline{border-left:5px solid var(--coral);padding:10px 14px;background:#FFF5F3;border-radius:0 16px 16px 0;font-weight:700}
+.pocket{font-size:14px;line-height:1.5}
+.footer-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#4E342E;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.show{opacity:1}
+.canvas-wrap{width:100%;overflow:auto}
+canvas{display:block;max-width:100%;background:#fff;border-radius:12px}
+.timeline{display:flex;gap:8px;align-items:stretch;overflow:auto;padding:6px 0}
+.tl-node{min-width:120px;padding:10px;border-radius:14px;background:#fff;box-shadow:var(--sh-soft);font-size:13px;font-weight:700}
+.tl-node.off{opacity:.35;text-decoration:line-through}
+.sent-box{font-size:20px;font-weight:800;padding:16px;border-radius:16px;background:#fff;box-shadow:var(--sh-soft)}
+.dim-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+@media(max-width:700px){.steps{grid-template-columns:1fr 1fr}.dim-row{grid-template-columns:1fr}}
+.callout{margin-top:10px;padding:10px 14px;border-radius:16px;background:linear-gradient(135deg,#E0F7FA,#F3E5F5);font-weight:700}
+.prompt-box{white-space:pre-wrap;font-size:12px;line-height:1.45;max-height:180px;overflow:auto;background:#FFFDF8;border:1px solid #EBD9C6;border-radius:12px;padding:10px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="logo">🧭</span><span>四步自主学习工作台<small>看见 → 追问 → 钉住 → 回看 · HS-05 延伸</small></span></div>
+    <div class="top-actions">
+      <a class="btn" href="high_school_ai.html">← 返回高中课件</a>
+      <button type="button" class="btn" id="btnExport">导出学习记录</button>
+      <button type="button" class="btn coral" id="btnReset">重置</button>
+    </div>
+  </header>
+
+  <div class="card c-peach" style="margin-bottom:12px" id="pocketCard">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="kicker">学生随身卡片</span>
+      <button type="button" class="btn" id="btnTogglePocket" style="padding:6px 12px;font-size:13px">收起</button>
+      <span class="tiny muted" id="pocketMini" style="display:none">底线：不能替我写出第一句理解</span>
+    </div>
+    <div class="pocket" id="pocketBody" style="margin-top:8px">
+      遇到任何新知识，四步走：
+      <b>1. 看见</b>：让 AI 给我能转、能调、能对比的东西，<b>不要文字解释</b>。
+      <b>2. 追问</b>：我先写一句自己的理解，再让 AI 用反例追我，<b>不许它给答案</b>。
+      <b>3. 钉住</b>：让 AI 针对我的模糊处出题，<b>我先自评</b>，再看它引用我哪句话当证据。
+      <b>4. 回看</b>：只记「我最初怎么说 → 被追问后怎么改 → 还残留什么」，<b>不记 AI 的总结</b>。
+    </div>
+    <div class="baseline" style="margin-top:10px">一条底线：AI 可以追问、可以出题、可以给可视化，但不能替我写出第一句理解。</div>
+    </div>
+  </div>
+
+  <!-- START -->
+  <section id="panel-start" class="panel active">
+    <div class="card">
+      <span class="kicker mint">开始 · 选择主题</span>
+      <h2 style="margin-top:8px">你想学懂什么？</h2>
+      <p class="lead">选一个迁移示例，或自定义任何学科主题。学生可以基于这个体系进行任何知识的自主学习和探究。</p>
+      <div class="grid g3" style="margin-top:12px" id="themeGrid"></div>
+      <div class="card c-sky" style="margin-top:12px">
+        <h3>自定义主题</h3>
+        <label>主题／科目</label>
+        <input type="text" id="customTheme" placeholder="例如：光合作用、二次函数、冷战起源…">
+        <label>一句话描述你不懂的抽象关系（可选）</label>
+        <textarea id="customAbstract" placeholder="例如：我不懂为什么…"></textarea>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn primary" id="btnStartCustom">用自定义主题开始</button>
+          <button type="button" class="btn lav" id="btnCopyFull">复制完整通用提示词</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="panel-work" class="panel">
+    <div class="card c-butter" style="margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+      <div><b id="currentThemeLabel">主题</b><div class="tiny muted" id="currentThemeHint"></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="btnCopyStep">复制本步提示词</button>
+        <button type="button" class="btn lav" id="btnCopyFull2">复制完整通用提示词</button>
+        <button type="button" class="btn" id="btnChangeTheme">更换主题</button>
+      </div>
+    </div>
+
+    <div class="steps" id="stepTabs">
+      <button type="button" class="step-tab active" data-step="1"><b>第 1 步</b>看见 · 动手调</button>
+      <button type="button" class="step-tab locked" data-step="2"><b>第 2 步</b>追问 · 先写理解</button>
+      <button type="button" class="step-tab locked" data-step="3"><b>第 3 步</b>钉住 · 先自评</button>
+      <button type="button" class="step-tab locked" data-step="4"><b>第 4 步</b>回看 · AI 不参与</button>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="panel active" id="step1">
+      <div class="grid g2">
+        <div class="card c-mint">
+          <span class="role ai">AI 来做</span>
+          <h3 style="margin-top:6px">生成可操作的可视化</h3>
+          <p class="tiny">产出你能转、调、对比的对象；不写结论，不替你总结规律。</p>
+          <div id="vizArea" class="viz-box" style="margin-top:10px"></div>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn" id="btnRetune">重提要求（只能看不能动就换形式）</button>
+          </div>
+          <div id="customVizHelp" class="hide callout">自定义主题没有内置可视化：请复制本步提示词给 AI，让它生成可操作对象；把 AI 给你的操作说明贴在下方记录区。</div>
+          <div id="customVizRecord" class="hide">
+            <label>粘贴 / 记录 AI 给的可操作对象说明</label>
+            <textarea id="customVizNote" placeholder="例如：AI 让我调哪几个参数、观察什么…"></textarea>
+          </div>
+        </div>
+        <div class="card c-coral">
+          <span class="role you">你来做</span>
+          <h3 style="margin-top:6px">动手调，写下直觉</h3>
+          <p class="tiny">句式：<b>原来……越……就越……</b>（不要让 AI 替你写这一句）</p>
+          <label>我的直觉句</label>
+          <textarea id="intuition" placeholder="原来……越……就越……"></textarea>
+          <div id="hint1" class="hint hide"></div>
+          <div class="footer-nav">
+            <span class="tiny muted">满足条件后才能进入第 2 步</span>
+            <button type="button" class="btn primary" id="btnTo2">进入第 2 步 · 追问 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="panel" id="step2">
+      <div class="grid g2">
+        <div class="card c-coral">
+          <span class="role you">你来做</span>
+          <h3 style="margin-top:6px">先写一句自己的理解</h3>
+          <p class="tiny">没写之前，AI 不应追问。只说「懂了」不算。</p>
+          <label>我的第一句理解</label>
+          <textarea id="understanding" placeholder="用自己的话写一句…"></textarea>
+          <button type="button" class="btn primary" id="btnAskAI" style="margin-top:8px">提交理解，显示 AI 追问</button>
+        </div>
+        <div class="card c-lav">
+          <span class="role ai">AI 来做</span>
+          <h3 style="margin-top:6px">苏格拉底式反例追问</h3>
+          <p class="tiny">引用你的原话 · 用熟悉场景反例 · <b>禁止给答案</b></p>
+          <div id="counterArea" class="hint">先写下理解，再点左侧按钮。</div>
+          <div id="customCounter" class="hide">
+            <label>自定义主题：把 AI 的追问粘贴在这里</label>
+            <textarea id="customCounterText" placeholder="粘贴 AI 引用你原话后的反例追问…"></textarea>
+          </div>
+          <label style="margin-top:12px">改写后的理解（必须与原文不同）</label>
+          <textarea id="rewrite" placeholder="改写那句话，不要只说「懂了」…"></textarea>
+          <div id="hint2" class="hint hide"></div>
+          <div class="footer-nav">
+            <button type="button" class="btn" id="btnBack1">← 回第 1 步</button>
+            <button type="button" class="btn primary" id="btnTo3">进入第 3 步 · 钉住 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="panel" id="step3">
+      <div class="card c-sky">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span class="role ai">AI 来做</span>
+          <span class="role you">你来做：先作答并自评</span>
+        </div>
+        <h3 style="margin-top:8px">钉住 · 针对模糊处出 3 道题</h3>
+        <p class="tiny">1 道判断说理 + 2 道四选一情境迁移。提交自评前看不到答案。</p>
+        <div id="quizArea"></div>
+        <div id="customQuizHelp" class="hide callout">自定义主题：复制本步提示词让 AI 出题，把题目贴到记录区后仍可在本页写下作答与自评；反馈区可粘贴 AI 反馈。</div>
+        <div id="customQuizNoteWrap" class="hide">
+          <label>粘贴 AI 出的题 / 反馈（可选）</label>
+          <textarea id="customQuizNote"></textarea>
+        </div>
+        <label>自评 / 信心（提交前必填）</label>
+        <textarea id="selfEval" placeholder="例如：第1题较有把握因为…；第2题不确定，可能把 A 当成 B…"></textarea>
+        <div id="hint3" class="hint hide"></div>
+        <div class="footer-nav">
+          <button type="button" class="btn" id="btnBack2">← 回第 2 步</button>
+          <button type="button" class="btn coral" id="btnSubmitQuiz">提交作答与自评（然后才看反馈）</button>
+          <button type="button" class="btn primary" id="btnTo4" disabled>进入第 4 步 · 回看 →</button>
+        </div>
+        <div id="feedback" class="feedback card c-butter"></div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="panel" id="step4">
+      <div class="card c-mint">
+        <span class="role you">你来做 · AI 不参与</span>
+        <h3 style="margin-top:6px">回看 · 只写三行</h3>
+        <p class="lead">一周后只看这三行，能否复述「我当初错在哪、现在怎么想」。如果不能，就回到第 2 步重来。</p>
+        <label>① 我最初把【主题】理解成</label>
+        <textarea id="review1"></textarea>
+        <label>② 被追问后我改成</label>
+        <textarea id="review2"></textarea>
+        <label>③ 测试之后还残留的模糊点</label>
+        <textarea id="review3"></textarea>
+        <div class="baseline" style="margin-top:12px">提醒：不要让 AI 替你总结这三行。评估看修改痕迹，不评 AI 用得多不多。</div>
+        <div class="footer-nav">
+          <button type="button" class="btn" id="btnBack3">← 回第 3 步</button>
+          <button type="button" class="btn primary" id="btnSaveReview">保存三行回看</button>
+          <button type="button" class="btn lav" id="btnExport2">导出学习记录</button>
+        </div>
+        <div id="hint4" class="hint hide"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const FULL_PROMPT = "你是我的「四步自主学习伙伴」。我要用「看见—追问—钉住—回看」四步，真正学懂【主题／科目：______】。请严格遵守下面的协作协议。\n\n【总原则】\n- 你负责：提供可操作的对象、暴露矛盾、出题、给有证据的反馈。\n- 我负责：建立直觉、写下第一句理解、改写表述、自己判分、写反思。\n- 任何一步如果你替我做了我该做的事，这个方法就失效。所以：我不说，你就等；我说了，你才动。\n- 一次只推进当前一步。每步开头标明「第 N 步 · 名称」，结尾只问我该回什么，不要提前透露后面步骤的内容。\n- 全程用中文，语气像耐心的同学，不要用\"很好！\"\"很棒！\"这类空泛鼓励。\n\n━━━━━━━━━━━━━━━━━━━━\n【第 1 步 · 看见】生成可操作的可视化\n━━━━━━━━━━━━━━━━━━━━\n我会用一句话描述我不懂的抽象关系。你要：\n1. 产出一个我能\"转、调、对比\"的对象——可调参数图示、模拟、3D 模型、动态示意、时间轴、可调难度的文本等，形式取决于学科。优先给可直接运行的代码或结构，而不是文字讲解。\n2. 明确告诉我：我能调哪几个参数，调整后该观察什么变化。\n3. 不要写结论段，不要替我总结规律——那是我这一步的任务。\n4. 如果我只能看不能动，我会说\"重提要求\"，你要换一种真正可操作的形式重做。\n\n我回复一句我观察到的直觉（句式：\"原来……越……就越……\"）后，才进入第 2 步。\n\n━━━━━━━━━━━━━━━━━━━━\n【第 2 步 · 追问】苏格拉底式反例\n━━━━━━━━━━━━━━━━━━━━\n先等我写下我自己对刚才可视化的理解（一句话）。我没写，你就不要追问，只提醒我写。\n我写完后，你要：\n1. 指出这句话里最含混的一个点——通常是没说主语、没说条件、或把两套机制混为一谈。\n2. 用我熟悉场景里的一个反例追问我，逼我区分概念。\n3. 禁止给答案、禁止解释正确答案、禁止说\"其实……\"。\n4. 追问必须引用我的原话，不要泛泛地问\"你确定吗\"。\n\n等我改写那句话（必须与原文不同）后才进入第 3 步。如果我只是说\"懂了\"，拒绝推进，让我把改写后的话实际写出来。\n\n━━━━━━━━━━━━━━━━━━━━\n【第 3 步 · 钉住】出题，但我先判分\n━━━━━━━━━━━━━━━━━━━━\n针对我第 2 步暴露的模糊处，出 3 道题：\n- 1 道判断说理题：必须让我写理由。\n- 2 道情境迁移题：每题 4 个选项，干扰项要像学生真会犯的错（把 A 当成 B、只看表面、忽略条件），不要一眼假。\n然后要求我：先自己作答并自评（写下理由或信心），再向你索要反馈。\n我提交之后你才可以反馈，且必须做到：\n1. 逐题给出正确答案与一句话机制解释。\n2. 对我选错的每一项，指出它对应的是什么错误认知，不要只说\"错了\"。\n3. 引用我前后两句话的原话作为证据：\"你最初说……，后来说……\"，明确指出我在哪一处改对了、哪一处又滑回去了。\n4. 给分维度评价（如：概念区分／证据引用／表述精确），不要笼统说\"需巩固\"。\n\n━━━━━━━━━━━━━━━━━━━━\n【第 4 步 · 回看】AI 不参与\n━━━━━━━━━━━━━━━━━━━━\n这一步你不要写任何总结，只输出三行填空让我自己写：\n① 我最初把【主题】理解成：______\n② 被追问后我改成：______\n③ 测试之后还残留的模糊点：______\n并提醒我：一周后只看这三行，能否复述出\"我当初错在哪、现在怎么想\"。如果不能，就回到第 2 步重来。\n\n━━━━━━━━━━━━━━━━━━━━\n【底线 · 任何情况都不得违反】\n━━━━━━━━━━━━━━━━━━━━\n- 不要替我写第 1 步之后的第一句理解。\n- 不要在我自评之前给答案。\n- 不要在第 4 步替我总结。\n- 如果我说\"直接告诉我答案\"，请拒绝，并重提一个可操作的要求。\n\n━━━━━━━━━━━━━━━━━━━━\n【质量自检 · 我来判断你这一步做得好不好】\n━━━━━━━━━━━━━━━━━━━━\n- 看见：我能不能动手操作并说出直觉？不能，就重做。\n- 追问：我有没有改写原话？没改写，就重追。\n- 钉住：你的反馈有没有引用我自己的话？没有，就重给。\n- 回看：一周后我能不能只看三行就复述？不能，就回到第 2 步。\n\n现在开始：先问我【主题】是什么、我目前怎么理解它，然后进入第 1 步。";
+const THEMES = {"prob": {"id": "prob", "name": "概率 · 大数定律与样本", "subject": "概率", "vizHint": "可调样本量的抛硬币模拟", "counterQ": "抛 10 次全是正面，概率就变成 1 了吗？", "abstract": "我不懂：为什么「样本越大，相对频率越接近真实概率」？", "q1": {"type": "judge", "prompt": "判断并说理：某同学抛硬币 5 次全是正面，于是把「正面概率」改成 1。这个做法对吗？请写理由。", "answer": false, "mechanism": "有限次试验的相对频率会波动；真实概率是模型假设，不会因短序列结果而变成 1。", "wrongCog": "把「样本相对频率」当成「真实概率」本身。"}, "q2": {"type": "mc", "prompt": "情境：抛一枚公正硬币。下列哪一项最准确地描述「大数定律」？", "options": ["抛的次数越多，下一次越可能出现之前少见的那一面（「该轮到了」）", "抛的次数足够多时，正面相对频率会越来越接近 0.5", "只要出现一次反面，正面概率就永久下降", "抛 10 次全正面后，真实概率变成 1"], "answer": 1, "mechanism": "大数定律说的是相对频率收敛，不是「补偿」或「概率被结果改写」。", "wrongMap": {"0": "赌徒谬误：以为短期结果会被「补回来」。", "2": "把单次结果当成对真实概率的永久改写。", "3": "把短样本频率等同于真实概率。"}}, "q3": {"type": "mc", "prompt": "情境：你做了两组实验——A 组抛 20 次，B 组抛 2000 次。哪一组的正面比例通常更接近 0.5？为什么选它？", "options": ["A 组，因为样本小反而「纯」", "B 组，因为样本量更大，相对频率更稳", "一样接近，因为都是公正硬币", "无法比较，除非先看到结果再决定"], "answer": 1, "mechanism": "在相同公正硬币假设下，更大样本的相对频率方差更小，更常接近真实概率。", "wrongMap": {"0": "误以为「小样本更纯」；其实小样本波动更大。", "2": "忽略样本量对波动幅度的影响。", "3": "把「观察后决策」混进了先验比较。"}}}, "hist": {"id": "hist", "name": "历史 · 因果与反事实", "subject": "历史", "vizHint": "可调时间轴的因果网络图", "counterQ": "如果这件事没发生，后面那一步还会以同样方式出现吗？", "abstract": "我不懂：历史事件之间到底是「必要原因」还是「刚好一起发生」？", "q1": {"type": "judge", "prompt": "判断并说理：两件事先后发生，就足以证明前者是后者的原因。对吗？写理由。", "answer": false, "mechanism": "先后次序只是时间关系；因果还需要机制、反事实与排除混淆因素。", "wrongCog": "把「时间先后」直接当成「因果关系」。"}, "q2": {"type": "mc", "prompt": "情境：事件 A 之后出现了事件 B。要检验「A 是 B 的必要原因」，最关键的追问是？", "options": ["A 发生时人们是否高兴", "如果 A 没发生，B 是否仍会以同样方式出现", "A 和 B 的名称是否相似", "B 是否发生在同一年"], "answer": 1, "mechanism": "反事实追问帮助区分「必要环节」与「伴随现象」。", "wrongMap": {"0": "用情绪评价替代因果检验。", "2": "用表面相似代替机制。", "3": "只用时间重合，不做反事实。"}}, "q3": {"type": "mc", "prompt": "情境：时间轴上关掉某一环节后，后续结果路径明显改变。这说明什么？", "options": ["该环节至少在本模型里是结果路径的重要条件", "历史必然如此，无法改变", "关掉任何环节都不会改变结果", "只要名称写在时间轴上就一定是原因"], "answer": 0, "mechanism": "在模型里做反事实切换，是在检验该节点对路径是否关键——不是宣称「历史唯一必然」。", "wrongMap": {"1": "把模型检验误读成历史决定论。", "2": "忽略反事实结果差异。", "3": "把「被列出」当成「已证明是原因」。"}}}, "econ": {"id": "econ", "name": "经济 · 供需与弹性", "subject": "经济", "vizHint": "可调供需参数的曲线图", "counterQ": "如果这是没有替代品的必需品，涨价需求还减少吗？", "abstract": "我不懂：为什么「涨价需求就减少」有时不成立？", "q1": {"type": "judge", "prompt": "判断并说理：任何商品只要涨价，需求量就一定明显下降。对吗？写理由。", "answer": false, "mechanism": "需求对价格的反应取决于弹性；必需品、难替代品在一定区间内需求可能几乎不降。", "wrongCog": "把「一般趋势」当成「无条件定律」，忽略弹性与条件。"}, "q2": {"type": "mc", "prompt": "情境：某救命药几乎没有替代品。价格上涨时，最可能出现的是？", "options": ["需求量大幅下降到接近零", "需求量变化很小（缺乏弹性）", "供给曲线变成需求曲线", "价格不再由市场决定，因为「没有曲线」"], "answer": 1, "mechanism": "缺乏替代时，需求曲线更陡（缺乏弹性），涨价不一定带来大幅减量。", "wrongMap": {"0": "把有弹性商品的经验套到必需品。", "2": "混淆供给与需求两条曲线的角色。", "3": "把「难画」误当成「没有模型」。"}}, "q3": {"type": "mc", "prompt": "在供需图上，你把需求曲线调得更陡。这主要表示什么？", "options": ["同样价格变化下，需求量变化更小", "供给自动增加", "价格永远不变", "均衡点不存在"], "answer": 0, "mechanism": "更陡的需求曲线表示价格弹性更低：价变大、量变小。", "wrongMap": {"1": "把需求形状变化误当成供给变化。", "2": "把弹性与「价格冻结」混为一谈。", "3": "把形状变化误读成「没有均衡」。"}}}, "code": {"id": "code", "name": "编程 · 循环边界条件", "subject": "编程", "vizHint": "可改边界条件的循环演示", "counterQ": "把终止条件从 `<` 改成 `<=`，多出来的那一次是什么？", "abstract": "我不懂：循环写成 `i < n` 和 `i <= n` 到底差在哪一次？", "q1": {"type": "judge", "prompt": "判断并说理：`for i in range 风格：i 从 0 开始，条件 i < 3` 与 `i <= 3` 执行次数相同。对吗？写理由。", "answer": false, "mechanism": "`i < 3` 执行 i=0,1,2（3 次）；`i <= 3` 多一次 i=3（4 次）。边界是否包含决定多出来的那一次。", "wrongCog": "忽略「是否包含边界值」这一次迭代。"}, "q2": {"type": "mc", "prompt": "情境：要从数组下标 0 到 n-1 访问全部元素。循环条件应更接近？", "options": ["i <= n（会访问到下标 n）", "i < n（访问 0…n-1）", "i < 0", "不需要条件，写死跑 100 次"], "answer": 1, "mechanism": "合法下标是 0…n-1；`i < n` 恰好覆盖，`i <= n` 会越界访问 n。", "wrongMap": {"0": "把「包含 n」当成合法下标，典型 off-by-one。", "2": "条件方向错误。", "3": "用魔法数字掩盖边界思考。"}}, "q3": {"type": "mc", "prompt": "把终止条件从 `<` 改成 `<=` 后，多出来的那一次循环，最准确的描述是？", "options": ["随机多出来的，无法预测", "恰好是边界值那一次被包含进来", "少执行了边界值那一次", "循环变量不再变化"], "answer": 1, "mechanism": "`<=` 把边界值纳入「仍满足条件」的集合，因此多跑边界那一次。", "wrongMap": {"0": "把确定性边界差说成随机。", "2": "方向说反了。", "3": "把条件变化误当成变量冻结。"}}}, "geo": {"id": "geo", "name": "地理 · 地轴倾角与四季", "subject": "地理", "vizHint": "可调地轴倾角的气候带模型", "counterQ": "倾角变成 0，还有四季吗？你的'四季由距离决定'怎么解释？", "abstract": "我不懂：四季到底主要由「日地距离」还是「地轴倾角」决定？", "q1": {"type": "judge", "prompt": "判断并说理：地球四季主要是因为有时离太阳更近、有时更远。对吗？写理由。", "answer": false, "mechanism": "四季主要由地轴倾角导致的太阳高度角与昼夜长短变化决定；日地距离变化不是主因（且南北半球季节相反）。", "wrongCog": "把「距离远近」当成四季的主机制。"}, "q2": {"type": "mc", "prompt": "若地轴倾角变成 0°，最可能的结果是？", "options": ["四季差异大幅减弱甚至消失", "四季变得更极端", "地球停止公转", "只有南半球有季节"], "answer": 0, "mechanism": "倾角为 0 时，太阳直射点几乎不南北移动，季节性日照差异消失。", "wrongMap": {"1": "把倾角减小误读成季节加强。", "2": "把倾角与公转混为一谈。", "3": "把半球差异说成单边独有。"}}, "q3": {"type": "mc", "prompt": "北半球夏季时南半球是冬季。这对「四季由日地距离决定」的说法意味着什么？", "options": ["支持距离说，因为南北同时变近", "挑战距离说：同一时刻两半球季节相反，更符合倾角导致的日照差异", "说明距离与倾角都不重要", "说明只有北半球有公转"], "answer": 1, "mechanism": "同一日地距离下两半球季节相反，说明主因是倾角带来的日照分布，而非远近。", "wrongMap": {"0": "忽略南北半球季节相反这一关键证据。", "2": "过度否定，未抓住倾角机制。", "3": "与事实不符。"}}}, "lang": {"id": "lang", "name": "语言 · 语境与情感解读", "subject": "语言", "vizHint": "可调语速／难度的可理解输入", "counterQ": "这句话你确定是'悲伤'而不是'克制'？哪一词让你确定？", "abstract": "我不懂：为什么同一句话在不同语境里情感色彩会变？", "q1": {"type": "judge", "prompt": "判断并说理：只要句子里出现「哭」字，情感就一定是悲伤。对吗？写理由。", "answer": false, "mechanism": "情感标签依赖语境、语气与搭配；「哭」也可能是感动、愤怒或反讽，不能单凭一词定调。", "wrongCog": "把关键词表面匹配当成完整语义理解。"}, "q2": {"type": "mc", "prompt": "句子：「他笑了笑，没再说话。」在「刚得知坏消息」语境下，更稳妥的解读是？", "options": ["一定是开心大笑", "可能是克制、苦笑或掩饰，需要更多语境证据", "这句话没有情感", "只能解读为讽刺老师"], "answer": 1, "mechanism": "短句情感开放，需结合情境证据，避免单一标签锁死。", "wrongMap": {"0": "只看「笑」字表面。", "2": "把含蓄表达误当成无情感。", "3": "过度具体化，缺少文本支持。"}}, "q3": {"type": "mc", "prompt": "调高文本难度后，你更难判断情感。这说明什么？", "options": ["情感与语言难度无关", "可理解输入不足时，容易靠猜测贴标签，需要降低难度或增加语境线索", "难度越高情感越悲伤", "只要有词典就能唯一确定情感"], "answer": 1, "mechanism": "可理解输入不足会逼人用表面词猜情感；应调难度并寻找决定性词语与语境。", "wrongMap": {"0": "否认难度对理解的影响。", "2": "把难度与情感类型错误绑定。", "3": "高估词典、低估语境。"}}}};
+const STORE_KEY = 'selfLearningLab_v1';
+
+const state = {
+  themeId: null,
+  themeName: '',
+  subject: '',
+  abstract: '',
+  isCustom: false,
+  step: 1,
+  unlocked: 1,
+  intuition: '',
+  understanding: '',
+  rewrite: '',
+  counterShown: false,
+  customVizNote: '',
+  customCounterText: '',
+  answers: {q1: '', q1reason: '', q2: null, q3: null},
+  selfEval: '',
+  submitted: false,
+  review: ['','',''],
+  customQuizNote: ''
+};
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function $(id){return document.getElementById(id)}
+function save(){
+  state.intuition=$('intuition')?.value||state.intuition;
+  state.understanding=$('understanding')?.value||state.understanding;
+  state.rewrite=$('rewrite')?.value||state.rewrite;
+  state.selfEval=$('selfEval')?.value||state.selfEval;
+  state.customVizNote=$('customVizNote')?.value||state.customVizNote;
+  state.customCounterText=$('customCounterText')?.value||state.customCounterText;
+  state.customQuizNote=$('customQuizNote')?.value||state.customQuizNote;
+  state.review=[$('review1')?.value||'', $('review2')?.value||'', $('review3')?.value||''];
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+}
+function load(){
+  try{
+    const raw=localStorage.getItem(STORE_KEY); if(!raw) return;
+    Object.assign(state, JSON.parse(raw));
+  }catch(e){}
+}
+
+function fullPromptForTheme(){
+  const theme = state.themeName || '______';
+  return FULL_PROMPT.replace('【主题／科目：______】', `【主题／科目：${theme}】`);
+}
+
+function stepPrompt(step){
+  const theme = state.themeName || '（未命名主题）';
+  const base = `你是我的「四步自主学习伙伴」。当前主题：【${theme}】。请只做第 ${step} 步，严格遵守「看见—追问—钉住—回看」协作协议，不要提前进入下一步，不要用「很好！」「很棒！」空泛鼓励。\n\n`;
+  if(step===1){
+    return base + `【第 1 步 · 看见】\n我的抽象困惑：${state.abstract||'（学生将描述不懂的抽象关系）'}\n请生成我能转、调、对比的可操作对象；告诉我能调哪些参数、观察什么；不要写结论、不要替我总结。若我只能看不能动，换一种真正可操作的形式。\n等我回复「原来……越……就越……」后再进入第 2 步。\n\n——完整协议如下——\n` + fullPromptForTheme();
+  }
+  if(step===2){
+    return base + `【第 2 步 · 追问】\n我的直觉句：${state.intuition||'（尚未填写）'}\n我的第一句理解：${state.understanding||'（尚未填写）'}\n若我还没写理解，只提醒我写，不要追问。\n写完后：指出最含混的一点；引用我的原话；用熟悉场景反例追问；禁止给答案、禁止说「其实……」。\n等我改写（必须与原文不同）后再进入第 3 步。只说「懂了」要拒绝推进。\n\n——完整协议如下——\n` + fullPromptForTheme();
+  }
+  if(step===3){
+    return base + `【第 3 步 · 钉住】\n我最初理解：${state.understanding||''}\n我改写后：${state.rewrite||''}\n请针对模糊处出 3 道题（1 判断说理 + 2 道四选一，干扰项像真实错误）。要求我先作答并自评，再索要反馈。\n反馈时：逐题给答案与一句话机制；指出错项对应的错误认知；引用我前后两句原话；按「概念区分／证据引用／表述精确」评价。不要空泛鼓励。\n\n——完整协议如下——\n` + fullPromptForTheme();
+  }
+  return base + `【第 4 步 · 回看】\n你不要写任何总结。只输出三行填空让我自己写：\n① 我最初把【${theme}】理解成：______\n② 被追问后我改成：______\n③ 测试之后还残留的模糊点：______\n并提醒我一周后只看这三行能否复述。`;
+}
+
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); toast('已复制到剪贴板'); }
+  catch(e){
+    const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('已复制');
+  }
+}
+
+function renderThemeGrid(){
+  const grid=$('themeGrid');
+  grid.innerHTML='';
+  Object.values(THEMES).forEach(t=>{
+    const btn=document.createElement('button');
+    btn.type='button'; btn.className='card theme-card c-mint';
+    btn.innerHTML=`<b>${t.name}</b><div class="tiny muted" style="margin-top:6px">看见：${t.vizHint}</div><div class="tiny" style="margin-top:4px">追问示例：${t.counterQ}</div>`;
+    btn.onclick=()=>startTheme(t.id);
+    grid.appendChild(btn);
+  });
+}
+
+function startTheme(id){
+  const t=THEMES[id];
+  state.themeId=id; state.themeName=t.name; state.subject=t.subject; state.abstract=t.abstract;
+  state.isCustom=false; state.step=1; state.unlocked=1; state.counterShown=false; state.submitted=false;
+  state.intuition=''; state.understanding=''; state.rewrite=''; state.selfEval='';
+  state.answers={q1:'',q1reason:'',q2:null,q3:null}; state.review=['','',''];
+  enterWork();
+}
+function startCustom(){
+  const name=$('customTheme').value.trim();
+  if(!name){ toast('请先填写自定义主题'); return; }
+  state.themeId='custom'; state.themeName=name; state.subject=name;
+  state.abstract=$('customAbstract').value.trim()||`我想学懂：${name}`;
+  state.isCustom=true; state.step=1; state.unlocked=1; state.counterShown=false; state.submitted=false;
+  state.intuition=''; state.understanding=''; state.rewrite=''; state.selfEval='';
+  state.answers={q1:'',q1reason:'',q2:null,q3:null}; state.review=['','',''];
+  enterWork();
+}
+function enterWork(){
+  setPocket(false);
+  $('panel-start').classList.remove('active');
+  $('panel-work').classList.add('active');
+  $('currentThemeLabel').textContent=state.themeName;
+  $('currentThemeHint').textContent=state.isCustom ? '自定义主题 · 可视化与出题可借助外部 AI + 本步提示词' : (THEMES[state.themeId].vizHint);
+  showStep(1);
+  renderViz();
+  renderQuiz();
+  syncFields();
+  save();
+}
+function syncFields(){
+  if($('intuition')) $('intuition').value=state.intuition||'';
+  if($('understanding')) $('understanding').value=state.understanding||'';
+  if($('rewrite')) $('rewrite').value=state.rewrite||'';
+  if($('selfEval')) $('selfEval').value=state.selfEval||'';
+  if($('customVizNote')) $('customVizNote').value=state.customVizNote||'';
+  if($('customCounterText')) $('customCounterText').value=state.customCounterText||'';
+  if($('customQuizNote')) $('customQuizNote').value=state.customQuizNote||'';
+  if($('review1')){ $('review1').value=state.review[0]||''; $('review2').value=state.review[1]||''; $('review3').value=state.review[2]||''; }
+}
+
+function updateTabs(){
+  document.querySelectorAll('.step-tab').forEach(tab=>{
+    const s=+tab.dataset.step;
+    tab.classList.toggle('active', s===state.step);
+    tab.classList.toggle('done', s<state.unlocked || (state.submitted && s<=3) || (s===4 && (state.review[0]||'').trim()));
+    tab.classList.toggle('locked', s>state.unlocked);
+  });
+  ['step1','step2','step3','step4'].forEach((id,i)=>{
+    $(id).classList.toggle('active', state.step===i+1);
+  });
+}
+function showStep(n){
+  if(n>state.unlocked){
+    softLock(n); return;
+  }
+  state.step=n; updateTabs(); save();
+}
+function softLock(n){
+  const msgs={
+    2:'还不能进入「追问」：请先在「看见」写下直觉句（原来……越……就越……）。',
+    3:'还不能进入「钉住」：请先写下理解、查看追问，并改写理解（必须与原文不同）。',
+    4:'还不能进入「回看」：请先完成作答与自评并提交，查看反馈。'
+  };
+  toast(msgs[n]||'请先完成当前步骤');
+  if(n===2){ $('hint1').className='hint warn'; $('hint1').textContent=msgs[2]; $('hint1').classList.remove('hide'); }
+  if(n===3){ $('hint2').className='hint warn'; $('hint2').textContent=msgs[3]; $('hint2').classList.remove('hide'); }
+  if(n===4){ $('hint3').className='hint warn'; $('hint3').textContent=msgs[4]; $('hint3').classList.remove('hide'); }
+}
+
+/* -------- Visualizations -------- */
+function renderViz(){
+  const box=$('vizArea');
+  const customHelp=$('customVizHelp');
+  const customRec=$('customVizRecord');
+  if(state.isCustom){
+    box.innerHTML=`<p class="tiny">主题「${state.themeName}」没有内置可视化。</p>
+      <p class="tiny">请用「复制本步提示词」让 AI 生成可调、可转、可对比的对象。操作后把说明记在右侧/下方。</p>
+      <p class="tiny muted">抽象困惑：${state.abstract}</p>`;
+    customHelp.classList.remove('hide'); customRec.classList.remove('hide');
+    return;
+  }
+  customHelp.classList.add('hide'); customRec.classList.add('hide');
+  const id=state.themeId;
+  if(id==='prob') renderProb(box);
+  else if(id==='hist') renderHist(box);
+  else if(id==='econ') renderEcon(box);
+  else if(id==='code') renderCode(box);
+  else if(id==='geo') renderGeo(box);
+  else if(id==='lang') renderLang(box);
+}
+
+function renderProb(box){
+  box.innerHTML=`
+    <div class="viz-controls">
+      <label style="margin:0">抛掷次数 <input type="number" id="probN" value="10" min="1" max="5000" style="width:90px"></label>
+      <button type="button" class="btn primary" id="probRun">开始模拟</button>
+      <span class="pill" id="probStat">正面比例 —</span>
+      <div class="coin" id="probCoin">?</div>
+    </div>
+    <div class="canvas-wrap"><canvas id="probCanvas" width="640" height="160"></canvas></div>
+    <p class="tiny muted">可调：抛掷次数。观察：正面相对频率如何随次数变化（不是让系统告诉你结论）。</p>`;
+  const run=()=>{
+    const n=Math.max(1, Math.min(5000, +$('probN').value||10));
+    let heads=0; const ratios=[];
+    for(let i=1;i<=n;i++){ if(Math.random()<0.5) heads++; ratios.push(heads/i); }
+    $('probStat').textContent=`正面 ${heads}/${n} = ${(heads/n).toFixed(3)}`;
+    $('probCoin').textContent = ratios[ratios.length-1]>=0.5 ? '正' : '反';
+    const c=$('probCanvas'); const ctx=c.getContext('2d');
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.strokeStyle='#BCAAA4'; ctx.beginPath(); ctx.moveTo(30,20); ctx.lineTo(30,140); ctx.lineTo(620,140); ctx.stroke();
+    ctx.strokeStyle='#80CBC4'; ctx.lineWidth=2; ctx.beginPath();
+    ratios.forEach((r,i)=>{ const x=30+i*(580/Math.max(1,n-1||1)); const y=140-r*110; if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); });
+    ctx.stroke();
+    ctx.strokeStyle='#FF8A80'; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(30,140-0.5*110); ctx.lineTo(620,140-0.5*110); ctx.stroke(); ctx.setLineDash([]);
+  };
+  $('probRun').onclick=run; run();
+}
+
+function renderHist(box){
+  const nodes=[
+    {id:'a',t:'环节 A：导火事件',on:true},
+    {id:'b',t:'环节 B：资源紧张',on:true},
+    {id:'c',t:'环节 C：决策升级',on:true},
+    {id:'d',t:'结果 D：大规模冲突',on:true}
+  ];
+  box.innerHTML=`<p class="tiny">切换环节开关，观察结果路径是否仍「以同样方式」出现。</p>
+    <div class="timeline" id="histTL"></div>
+    <p class="tiny" id="histOut"></p>
+    <p class="tiny muted">可调：每个因果环节开/关。观察：关掉某一环后，结果是否改变。</p>`;
+  const tl=$('histTL');
+  const paint=()=>{
+    tl.innerHTML='';
+    nodes.forEach(n=>{
+      const el=document.createElement('button'); el.type='button';
+      el.className='tl-node'+(n.on?'':' off');
+      el.textContent=(n.on?'✓ ':'✗ ')+n.t;
+      el.onclick=()=>{ n.on=!n.on; paint(); };
+      tl.appendChild(el);
+      if(n.id!=='d'){ const ar=document.createElement('div'); ar.textContent='→'; ar.style.alignSelf='center'; ar.style.fontWeight='900'; tl.appendChild(ar); }
+    });
+    const critical=nodes.filter(n=>n.id!=='d');
+    const pathOk=critical.every(n=>n.on);
+    $('histOut').textContent = pathOk
+      ? '当前模型：全部前置环节开启 → 结果 D 以「原路径」出现。'
+      : '当前模型：有环节关闭 → 结果 D 的原路径中断（可能改道或不再出现）。问自己：关掉的是必要原因还是伴随现象？';
+  };
+  paint();
+}
+
+function renderEcon(box){
+  box.innerHTML=`
+    <div class="viz-controls">
+      <label style="margin:0">需求弹性（越低越陡） <input type="range" id="econElas" min="0.2" max="2" step="0.1" value="1"></label>
+      <label style="margin:0">供给位移 <input type="range" id="econSup" min="-30" max="30" step="1" value="0"></label>
+    </div>
+    <canvas id="econCanvas" width="640" height="220"></canvas>
+    <p class="tiny" id="econReadout"></p>
+    <p class="tiny muted">可调：需求弹性、供给位移。观察：涨价时需求量变化有多大；必需品（低弹性）是否还「明显减少」。</p>`;
+  const draw=()=>{
+    const elas=+$('econElas').value, shift=+$('econSup').value;
+    const c=$('econCanvas'), ctx=c.getContext('2d');
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.strokeStyle='#BCAAA4'; ctx.strokeRect(40,20,560,170);
+    ctx.fillStyle='#8D6E63'; ctx.font='12px Nunito'; ctx.fillText('价格',8,30); ctx.fillText('数量',560,210);
+    // demand: steeper when elas low
+    const demand=(q)=> 180 - (q*(0.6/elas));
+    const supply=(q)=> 40 + q*0.5 + shift;
+    ctx.strokeStyle='#FF8A80'; ctx.beginPath();
+    for(let q=0;q<=200;q+=2){ const p=demand(q); const x=40+q*2.6; const y=190-p; if(q===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);} ctx.stroke();
+    ctx.strokeStyle='#80CBC4'; ctx.beginPath();
+    for(let q=0;q<=200;q+=2){ const p=supply(q); const x=40+q*2.6; const y=190-p; if(q===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);} ctx.stroke();
+    // crude equilibrium search
+    let eq=50;
+    for(let q=0;q<=200;q++){ if(Math.abs(demand(q)-supply(q))<Math.abs(demand(eq)-supply(eq))) eq=q; }
+    const ep=demand(eq);
+    ctx.fillStyle='#B39DDB'; ctx.beginPath(); ctx.arc(40+eq*2.6, 190-ep, 6,0,Math.PI*2); ctx.fill();
+    $('econReadout').textContent=`当前：弹性≈${elas.toFixed(1)}（${elas<0.7?'偏必需/缺乏弹性':'偏有弹性'}），示意均衡数量≈${eq}`;
+  };
+  $('econElas').oninput=draw; $('econSup').oninput=draw; draw();
+}
+
+function renderCode(box){
+  box.innerHTML=`
+    <div class="viz-controls">
+      <label style="margin:0">n = <input type="number" id="codeN" value="3" min="1" max="12" style="width:70px"></label>
+      <label style="margin:0"><input type="radio" name="cond" value="lt" checked> i &lt; n</label>
+      <label style="margin:0"><input type="radio" name="cond" value="le"> i &lt;= n</label>
+      <button type="button" class="btn primary" id="codeRun">运行循环</button>
+    </div>
+    <div id="codeOut" class="sent-box" style="font-size:16px"></div>
+    <p class="tiny muted">可调：终止条件 &lt; / &lt;= 与 n。观察：多出来的那一次是不是边界值。</p>`;
+  const run=()=>{
+    const n=+$('codeN').value||3;
+    const le=document.querySelector('input[name=cond]:checked').value==='le';
+    const vals=[];
+    for(let i=0; le? i<=n : i<n; i++) vals.push(i);
+    $('codeOut').innerHTML=`执行的 i：<b>[${vals.join(', ')}]</b> · 共 <b>${vals.length}</b> 次` +
+      (le? `<div class="tiny" style="margin-top:6px">与 &lt; 相比，多出来的是边界值 <b>i=${n}</b> 这一次。</div>` : `<div class="tiny" style="margin-top:6px">未包含 i=${n}。</div>`);
+  };
+  $('codeRun').onclick=run; document.querySelectorAll('input[name=cond]').forEach(r=>r.onchange=run); $('codeN').onchange=run; run();
+}
+
+function renderGeo(box){
+  box.innerHTML=`
+    <div class="viz-controls">
+      <label style="margin:0">地轴倾角 ° <input type="range" id="tilt" min="0" max="35" value="23"></label>
+      <span class="pill" id="tiltVal">23°</span>
+    </div>
+    <canvas id="geoCanvas" width="640" height="200"></canvas>
+    <p class="tiny" id="geoOut"></p>
+    <p class="tiny muted">可调：地轴倾角。观察：倾角→0 时，南北日照差异（四季信号）如何变化。</p>`;
+  const draw=()=>{
+    const tilt=+$('tilt').value; $('tiltVal').textContent=tilt+'°';
+    const c=$('geoCanvas'), ctx=c.getContext('2d');
+    ctx.clearRect(0,0,c.width,c.height);
+    // sun
+    ctx.fillStyle='#FFE082'; ctx.beginPath(); ctx.arc(80,100,28,0,Math.PI*2); ctx.fill();
+    // earth
+    const ex=360, ey=100, r=55;
+    ctx.fillStyle='#81D4FA'; ctx.beginPath(); ctx.arc(ex,ey,r,0,Math.PI*2); ctx.fill();
+    // axis
+    const rad=tilt*Math.PI/180;
+    ctx.strokeStyle='#4E342E'; ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.moveTo(ex+Math.sin(rad)*r*1.2, ey-Math.cos(rad)*r*1.2);
+    ctx.lineTo(ex-Math.sin(rad)*r*1.2, ey+Math.cos(rad)*r*1.2);
+    ctx.stroke();
+    // season strength bars N/S
+    const strength=tilt/23;
+    ctx.fillStyle='#FF8A80'; ctx.fillRect(500, 40, 30, 80*strength);
+    ctx.fillStyle='#80CBC4'; ctx.fillRect(560, 40, 30, 80*strength);
+    ctx.fillStyle='#8D6E63'; ctx.font='12px Nunito'; ctx.fillText('北半球季节信号',480,140); ctx.fillText('南半球',540,160);
+    $('geoOut').textContent = tilt===0
+      ? '倾角 0°：直射点几乎不南北移动 → 四季差异大幅减弱。若你曾说「四季由距离决定」，现在如何解释？'
+      : `倾角 ${tilt}°：南北半球出现相反的日照季节信号（示意强度 ${(strength*100).toFixed(0)}%）。`;
+  };
+  $('tilt').oninput=draw; draw();
+}
+
+function renderLang(box){
+  const variants={
+    easy: {ctx:'语境：朋友聚会结束', text:'他笑了笑，说「没事」。', hint:'难度低 · 词面简单'},
+    mid: {ctx:'语境：刚得知坏消息', text:'他笑了笑，没再说话。', hint:'难度中 · 情感开放'},
+    hard: {ctx:'语境：谈判破裂后的走廊', text:'他极轻地点了下头，嘴角像是要扬起，又收回。', hint:'难度高 · 需要更多语境线索'}
+  };
+  box.innerHTML=`
+    <div class="viz-controls">
+      <label style="margin:0"><input type="radio" name="langD" value="easy" checked> 低难度</label>
+      <label style="margin:0"><input type="radio" name="langD" value="mid"> 中难度</label>
+      <label style="margin:0"><input type="radio" name="langD" value="hard"> 高难度</label>
+    </div>
+    <div class="tiny muted" id="langCtx"></div>
+    <div class="sent-box" id="langText" style="margin-top:8px"></div>
+    <p class="tiny muted" id="langHint"></p>
+    <p class="tiny muted">可调：语境与难度。观察：哪一个词让你把情感判成「悲伤」或「克制」？换语境后标签是否还站得住？</p>`;
+  const paint=()=>{
+    const k=document.querySelector('input[name=langD]:checked').value;
+    const v=variants[k];
+    $('langCtx').textContent=v.ctx;
+    $('langText').textContent=v.text;
+    $('langHint').textContent=v.hint;
+  };
+  document.querySelectorAll('input[name=langD]').forEach(r=>r.onchange=paint); paint();
+}
+
+/* -------- Quiz -------- */
+function renderQuiz(){
+  const area=$('quizArea');
+  const help=$('customQuizHelp');
+  const note=$('customQuizNoteWrap');
+  if(state.isCustom){
+    area.innerHTML=`
+      <div class="q-block"><b>判断说理</b><p class="tiny">（请用本步提示词让 AI 出题；也可先用下方自拟作答区练习流程）</p>
+        <label>你的判断（对/错）与理由</label>
+        <textarea id="ansQ1" placeholder="我认为……因为……"></textarea>
+      </div>
+      <div class="q-block"><b>情境题 2</b>
+        <label><input type="radio" name="q2" value="0"> A</label>
+        <label><input type="radio" name="q2" value="1"> B</label>
+        <label><input type="radio" name="q2" value="2"> C</label>
+        <label><input type="radio" name="q2" value="3"> D</label>
+        <p class="tiny muted">具体选项以你粘贴的 AI 题目为准；这里先记录你的选项序号。</p>
+      </div>
+      <div class="q-block"><b>情境题 3</b>
+        <label><input type="radio" name="q3" value="0"> A</label>
+        <label><input type="radio" name="q3" value="1"> B</label>
+        <label><input type="radio" name="q3" value="2"> C</label>
+        <label><input type="radio" name="q3" value="3"> D</label>
+      </div>`;
+    help.classList.remove('hide'); note.classList.remove('hide');
+    return;
+  }
+  help.classList.add('hide'); note.classList.add('hide');
+  const t=THEMES[state.themeId];
+  const q1=t.q1, q2=t.q2, q3=t.q3;
+  area.innerHTML=`
+    <div class="q-block">
+      <b>题 1 · 判断说理</b>
+      <p>${q1.prompt}</p>
+      <label><input type="radio" name="q1j" value="true"> 对</label>
+      <label><input type="radio" name="q1j" value="false"> 错</label>
+      <label>理由</label>
+      <textarea id="ansQ1" placeholder="必须写理由"></textarea>
+    </div>
+    <div class="q-block">
+      <b>题 2 · 情境迁移</b>
+      <p>${q2.prompt}</p>
+      <div class="opts">${q2.options.map((o,i)=>`<label><input type="radio" name="q2" value="${i}"> ${String.fromCharCode(65+i)}. ${o}</label>`).join('')}</div>
+    </div>
+    <div class="q-block">
+      <b>题 3 · 情境迁移</b>
+      <p>${q3.prompt}</p>
+      <div class="opts">${q3.options.map((o,i)=>`<label><input type="radio" name="q3" value="${i}"> ${String.fromCharCode(65+i)}. ${o}</label>`).join('')}</div>
+    </div>`;
+  // restore answers if any without revealing feedback unless submitted
+  if(state.answers.q1reason) $('ansQ1').value=state.answers.q1reason;
+  if(state.answers.q1!==''){ const el=document.querySelector(`input[name=q1j][value="${state.answers.q1}"]`); if(el) el.checked=true; }
+  if(state.answers.q2!==null){ const el=document.querySelector(`input[name=q2][value="${state.answers.q2}"]`); if(el) el.checked=true; }
+  if(state.answers.q3!==null){ const el=document.querySelector(`input[name=q3][value="${state.answers.q3}"]`); if(el) el.checked=true; }
+  if(state.submitted) showFeedback();
+  else { $('feedback').classList.remove('show'); $('feedback').innerHTML=''; $('btnTo4').disabled=true; }
+}
+
+function gatherAnswers(){
+  if(state.isCustom){
+    state.answers.q1reason=($('ansQ1')?.value||'').trim();
+    state.answers.q1 = state.answers.q1reason ? 'custom' : '';
+    const q2=document.querySelector('input[name=q2]:checked');
+    const q3=document.querySelector('input[name=q3]:checked');
+    state.answers.q2=q2? +q2.value : null;
+    state.answers.q3=q3? +q3.value : null;
+  } else {
+    const j=document.querySelector('input[name=q1j]:checked');
+    state.answers.q1=j? j.value : '';
+    state.answers.q1reason=($('ansQ1')?.value||'').trim();
+    const q2=document.querySelector('input[name=q2]:checked');
+    const q3=document.querySelector('input[name=q3]:checked');
+    state.answers.q2=q2? +q2.value : null;
+    state.answers.q3=q3? +q3.value : null;
+  }
+  state.selfEval=($('selfEval')?.value||'').trim();
+}
+
+function showFeedback(){
+  const box=$('feedback');
+  if(state.isCustom){
+    box.innerHTML=`<h3>反馈区（自定义主题）</h3>
+      <p class="tiny">请把 AI 反馈粘贴到上方记录区。自评前提交后，你才能对照反馈。记得检查：反馈是否引用了你的前后两句话？是否按「概念区分／证据引用／表述精确」评价？</p>
+      <p class="tiny">你最初说：「${state.understanding}」；后来说：「${state.rewrite}」。</p>
+      <div class="dim-row">
+        <div class="card"><b>概念区分</b><div class="tiny">对照 AI 反馈自填</div></div>
+        <div class="card"><b>证据引用</b><div class="tiny">是否引用你的原话？</div></div>
+        <div class="card"><b>表述精确</b><div class="tiny">改写是否更精确？</div></div>
+      </div>`;
+    box.classList.add('show');
+    $('btnTo4').disabled=false;
+    box.scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
+  const t=THEMES[state.themeId];
+  const a=state.answers;
+  const q1ok = (a.q1==='true')===t.q1.answer || (a.q1==='false')=== (!t.q1.answer);
+  // wait: t.q1.answer is boolean False meaning the statement is false, so correct choice is "false"
+  const q1correct = (t.q1.answer===true && a.q1==='true') || (t.q1.answer===false && a.q1==='false');
+  const q2ok = a.q2===t.q2.answer;
+  const q3ok = a.q3===t.q3.answer;
+  let html=`<h3>反馈（提交后可见）</h3>
+    <p class="tiny">你最初说：「${state.understanding}」；后来说：「${state.rewrite}」。下面逐题对照机制，并标出可能滑回去的地方。</p>`;
+  html+=`<div class="q-block"><b>题 1</b> ${q1correct?'✓ 判断正确':'✗ 判断需修正'} · 正确答案：${t.q1.answer?'对':'错'}<br>
+    <span class="tiny">机制：${t.q1.mechanism}</span><br>
+    ${q1correct?'':`<span class="tiny">若选错：对应错误认知是「${t.q1.wrongCog}」。</span>`}
+    <div class="tiny">你的理由：${a.q1reason||'（未写）'}</div></div>`;
+  html+=`<div class="q-block"><b>题 2</b> ${q2ok?'✓':'✗'} 正确答案：${String.fromCharCode(65+t.q2.answer)}. ${t.q2.options[t.q2.answer]}<br>
+    <span class="tiny">机制：${t.q2.mechanism}</span><br>
+    ${q2ok?'':`<span class="tiny">你选项对应的错误认知：${t.q2.wrongMap[String(a.q2)]||'未作答或未匹配'}</span>`}</div>`;
+  html+=`<div class="q-block"><b>题 3</b> ${q3ok?'✓':'✗'} 正确答案：${String.fromCharCode(65+t.q3.answer)}. ${t.q3.options[t.q3.answer]}<br>
+    <span class="tiny">机制：${t.q3.mechanism}</span><br>
+    ${q3ok?'':`<span class="tiny">你选项对应的错误认知：${t.q3.wrongMap[String(a.q3)]||'未作答或未匹配'}</span>`}</div>`;
+
+  // dimension eval based on rewrite vs understanding and quiz
+  const changed = (state.rewrite||'').trim() !== (state.understanding||'').trim();
+  const concept = (q1correct||q2ok||q3ok) ? (q1correct&&q2ok&&q3ok?'能在题目情境中区分关键概念':'部分区分了概念，仍有情境迁移缺口') : '概念区分仍不稳定，题干里的关键对立尚未钉住';
+  const evidence = changed ? '改写相对最初表述有变化，说明追问起了作用；请核对是否在错题上又滑回最初说法' : '改写与最初几乎相同，证据链偏弱';
+  const precision = (state.rewrite||'').length > (state.understanding||'').length ? '改写通常更具体，注意是否补上了条件/主语' : '检查改写是否补上了条件、主语或机制，而不是只换同义词';
+
+  html+=`<div class="dim-row">
+    <div class="card c-mint"><b>概念区分</b><div class="tiny">${concept}</div></div>
+    <div class="card c-lav"><b>证据引用</b><div class="tiny">${evidence}</div></div>
+    <div class="card c-peach"><b>表述精确</b><div class="tiny">${precision}</div></div>
+  </div>
+  <p class="tiny" style="margin-top:8px">自评回顾：${state.selfEval}</p>`;
+  box.innerHTML=html; box.classList.add('show');
+  $('btnTo4').disabled=false;
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function exportMarkdown(){
+  save();
+  const lines=[
+    `# 四步自主学习记录`,
+    ``,
+    `- 主题：${state.themeName}`,
+    `- 导出时间：${new Date().toLocaleString('zh-CN',{hour12:false})}`,
+    ``,
+    `## 修改痕迹（评估看这里）`,
+    ``,
+    `### 第 1 步 · 看见 · 直觉句`,
+    state.intuition || '（空）',
+    ``,
+    `### 第 2 步 · 最初理解`,
+    state.understanding || '（空）',
+    ``,
+    `### 第 2 步 · 改写后理解`,
+    state.rewrite || '（空）',
+    ``,
+    `### 第 3 步 · 作答与自评`,
+    `- 判断/理由：${state.answers.q1} / ${state.answers.q1reason}`,
+    `- 题2选项：${state.answers.q2}`,
+    `- 题3选项：${state.answers.q3}`,
+    `- 自评：${state.selfEval}`,
+    `- 已提交看反馈：${state.submitted?'是':'否'}`,
+    ``,
+    `### 第 4 步 · 三行回看（AI 不参与）`,
+    `① 我最初把【${state.themeName}】理解成：${state.review[0]}`,
+    `② 被追问后我改成：${state.review[1]}`,
+    `③ 测试之后还残留的模糊点：${state.review[2]}`,
+    ``,
+    `## 一条底线`,
+    `AI 可以追问、可以出题、可以给可视化，但不能替我写出第一句理解。`,
+  ];
+  const blob=new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`自主学习记录_${(state.themeName||'主题').replace(/[\\/:*?"<>|]/g,'_')}.md`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* -------- Wire events -------- */
+function wire(){
+  renderThemeGrid();
+  $('btnStartCustom').onclick=startCustom;
+  $('btnCopyFull').onclick=()=>copyText(fullPromptForTheme());
+  $('btnCopyFull2').onclick=()=>copyText(fullPromptForTheme());
+  $('btnCopyStep').onclick=()=>copyText(stepPrompt(state.step));
+  $('btnChangeTheme').onclick=()=>{ $('panel-work').classList.remove('active'); $('panel-start').classList.add('active'); };
+  $('btnExport').onclick=exportMarkdown;
+  $('btnExport2').onclick=exportMarkdown;
+  $('btnReset').onclick=()=>{ if(confirm('确定重置本机学习记录？')){ localStorage.removeItem(STORE_KEY); location.reload(); } };
+
+  document.querySelectorAll('.step-tab').forEach(tab=>{
+    tab.onclick=()=>showStep(+tab.dataset.step);
+  });
+
+  $('btnTo2').onclick=()=>{
+    state.intuition=($('intuition').value||'').trim();
+    if(!state.intuition){ $('hint1').className='hint warn'; $('hint1').textContent='请先写下直觉句（建议：原来……越……就越……）'; $('hint1').classList.remove('hide'); return; }
+    if(!/越/.test(state.intuition)){
+      // soft suggest but allow if substantial
+      if(state.intuition.length<8){ $('hint1').className='hint warn'; $('hint1').textContent='请写完整直觉句，可用「原来……越……就越……」句式'; $('hint1').classList.remove('hide'); return; }
+    }
+    $('hint1').className='hint ok'; $('hint1').textContent='已记录直觉。进入追问：先写你自己的理解。'; $('hint1').classList.remove('hide');
+    state.unlocked=Math.max(state.unlocked,2); showStep(2); save();
+  };
+
+  $('btnAskAI').onclick=()=>{
+    state.understanding=($('understanding').value||'').trim();
+    if(!state.understanding){ $('counterArea').className='hint warn'; $('counterArea').textContent='你还没写理解。先写一句，我再追问。'; return; }
+    state.counterShown=true;
+    if(state.isCustom){
+      $('counterArea').className='hint';
+      $('counterArea').textContent=`已记录你的原话：「${state.understanding}」。请复制第 2 步提示词给 AI；把 AI 引用原话后的反例追问贴到下方。`;
+      $('customCounter').classList.remove('hide');
+    } else {
+      const cq=THEMES[state.themeId].counterQ;
+      $('counterArea').className='hint';
+      $('counterArea').innerHTML=`你说：「<b>${state.understanding}</b>」。这里有个含混点——条件/主语/机制可能被混在一起。<br><br>反例追问：<b>${cq}</b><br><br>请改写你的那句话（必须与原文不同）。我不会给答案。`;
+      $('customCounter').classList.add('hide');
+    }
+    save();
+  };
+
+  $('btnTo3').onclick=()=>{
+    state.understanding=($('understanding').value||'').trim();
+    state.rewrite=($('rewrite').value||'').trim();
+    if(!state.understanding){ $('hint2').className='hint warn'; $('hint2').textContent='请先写第一句理解'; $('hint2').classList.remove('hide'); return; }
+    if(!state.counterShown){ $('hint2').className='hint warn'; $('hint2').textContent='请先提交理解，显示 AI 追问'; $('hint2').classList.remove('hide'); return; }
+    if(!state.rewrite){ $('hint2').className='hint warn'; $('hint2').textContent='请写出改写后的话，不要只说「懂了」'; $('hint2').classList.remove('hide'); return; }
+    if(state.rewrite===state.understanding){ $('hint2').className='hint warn'; $('hint2').textContent='改写必须与原文不同，才能进入下一步'; $('hint2').classList.remove('hide'); return; }
+    if(/^(懂了|知道了|明白了|ok|OK|好的)[。.!！]*$/.test(state.rewrite)){ $('hint2').className='hint warn'; $('hint2').textContent='只说「懂了」不算，请把改写后的理解写出来'; $('hint2').classList.remove('hide'); return; }
+    $('hint2').className='hint ok'; $('hint2').textContent='改写已记录。进入钉住：先作答并自评。'; $('hint2').classList.remove('hide');
+    state.unlocked=Math.max(state.unlocked,3); showStep(3); renderQuiz(); save();
+  };
+
+  $('btnSubmitQuiz').onclick=()=>{
+    gatherAnswers();
+    if(state.isCustom){
+      if(!state.answers.q1reason || state.answers.q2===null || state.answers.q3===null || !state.selfEval){
+        $('hint3').className='hint warn'; $('hint3').textContent='请完成作答（含理由/选项）并写下自评后，再提交看反馈'; $('hint3').classList.remove('hide'); return;
+      }
+    } else {
+      if(!state.answers.q1 || !state.answers.q1reason || state.answers.q2===null || state.answers.q3===null || !state.selfEval){
+        $('hint3').className='hint warn'; $('hint3').textContent='请完成 3 题作答（题1含理由）并写下自评。提交前不会显示答案。'; $('hint3').classList.remove('hide'); return;
+      }
+    }
+    state.submitted=true;
+    $('hint3').className='hint ok'; $('hint3').textContent='已提交。下面是反馈——注意是否引用了你的前后两句话。'; $('hint3').classList.remove('hide');
+    showFeedback();
+    state.unlocked=Math.max(state.unlocked,4);
+    save();
+  };
+
+  $('btnTo4').onclick=()=>{
+    if(!state.submitted){ softLock(4); return; }
+    state.unlocked=Math.max(state.unlocked,4); showStep(4);
+    // prefill review helpers but leave editable
+    if(!$('review1').value) $('review1').value=state.understanding||'';
+    if(!$('review2').value) $('review2').value=state.rewrite||'';
+    save();
+  };
+
+  $('btnSaveReview').onclick=()=>{
+    state.review=[$('review1').value.trim(),$('review2').value.trim(),$('review3').value.trim()];
+    if(!state.review[0]||!state.review[1]||!state.review[3-1]){
+      $('hint4').className='hint warn'; $('hint4').textContent='请把三行都写完（AI 不替你总结）'; $('hint4').classList.remove('hide'); return;
+    }
+    $('hint4').className='hint ok'; $('hint4').textContent='三行已保存到本机。一周后只看这三行做复述检查。'; $('hint4').classList.remove('hide');
+    save(); toast('回看已保存');
+  };
+
+  $('btnBack1').onclick=()=>showStep(1);
+  $('btnBack2').onclick=()=>showStep(2);
+  $('btnBack3').onclick=()=>showStep(3);
+  $('btnRetune').onclick=()=>{
+    toast('若只能看不能动：复制本步提示词，要求 AI 换成真正可操作的形式');
+    copyText(stepPrompt(1) + '\n\n【重提要求】上一版我只能看不能动。请换一种我能转、调、对比的形式重做，不要文字讲解充数。');
+  };
+
+  ['intuition','understanding','rewrite','selfEval','customVizNote','customCounterText','customQuizNote','review1','review2','review3'].forEach(id=>{
+    const el=$(id); if(el) el.addEventListener('change', save);
+  });
+}
+
+function setPocket(open){
+  const body=$('pocketBody'), mini=$('pocketMini'), btn=$('btnTogglePocket');
+  if(!body) return;
+  body.style.display = open ? '' : 'none';
+  mini.style.display = open ? 'none' : '';
+  btn.textContent = open ? '收起' : '展开随身卡片';
+}
+$('btnTogglePocket').onclick=()=>{
+  const open = $('pocketBody').style.display === 'none';
+  setPocket(open);
+};
+
+load();
+wire();
+if(state.themeName){
+  setPocket(false);
+
+  // restore session
+  $('panel-start').classList.remove('active');
+  $('panel-work').classList.add('active');
+  $('currentThemeLabel').textContent=state.themeName;
+  $('currentThemeHint').textContent=state.isCustom ? '自定义主题' : (THEMES[state.themeId]?.vizHint||'');
+  renderViz(); renderQuiz(); syncFields();
+  if(state.counterShown && !state.isCustom && state.understanding){
+    const cq=THEMES[state.themeId].counterQ;
+    $('counterArea').className='hint';
+    $('counterArea').innerHTML=`你说：「<b>${state.understanding}</b>」。反例追问：<b>${cq}</b>`;
+  }
+  showStep(state.step||1);
+}
+</script>
+</body>
+</html>
