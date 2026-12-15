@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>编辑课件 · AI Future Builders Lab</title>
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<iframe id="deckFrame" title="课件"></iframe>
+<div id="toolbar">
+  <button type="button" id="deckMiddle" aria-pressed="true">初中</button>
+  <button type="button" id="deckHigh" aria-pressed="false">高中</button>
+  <button type="button" id="addNote" data-needs-login="1">在本页加一段</button>
+  <button type="button" id="addSlide" data-needs-login="1">加一页</button>
+  <label class="file-btn" data-needs-login="1">替换图片
+    <input id="replaceImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="替换图片">
+  </label>
+  <button type="button" id="saveCloud" data-needs-login="1">保存到云端</button>
+  <button type="button" id="helpOpen">怎么用</button>
+  <button type="button" id="loginOpen">登录</button>
+  <span id="who">还没有登录</span>
+</div>
+<p id="status" class="visually-hidden" role="status"></p>
+<p id="banner" hidden></p>
+
+<div id="loginDialog" hidden>
+  <div class="card-panel" role="dialog" aria-labelledby="loginTitle">
+    <h2 id="loginTitle">登录后才能修改和保存</h2>
+    <p>用你自己的 GitHub 账号登录。令牌只留在这台浏览器里，不会写进网页，别人打开公开课件也看不到它。</p>
+    <ol>
+      <li>用你的 GitHub 账号打开 <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=school-brief" target="_blank" rel="noopener">生成令牌</a>。</li>
+      <li>Note 可以写成「课件编辑」。勾选 <strong>public_repo</strong>。这个权限只用来读写你这个公开仓库。</li>
+      <li>如果网页改成了 Fine-grained token：仓库只选 <strong>ai-training</strong>，Contents 选 <strong>Read and write</strong>。</li>
+      <li>生成后粘贴到下面，点「登录」。换一台电脑时，再粘贴一次。课件内容在云端，不在这台电脑里。</li>
+    </ol>
+    <label for="tokenInput">GitHub 令牌</label>
+    <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴令牌，不会显示在页面上">
+    <div class="row">
+      <button type="button" id="loginBtn">登录</button>
+      <button type="button" class="ghost" id="loginCancel">取消</button>
+    </div>
+  </div>
+</div>
+
+<div id="help" hidden>
+  <div class="card-panel" role="dialog" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">怎么改这份课件</h2>
+    <ol>
+      <li>先登录。然后直接点幻灯片上的字，改中文或英文。</li>
+      <li>换图片：翻到那一页，点一下图片，再点「替换图片」，从自己的电脑选一张图。</li>
+      <li>加一段：先翻到要加的那一页，点「在本页加一段」。</li>
+      <li>加一页：点「加一页」。新的一页会接在最后，用课件下方的「上一页 / 下一页」或方向键就能翻到。</li>
+      <li>点「保存到云端」。保存写在 GitHub 的 <strong>school-brief-drafts</strong> 分支里。换一台电脑，打开这个编辑页并登录，能看到同一份内容。</li>
+      <li>初中和高中是两份。切换前如果还没保存，刚才的修改会丢掉。</li>
+    </ol>
+    <p id="draftInfo"></p>
+    <p>校长正在看的公开页面不会因为「保存到云端」而改变，访客也不能在公开页面上改字或覆盖你的保存。公开页面现在仍是：</p>
+    <ul>
+      <li>初中 https://aitraining.allenxie.design/school-brief/middle_school_brief_bilingual.html</li>
+      <li>高中 https://aitraining.allenxie.design/school-brief/high_school_brief_bilingual.html</li>
+    </ul>
+    <p>只有在你确定要给学校看新内容时，才发布。发布会把这一份课件写到网站正在用的版本上，大约一分钟后公开链接才变成新内容。</p>
+    <label class="check"><input id="publishAck" type="checkbox">我确定要更换校长正在看的公开页面</label>
+    <div class="row">
+      <button type="button" id="publish" data-needs-login="1">发布给学校看</button>
+      <button type="button" class="ghost" id="helpClose">关闭</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="editor.js"></script>
+</body>
+</html>
