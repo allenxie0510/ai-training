@@ -181,7 +181,13 @@
       var inside = ids.filter(function (id) { return state.sort.placed[id] === s.id; });
       html += '<section class="bin ' + s.cls + '" data-bin="' + s.id + '"><h3>' + s.label + '</h3>';
       inside.forEach(function (id) {
-        var ref = state.sort.showRef ? '参考 ' + labelOf(refOf(id)) : '';
+        var ref = '';
+        if (state.sort.showRef) {
+          var bin = refOf(id);
+          var trapMark = WIA.card(id).trap ? '陷阱卡 · ' : '';
+          var tail = bin === 'ai' ? '，是 AI' : (bin ? '，不是 AI' : '');
+          ref = trapMark + '参考 ' + labelOf(bin) + tail;
+        }
         html += '<button type="button" class="chip-card" data-act="select" data-card="' + id + '" draggable="true" data-drag="' + id + '">' +
           WIA.icon(id) + '<span>' + WIA.esc(WIA.card(id).name) + (ref ? '<small>' + WIA.esc(ref) + '</small>' : '') + '</span></button>';
       });
@@ -200,7 +206,8 @@
       (state.judge.step + 1) + ' / ' + list.length + '</b><button type="button" class="mini" data-act="step" data-dir="1">下一步</button></div>';
     if (step.type === 'intro') {
       return nav + '<article class="big-card"><h2>受测系统：小判</h2><p>' + WIA.esc(WIA.copy.sim) + '</p>' +
-        '<p>它会从 6 个例子里抽出一条表面规律。请学生指出该依据什么，而不是只喊对或错。选“表面特征就够了”，它不会改口。</p></article>';
+        '<p>它会从 6 个例子里抽出一条表面规律。请学生指出该依据什么，而不是只喊对或错。选“表面特征就够了”，它不会改口。</p>' +
+        '<p>讲解时这四张是陷阱卡，归属不是 AI，放在自动化：自动感应冲水马桶是陷阱卡；工厂焊接机器人是陷阱卡；电梯（按下楼层后自动运行）是陷阱卡；扫地机器人（随机碰撞式）是陷阱卡。</p></article>';
     }
     if (step.type === 'train') {
       var card = WIA.card(step.id);
@@ -222,7 +229,14 @@
 
   function judgeCard(id) {
     var card = WIA.card(id);
+    var trapLine = {
+      toilet: '自动感应冲水马桶是陷阱卡。揭晓：不是 AI，归自动化。',
+      weld: '工厂焊接机器人是陷阱卡。揭晓：不是 AI，归自动化。',
+      elevator: '电梯（按下楼层后自动运行）是陷阱卡。揭晓：不是 AI，归自动化。',
+      bump: '扫地机器人（随机碰撞式）是陷阱卡。揭晓：不是 AI，归自动化。'
+    };
     var html = '<div class="layout-2">' + WIA.cardFace(card) + '<div class="stack">';
+    if (trapLine[id]) html += '<p class="warn">' + trapLine[id] + '</p>';
     html += WIA.votePad(id, state.judge.votes[id], THREE);
     if (!state.judge.revealed[id] && id !== 'digits' && id !== 'lidar') {
       html += '<button type="button" class="vote-btn prog" data-act="reveal" data-card="' + id + '">请小判判断</button>';

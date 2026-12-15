@@ -120,6 +120,10 @@
         <article class="card c-coral"><h3>表面特征</h3><p>会动、会亮、有传感器、叫机器人、用了电脑、看起来准。</p></article>
         <article class="card c-mint"><h3>机制</h3><p>规则是谁写的？会不会因为新例子改下一次？是只对当前输入反应，还是在推断没见过的情况？</p></article>
       </div>
+      <figure>
+        <img class="photo band" src="../img/wia-sorting.jpg" alt="学生把卡片分进两个托盘，旁边站着黏土机器人">
+        <figcaption>先让各组说出自己的依据，再看这些依据落在表面，还是落在机制。</figcaption>
+      </figure>
       <button class="ghost-btn" type="button" data-reveal="crit" data-closed="学生说完再对照" data-open="先藏起来">学生说完再对照</button>
       <div id="crit" class="reveal" hidden>
         <p>若一组的三条全都落在左列，请他们用右列的句式重写一条，而不是直接换上老师的句子。</p>
@@ -141,6 +145,10 @@
 
     <section class="slide" data-section="Build" data-title="三栏怎么连在一起">
       <div class="slide-head"><h2>自动化不是第三种魔法</h2></div>
+      <figure>
+        <img class="photo band" src="../img/wia-two-vacuums.jpg" alt="左边扫地机路线杂乱，右边扫地机带着地图和光环">
+        <figcaption>同一类机器可以落在不同栏：随机碰撞是写死的反应，建图并改路线才是从经验里学。</figcaption>
+      </figure>
       <div class="grid g3">
         <article class="card c-sky"><h3>普通程序</h3><p>人把步骤写清楚。计算器、按规则排序，都是人每次给出指令或人预先写完全部步骤。它不找规律。</p></article>
         <article class="card c-butter"><h3>自动化</h3><p>把这样一段固定规则接到定时器、传感器或机械上，让它自己触发。电饭煲、定时灯、感应马桶、预设焊接、随机碰撞扫地、按楼层运行的电梯、自动售货机。</p></article>
@@ -163,12 +171,13 @@
           <tr><td>电饭煲保温程序</td><td>到设定温度就保温</td><td class="tag-auto">自动化</td></tr>
           <tr><td>红绿灯定时切换</td><td>预设秒数，不看车</td><td class="tag-auto">自动化</td></tr>
           <tr><td>微波炉定时器</td><td>到点就停</td><td class="tag-auto">自动化</td></tr>
-          <tr><td>自动感应冲水马桶</td><td>离开就触发固定冲水</td><td class="tag-auto">自动化</td></tr>
-          <tr><td>工厂焊接机器人</td><td>预设路径重复焊，不从数据改动作</td><td class="tag-auto">自动化</td></tr>
-          <tr><td>电梯（按下楼层后自动运行）</td><td>按按钮走固定逻辑</td><td class="tag-auto">自动化</td></tr>
-          <tr><td>扫地机器人（随机碰撞式）</td><td>随机转向，不建图不优化</td><td class="tag-auto">自动化</td></tr>
+          <tr><td>自动感应冲水马桶 · 陷阱卡</td><td>离开就触发固定冲水。不是 AI。</td><td class="tag-auto">自动化</td></tr>
+          <tr><td>工厂焊接机器人 · 陷阱卡</td><td>预设路径重复焊，不从数据改动作。不是 AI。</td><td class="tag-auto">自动化</td></tr>
+          <tr><td>电梯（按下楼层后自动运行）· 陷阱卡</td><td>按按钮走固定逻辑。不是 AI。</td><td class="tag-auto">自动化</td></tr>
+          <tr><td>扫地机器人（随机碰撞式）· 陷阱卡</td><td>随机转向，不建图不优化。不是 AI。</td><td class="tag-auto">自动化</td></tr>
         </tbody>
       </table>
+      <p>揭晓：自动感应冲水马桶、工厂焊接机器人、电梯（按下楼层后自动运行）、扫地机器人（随机碰撞式）这四张是陷阱卡。它们看起来会自己做事，归属仍是自动化，不是 AI。红绿灯定时切换不是陷阱卡，按预设秒数切换，本来就不是 AI。</p>
       <p class="foot-note" style="font-weight:800">激光导航扫地机器人会建图、避障、优化路径，是 AI。它用来对照随机碰撞，不占这 12 张的名额。</p>
     </section>
 
@@ -187,7 +196,7 @@
       <div class="grid g2">
         <article class="card">
           <p>小判先吃 6 个样本，然后写出一条多出来的规律：会感应、会动、叫机器人，就先当成 AI。</p>
-          <p>于是它会把马桶、焊接机器人、随机碰撞扫地机、电梯判成 AI。手写数字识别反而可能被它漏掉，因为“不会动”。</p>
+          <p>于是它会看走眼：自动感应冲水马桶、工厂焊接机器人、电梯（按下楼层后自动运行）、扫地机器人（随机碰撞式）都是陷阱卡，归属不是 AI。手写数字识别反而可能被它漏掉，因为“不会动”。</p>
           <p>激光导航扫地机它可能蒙对，理由却仍是“会动”。结论对，依据错，不能算学会。</p>
           <a class="go-game" href="game.html#judge">打开模式 C</a>
         </article>
@@ -228,6 +237,10 @@
       <div class="slide-head"><h2>改栏目，不如改依据</h2></div>
       <p class="lead">回到三栏。允许移动。每移动一张，写：原来的依据是哪一类，现在换成了哪一条机制。</p>
       <p>若一张都不改，选择当初最犹豫的一张，写“维持的证据”。评价看的是依据有没有变得更可检查，不是看谁改得多。</p>
+      <figure>
+        <img class="photo band" src="../img/wia-two-pictures.jpg" alt="左边是普通肖像，右边是生成式换脸">
+        <figcaption>改栏目之前，先问这张图的依据是“更好看”，还是“它从人脸数据里学会了再生成”。</figcaption>
+      </figure>
       <a class="go-game" href="game.html#sort">回到模式 B 修订</a>
     </section>
 
