@@ -49,6 +49,7 @@ img{max-width:100%}
 .slide{position:absolute;inset:8px 18px;opacity:0;visibility:hidden;pointer-events:none;
   display:flex;flex-direction:column;gap:18px;overflow:auto;padding:2px 4px 12px}
 .slide.packed{gap:8px;justify-content:flex-start}
+.slide.packed.card-page{gap:4px;padding-bottom:0}
 .slide.roomy{justify-content:center;gap:22px}
 .slide.is-active{opacity:1;visibility:visible;pointer-events:auto}
 .nav-btn{border:0;cursor:pointer;min-width:118px;height:46px;border-radius:999px;font-weight:900;font-size:16px;
@@ -126,7 +127,7 @@ tr:last-child td{border-bottom:0}
 .ask-next{margin-top:10px}
 .fit-table th,.fit-table td{padding:5px 8px;line-height:1.4}
 .card-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.mini-card{background:#fff;border-radius:16px;padding:4px 8px;box-shadow:var(--sh-soft)}
+.mini-card{background:#fff;border-radius:16px;padding:8px 10px;box-shadow:var(--sh-soft)}
 .mini-card .clay-svg{width:64px;height:64px}
 .mini-card b{display:block;font-size:18px;line-height:1.25;margin-top:4px}
 .mini-card span{display:block;font-size:18px;line-height:1.25;color:var(--ink2);font-weight:700;margin-top:4px}

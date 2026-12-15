@@ -92,7 +92,20 @@
 
   function render() {
     var app = document.getElementById('app');
-    app.innerHTML = chrome() + '<div class="game-main" id="view">' + view() + '</div>' + (state.help ? help() : '');
+    var mode = state.stage === 'redo' ? ' mode-redo' : '';
+    app.innerHTML = chrome() + '<div class="game-main' + mode + '" id="view">' + view() + '</div>' + (state.help ? help() : '');
+    syncRedoHint();
+  }
+
+  function syncRedoHint() {
+    var hint = document.getElementById('redo-scroll-hint');
+    if (!hint) return;
+    var main = document.querySelector('.game-main');
+    var needs = main.scrollHeight > main.clientHeight + 2;
+    document.querySelectorAll('.mode-redo .bin').forEach(function (bin) {
+      if (bin.scrollHeight > bin.clientHeight + 2) needs = true;
+    });
+    hint.hidden = !needs;
   }
 
   function chrome() {
@@ -258,15 +271,17 @@
         ids.map(function (id) {
           var changed = !!state.redo.revised[id];
           var why = state.redo.why[id] || '';
-          return '<div class="stack" style="margin-bottom:6px">' + WIA.chip(WIA.card(id), changed ? '已修正' : '') +
-            '<div class="stepper"><button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="ai">改到 AI</button>' +
+          return '<div class="redo-item">' +
+            '<div class="redo-row">' + WIA.chip(WIA.card(id), changed ? '已修正' : '') +
+            '<button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="ai">改到 AI</button>' +
             '<button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="not">改到不是 AI</button></div>' +
             (changed ? '<textarea class="why-box" data-why="' + id + '" placeholder="为什么改？">' + WIA.esc(why) + '</textarea>' : '') +
             '</div>';
         }).join('') + '</section>';
     }
     var idle = WIA.WALL.filter(function (id) { return !state.redo.placed[id]; });
-    return '<p class="foot-note">把第 1 关的结果搬过来了。移动后要写原因。也可直接拖到另一栏。</p>' +
+    return '<p class="scroll-hint" id="redo-scroll-hint" hidden>下面还有卡片和改口按钮，请向下滚动。</p>' +
+      '<p class="foot-note">把第 1 关的结果搬过来了。移动后要写原因。也可直接拖到另一栏。</p>' +
       (idle.length ? '<p class="warn">还有 ' + idle.length + ' 张在第 1 关没放。可以在这里补放。</p><div class="pool">' + idle.map(function (id) {
         return '<button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="ai">AI · ' + WIA.esc(WIA.card(id).name) + '</button>' +
           '<button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="not">不是 · ' + WIA.esc(WIA.card(id).name) + '</button>';

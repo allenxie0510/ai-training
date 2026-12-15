@@ -7,7 +7,10 @@
 .stage-tabs{display:flex;gap:6px;flex-wrap:wrap}
 .stage-tabs button,.subtabs button{border:0;cursor:pointer;border-radius:999px;padding:8px 12px;font-weight:900;background:#fff;box-shadow:var(--sh-soft)}
 .stage-tabs button.on,.subtabs button.on{background:linear-gradient(145deg,#B2DFDB,#80CBC4)}
-.game-main{flex:1;min-height:0;overflow:auto;padding:10px 12px 16px}
+.game-main{flex:1;min-height:0;overflow:auto;padding:10px 12px 16px;scrollbar-gutter:stable;scrollbar-width:auto;scrollbar-color:#6D4C41 #F3E3D3}
+.game-main::-webkit-scrollbar{width:14px}
+.game-main::-webkit-scrollbar-thumb{background:#6D4C41;border-radius:8px;border:3px solid #F3E3D3}
+.game-main::-webkit-scrollbar-track{background:#F3E3D3}
 .layout-2{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:12px;align-items:start}
 .stack{display:flex;flex-direction:column;gap:10px}
 .big-card{background:linear-gradient(160deg,#fff,#FFF6EA);border-radius:24px;padding:12px 14px;box-shadow:var(--sh-clay)}
@@ -82,8 +85,19 @@
 .debate-head h2{font-size:26px}
 .debate-head p{font-size:18px}
 .debate-sides .card{padding:8px 10px}
-.debate-page .vote-btn{min-height:40px}
-.debate-page .bar-track{height:10px}
+.debate-page .vote-btn{min-height:36px;padding:4px 8px}
+.debate-page .bar-track{height:8px}
+.debate-page .bars{margin-top:2px;gap:2px}
+.debate-sides{gap:8px}
+.redo-row{display:flex;align-items:center;gap:8px}
+.redo-row .chip-card{flex:1;min-width:0;margin:0}
+.redo-row .mini{flex:none}
+.redo-item{margin-bottom:6px}
+.redo-item .why-box{min-height:44px;margin-top:4px}
+.mode-redo .bin-row{min-height:0}
+.mode-redo .bin{overflow-y:auto;scrollbar-width:auto;scrollbar-color:#6D4C41 #F3E3D3}
+.mode-redo .bin::-webkit-scrollbar{width:12px}
+.mode-redo .bin::-webkit-scrollbar-thumb{background:#6D4C41;border-radius:6px}
 .debate-page .bar-row{font-size:18px}
 .debate-page h3{margin:0 0 4px}
 @media (max-width:1100px){
