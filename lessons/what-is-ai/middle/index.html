@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 是什么？从魔法到机器 · 初中课件</title>
+<link rel="stylesheet" href="../assets/deck.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="logo">鉴</span><div>AI 是什么<small>初中 6–8 · 60 分钟</small></div></div>
+    <a class="ghost-btn" href="game.html">投影游戏</a>
+    <button class="ghost-btn" id="notesBtn" type="button">备课 T</button>
+    <button class="ghost-btn" id="ovBtn" type="button">目录 O</button>
+    <span class="section-chip" id="chip"></span>
+  </header>
+  <main class="stage">
+    <div class="overview" id="overview"><h2>目录</h2><div class="ov-grid" id="ovGrid"></div></div>
+
+    <section class="slide" data-section="封面" data-title="AI 是什么？从魔法到机器">
+      <div class="cover">
+        <div>
+          <span class="kicker">Find · Build · Iterate · 初中</span>
+          <h1>AI 是什么？<br>从魔法到机器</h1>
+          <p class="lead">AI 魔法鉴定所。今天不比谁更会用工具，只练一件事：看起来很神奇的东西，到底是会学习，还是人把规则写死了。</p>
+          <div class="meta-row">
+            <div class="card"><b>对象</b>6–8 年级</div>
+            <div class="card"><b>时长</b>60 分钟</div>
+            <div class="card"><b>方式</b>投影 + 举手投票</div>
+          </div>
+          <p class="callout">学生不用各自上机。老师操作这一页和旁边的游戏，学生分类、投票、改口。</p>
+        </div>
+        <figure>
+          <img class="photo cover" src="../img/wia-cover-middle.jpg" alt="黏土风少年拿着放大镜，旁边站着一台圆滚滚的机器人">
+          <figcaption>可爱、会动、叫机器人，都还不是证据。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" data-section="目标 · 2′" data-title="三个目标">
+      <div class="slide-head"><span class="kicker">上课前 30 秒说完</span><h2>今天结束时，你要能做这三件事</h2></div>
+      <div class="grid g3">
+        <article class="card c-butter"><h3>F · Find 发现</h3><p>给生活里的东西分类：是 AI，还是不是。每放一张，说出至少一条依据。</p></article>
+        <article class="card c-mint"><h3>B · Build 建构</h3><p>用自己的话说出 AI 和自动化差在哪。定义里要碰到“学习”“数据”或“调整”。</p></article>
+        <article class="card c-lav"><h3>I · Iterate 迭代</h3><p>听完之后改至少一张卡，并写下为什么改。再留下一个还想问的问题。</p></article>
+      </div>
+      <p class="callout">先分类，允许猜错。定义放在争论之后，不放在上课的第一分钟。</p>
+      <aside class="tnote">备课：对应原稿 Find / Build / Iterate。不要开场就念定义。</aside>
+    </section>
+
+    <section class="slide" data-section="路线 · 60′" data-title="一节课怎么走">
+      <div class="slide-head"><span class="kicker mint">把钟点写在黑板上</span><h2>60 分钟路线</h2></div>
+      <table>
+        <thead><tr><th>时间</th><th>阶段</th><th>老师做什么</th></tr></thead>
+        <tbody>
+          <tr><td>0:00–0:03</td><td>Find 引入</td><td>两张图。只收集直觉，不揭晓。</td></tr>
+          <tr><td>0:03–0:11</td><td>Find 分类</td><td>游戏第 1 关。12 张卡，每张一句理由。</td></tr>
+          <tr><td>0:11–0:15</td><td>Find 分享</td><td>每组只讲最有争议的一张。</td></tr>
+          <tr><td>0:15–0:23</td><td>Build 揭晓</td><td>用后面几页讲陷阱卡，重点讲“会不会学”。</td></tr>
+          <tr><td>0:23–0:36</td><td>Build 判断器</td><td>游戏第 2 关。喂例子、投票、看小判说错、集体纠错。</td></tr>
+          <tr><td>0:36–0:42</td><td>Build 定义</td><td>每人写一句。同桌互查三个词。</td></tr>
+          <tr><td>0:42–0:47</td><td>Iterate 改卡</td><td>游戏第 3 关。移动卡片，写下为什么改。</td></tr>
+          <tr><td>0:47–0:53</td><td>Iterate 新卡</td><td>抖音推荐页、自动售货机。先投票再讨论。</td></tr>
+          <tr><td>0:53–1:00</td><td>出口条</td><td>一句区别，一个还想知道的问题。</td></tr>
+        </tbody>
+      </table>
+      <aside class="tnote">判断器算在 Build 里面，不要在 60 分钟之外再加 15 分钟。</aside>
+    </section>
+
+    <section class="slide" data-section="Find · 3′" data-title="两张图，先别评判">
+      <div class="slide-head"><span class="kicker coral">先猜，不打分</span><h2>哪一张用了 AI？你凭什么这么说？</h2></div>
+      <figure>
+        <img class="photo wide" src="../img/wia-two-pictures.jpg" alt="左边是普通黏土肖像，右边是带猫耳和闪光的生成式换脸">
+        <figcaption>左：普通肖像。右：另一张脸的处理方式明显不同。先让学生说依据。</figcaption>
+      </figure>
+      <button class="ghost-btn" type="button" data-reveal="pic-ans" data-closed="讲完再揭晓" data-open="先藏起来">讲完再揭晓</button>
+      <div id="pic-ans" class="reveal" hidden>
+        <p>右边是生成式换脸：模型见过很多脸，才会把人脸和猫耳合成新图。左边是普通肖像，没有从数据里学习一张新的脸。只把普通照片调亮，仍然不是 AI。</p>
+        <p>看起来更神奇，只是线索。证据要落到：它有没有从例子里学会。</p>
+      </div>
+      <aside class="tnote">如果学生只说“右边更可爱”，把这句写在黑板上，等会儿拿来对照。</aside>
+    </section>
+
+    <section class="slide" data-section="Find · 8′" data-title="十二张卡怎么分">
+      <div class="slide-head"><span class="kicker">分组活动</span><h2>AI，还是不是 AI？</h2></div>
+      <div class="grid g2">
+        <article class="card">
+          <h3>规则</h3>
+          <ul>
+            <li>每组 12 张卡，分成两栏。</li>
+            <li>每放一张，工作纸上写一句理由。</li>
+            <li>允许争论。先不要来问老师“正确答案”。</li>
+          </ul>
+          <div class="linkrow" style="margin-top:8px">
+            <a class="go-game" href="game.html">打开第 1 关 · 卡片分拣</a>
+            <a class="go-game" href="../print/middle-worksheet.html" target="_blank" rel="noopener">工作纸</a>
+          </div>
+        </article>
+        <figure>
+          <img class="photo side" src="../img/wia-sorting.jpg" alt="三个学生把彩色卡片分进两个托盘，旁边有一台黏土机器人">
+          <figcaption>投影上由老师放卡。学生口头投票，并在纸上写理由。</figcaption>
+        </figure>
+      </div>
+      <aside class="tnote">前概念多半是：自动的就是 AI，电子的就是 AI，会动的就是 AI。先让这些话说出来。</aside>
+    </section>
+
+    <section class="slide" data-section="Find · 卡片" data-title="十二张卡一览">
+      <div class="slide-head"><span class="kicker">还没有答案</span><h2>今天的十二张卡</h2><p class="lead">卡片上的“本卡指”是限定条件。同一种东西如果换了做法，结论可以变。</p></div>
+      <div id="wall" class="card-wall"></div>
+    </section>
+
+    <section class="slide" data-section="Find · 4′" data-title="只报最有争议的一张">
+      <div class="slide-head"><span class="kicker">快速分享</span><h2>每组只讲一张：你们争得最厉害的</h2></div>
+      <div class="grid g3">
+        <article class="card c-peach"><h3>1</h3><p>卡的名字。</p></article>
+        <article class="card c-butter"><h3>2</h3><p>两边各一句理由。</p></article>
+        <article class="card c-sky"><h3>3</h3><p>老师只板书争议点，先不裁判。</p></article>
+      </div>
+      <p class="callout">游戏第 1 关放完 12 张后，会标出票数最接近的“争议之星”。可以用它点名，也可以用小组自己的选择。</p>
+    </section>
+
+    <section class="slide" data-section="Build · 揭晓" data-title="这四张是 AI">
+      <div class="slide-head"><span class="kicker mint">现在可以揭晓</span><h2>这四张是 AI</h2><p class="lead">共同的一点：见过很多例子之后，能对一个新情况做判断，并因此调整行为。</p></div>
+      <div class="grid g2">
+        <article class="card c-mint"><h3>短视频推荐算法</h3><p>从你看过、点过的数据里找规律，决定下一条推什么。</p><p class="pill mint">限定：按固定名单循环播放的，不是这张卡。</p></article>
+        <article class="card c-mint"><h3>语音助手（Siri / 小爱）</h3><p>从大量语音里学会听懂新的句子。</p><p class="pill mint">限定：只放固定录音的按钮不算。</p></article>
+        <article class="card c-mint"><h3>AI 滤镜（换脸 / 美颜）</h3><p>从人脸数据里学会，再生成或换一张新的脸。</p><p class="pill mint">限定：只调亮度的普通滤镜不是 AI。</p></article>
+        <article class="card c-mint"><h3>手写数字识别</h3><p>看过很多手写数字，才能读出一个新的字。</p><p class="pill mint">限定：只和唯一一张模板对齐的，是程序。</p></article>
+      </div>
+    </section>
+
+    <section class="slide" data-section="Build · 揭晓" data-title="这四张不是 AI">
+      <div class="slide-head"><span class="kicker coral">看起来普通，判断也干脆</span><h2>这四张不是 AI</h2></div>
+      <div class="grid g2">
+        <article class="card c-coral"><h3>电饭煲保温程序</h3><p>到了设定温度就保温。做一万次和第一次一样。</p><p class="pill coral">限定：若会按每次米饭的数据改火候，要另判。</p></article>
+        <article class="card"><h3>计算器</h3><p>你给出算式，它执行固定运算。这是普通程序：明确指令，不学习。</p></article>
+        <article class="card c-butter"><h3>红绿灯定时切换 <span class="pill butter">容易争</span></h3><p>按预设秒数变灯，不看车。有人觉得“它在指挥交通”，所以像 AI。指挥本身可以是写死的时间表。</p></article>
+        <article class="card c-coral"><h3>微波炉定时器</h3><p>到点就停。规则是人设的时间，不是它学来的。</p></article>
+      </div>
+    </section>
+
+    <section class="slide" data-section="Build · 陷阱" data-title="看起来聪明，但是不学习">
+      <div class="slide-head"><span class="kicker coral">陷阱卡</span><h2>会反应，还没学会</h2></div>
+      <div class="grid g3">
+        <article class="card c-peach"><h3>自动感应冲水马桶</h3><p>人一离开，传感器触发同一次冲水。</p><p>它不会因为你说“你错了”就改冲水时机。感应 ≠ 学习。</p></article>
+        <article class="card c-butter"><h3>红绿灯定时切换</h3><p>预设秒数，不看马路。</p><p>原稿把“会按车流调整”的自适应红绿灯先算作另一类。那张卡必须写清是哪一种做法。</p></article>
+        <article class="card c-coral"><h3>扫地机器人（随机碰撞式）</h3><p>碰到就随机转弯，不建图，不优化。</p><p>会动 ≠ 会从经验里改路线。</p></article>
+      </div>
+      <aside class="tnote">这三张是原稿点名的讨论引擎。学生一旦改口说“它会不会学”，第一层理解就出现了。</aside>
+    </section>
+
+    <section class="slide" data-section="Build · 陷阱" data-title="机器人和电梯">
+      <div class="slide-head"><span class="kicker">还是陷阱卡</span><h2>叫机器人，或者会自己上楼，也不够</h2></div>
+      <div class="grid g2">
+        <article class="card c-lav"><h3>工厂焊接机器人</h3><p>本卡指工程师把路径写死，机械臂重复焊接，不从成品里改动作。</p><p class="pill lav">如果它用视觉数据学习并调整焊点，那才是 AI。卡片上必须带着这句限定。</p></article>
+        <article class="card c-sky"><h3>电梯（按下楼层后自动运行）</h3><p>本卡指你按楼层，它按固定逻辑运行。</p><p class="pill sky">如果系统从历史客流里学习并改调度，要另判，不要说“凡是电梯都不是 AI”。</p></article>
+      </div>
+      <p class="callout">归属看的是这张卡写明的做法，不是这个名词在所有产品里的全部可能。</p>
+    </section>
+
+    <section class="slide" data-section="Build · 对照" data-title="两种扫地机，两种红绿灯">
+      <div class="slide-head"><span class="kicker mint">对照</span><h2>同一个外形，两种做法</h2></div>
+      <div class="grid g2">
+        <figure>
+          <img class="photo wide" src="../img/wia-two-vacuums.jpg" alt="左边扫地机晕头转向、路线乱七八糟，右边扫地机有光环和一张清楚的地图">
+          <figcaption>左：随机碰撞，不学习。右：激光导航，会建图并优化路径，是 AI。</figcaption>
+        </figure>
+        <article class="card">
+          <h3>红绿灯也要拆开</h3>
+          <ul>
+            <li><b>定时切换：</b>不是 AI。</li>
+            <li><b>会看车流并调整时间：</b>原稿先把它算作 AI，名字叫自适应红绿灯。</li>
+            <li>追问可以写进出出口条：它是在套一个固定公式，还是在用数据改进以后的配时？高中课会把这一问展开。</li>
+          </ul>
+          <p style="margin-top:8px"><b>激光导航扫地机器人</b>会建图、避障、优化路径，属于 AI。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide" data-section="Build · 6′" data-title="三个名字">
+      <div class="slide-head"><span class="kicker">初步三分</span><h2>自动化、普通程序、AI</h2></div>
+      <div class="grid g3">
+        <article class="card c-butter"><h3>自动化</h3><p>人提前把规则写死，机器按固定流程执行，不因经验改变。</p><p>感应马桶、定时红绿灯、电饭煲保温、微波炉定时器、随机碰撞扫地机，都在这里。</p></article>
+        <article class="card c-sky"><h3>普通程序</h3><p>执行明确指令，不学习，也不推断。</p><p>计算器是今天最清楚的例子：你按 3×7，它算出 21，不会因此学会新算法。</p></article>
+        <article class="card c-mint"><h3>AI</h3><p>从数据中学习模式，并据此调整判断或行为。</p><p>推荐、语音助手、换脸滤镜、手写数字识别、激光导航扫地机。</p></article>
+      </div>
+      <p class="callout">今天先把自动化和 AI 说稳。普通程序先认出来：会算、会执行，也不等于会学习。</p>
+    </section>
+
+    <section class="slide" data-section="Build · 结论" data-title="一句话">
+      <div class="slide-head"><span class="kicker coral">写在黑板正中</span><h2>一句话分开它们</h2></div>
+      <article class="card c-mint"><h2>自动化是“人教它怎么做”，AI 是“它自己从例子里学会怎么做”。</h2></article>
+      <div class="grid g2">
+        <article class="card"><h3>自动化</h3><p>人提前把规则写死，机器按固定流程执行。它不因经验改变，做一万次和做第一次一模一样。</p></article>
+        <article class="card c-lav"><h3>AI</h3><p>从数据中学习模式，并据此调整判断或行为。它“见过”足够多的例子之后，能对没见过的新情况做出推断。</p></article>
+      </div>
+    </section>
+
+    <section class="slide" data-section="Build · 13′" data-title="训练小判">
+      <div class="slide-head"><span class="kicker">判断器 · 课堂模拟</span><h2>我们来教一台“判断器”</h2></div>
+      <div class="grid g2">
+        <article class="card">
+          <ol>
+            <li>先喂 6 张已经标好的卡。</li>
+            <li>看小判自己总结的规律。它会多猜一条表面规律。</li>
+            <li>陷阱卡先举手投票，再让小判说。</li>
+            <li>它说错时，不要老师直接给答案。让学生说该怎么教它。</li>
+            <li>点一张纠错卡，再看激光导航扫地机。</li>
+          </ol>
+          <div class="linkrow" style="margin-top:8px"><a class="go-game" href="game.html#judge">打开第 2 关</a></div>
+        </article>
+        <figure>
+          <img class="photo side" src="../img/wia-judge-bot.jpg" alt="蓝黄配色的黏土机器人，一手笔记本，一手放大镜">
+          <figcaption>小判是网页里的课堂模拟。断网也能用，每次说法都一样。它不是真的大模型。</figcaption>
+        </figure>
+      </div>
+      <aside class="tnote">先投票，再揭晓。若小判“碰巧说对”，追问理由是不是“会动”。收束一定回到马桶不会因为被批评就改。</aside>
+    </section>
+
+    <section class="slide" data-section="Build · 6′" data-title="写下你的定义">
+      <div class="slide-head"><span class="kicker mint">每人一句</span><h2>用你自己的话：AI 是什么？</h2></div>
+      <div class="grid g2">
+        <article class="card c-butter"><h3>写</h3><p>一句话。不要抄黑板，除非那句真的是你想说的。</p></article>
+        <article class="card c-mint"><h3>同桌互查</h3><p>句子里有没有至少碰到一个：<b>学习 / 数据 / 调整</b>。有，打勾。没有，提一个修改建议，不代写。</p></article>
+      </div>
+      <p class="callout">合格的方向像这样：它从例子里学会规律，再按这个规律处理新情况。只写“很聪明”“会自动”还不够。</p>
+    </section>
+
+    <section class="slide" data-section="Iterate · 5′" data-title="回到卡片">
+      <div class="slide-head"><span class="kicker lav">允许改口</span><h2>哪一张你想挪走？</h2></div>
+      <div class="grid g3">
+        <article class="card"><h3>可以移动</h3><p>用新的标准再看第 1 关的分类。</p></article>
+        <article class="card"><h3>必须留下痕迹</h3><p>工作纸写：我改了哪张，为什么改。</p></article>
+        <article class="card"><h3>不改也可以</h3><p>如果一张都不改，要写出“我检查了哪张，为什么维持”。评价时期望至少有一次这样的修订说明。</p></article>
+      </div>
+      <a class="go-game" href="game.html#redo">打开第 3 关 · 重新鉴定</a>
+    </section>
+
+    <section class="slide" data-section="Iterate · 6′" data-title="两张新卡">
+      <div class="slide-head"><span class="kicker">新卡片挑战</span><h2>没练过的两张</h2></div>
+      <div class="grid g2">
+        <article class="card c-mint"><h3>抖音推荐页</h3><p>先独立判断，再全班投票。它会跟着观看行为变，和短视频推荐是同一类，是 AI。</p><p class="pill">限定：人人永远同一份固定清单的，不是这张卡。</p></article>
+        <article class="card c-coral"><h3>自动售货机</h3><p>投币或扫码后按固定流程出货，不是 AI。</p><p class="pill coral">限定：会按销售数据自己改定价或补货策略的系统，要另判。</p></article>
+      </div>
+      <p class="callout">请持不同意见的同学各一位，只陈述理由，不比赛谁声音大。</p>
+    </section>
+
+    <section class="slide" data-section="Iterate · 4′" data-title="出口条">
+      <div class="slide-head"><span class="kicker coral">出门前</span><h2>两行就够</h2></div>
+      <div class="grid g2">
+        <article class="card c-butter"><h3>一句话</h3><p>AI 和自动化最大的区别是 ______。</p></article>
+        <article class="card c-lav"><h3>一个问题</h3><p>我还想知道 ______。</p></article>
+      </div>
+      <p class="lead">区别若能说到“人写死规则”和“从例子里学会”，这节课就落地了。问题留给下一次。</p>
+    </section>
+
+    <section class="slide" data-section="差异化" data-title="支持与进阶">
+      <div class="slide-head"><h2>同一间教室，两种支架</h2></div>
+      <div class="grid g2">
+        <article class="card c-sky"><h3>需要支持时，发这三问</h3>
+          <ol>
+            <li>它每次都做一样的事吗？</li>
+            <li>它会因为经验改变做法吗？</li>
+            <li>它的“聪明”是人提前写好的吗？</li>
+          </ol>
+        </article>
+        <article class="card c-peach"><h3>进阶</h3><p>为陷阱卡再设计一张新卡，并写清：为什么它容易被误认为 AI。新卡上要有限定条件，不要写“所有机器人都……”。</p></article>
+      </div>
+    </section>
+
+    <section class="slide" data-section="评价" data-title="怎么看懂学生">
+      <div class="slide-head"><h2>评价看过程，不排名</h2></div>
+      <table>
+        <thead><tr><th>阶段</th><th>看什么</th><th>大致落地</th></tr></thead>
+        <tbody>
+          <tr><td>Find</td><td>分类记录</td><td>至少 8 张有理由，理由碰到“学习 / 数据 / 固定规则”中的一个。</td></tr>
+          <tr><td>Build</td><td>一句定义</td><td>含“从数据或经验中学习”，或“根据输入调整行为”。</td></tr>
+          <tr><td>Iterate</td><td>修订 + 出口条</td><td>至少改 1 张并说明原因；出口条里的“区别”基本准确。</td></tr>
+        </tbody>
+      </table>
+      <p class="callout">听争论：学生开始说“它会不会学”“它是不是每次都一样”，就是概念在落地。游戏里的徽章只是趣味，不拿来排名。</p>
+    </section>
+
+    <section class="slide" data-section="备课" data-title="教师备课卡">
+      <div class="slide-head"><span class="kicker">只给老师</span><h2>备课卡</h2></div>
+      <div class="grid g2">
+        <article class="card">
+          <h3>材料</h3>
+          <ul>
+            <li>投影：本课件 + <a href="game.html">魔法鉴定所</a></li>
+            <li>每组工作纸，或直接用 <a href="../print/middle-worksheet.html">打印页</a></li>
+            <li>判断提示卡三问，给需要的组</li>
+          </ul>
+          <p style="margin-top:8px"><b>主方案：</b>网页里的小判。标明课堂模拟，不联网，剧本固定。课前把第 2 关点一遍即可。</p>
+        </article>
+        <article class="card c-butter">
+          <h3>可选：WorkBuddy 真演示</h3>
+          <p>需要联网，而且真模型不一定会在陷阱卡上说错。课前用同一段话试跑。若它全对，改用网页小判，或加一张模糊卡继续讨论。</p>
+          <p>提示词可从“我给你一组描述卡片，你判断是 AI 还是不是 AI”开始，标准与黑板那句相同。先喂 6 条：短视频推荐、电饭煲保温、语音助手、计算器、AI 滤镜、定时红绿灯。</p>
+        </article>
+      </div>
+      <aside class="tnote">本套是新增课件，不替换课程方案里已有的第 1 课「认识 AI」。不要改旧课件的页序来塞这一课。</aside>
+    </section>
+
+    <section class="slide sheet" data-section="工作纸" data-title="打印">
+      <div class="slide-head"><h2>工作纸和出口条</h2></div>
+      <p class="lead">分类理由、定义、修订和出口条都在一张可打印的学生页上。这一页没有标准答案。</p>
+      <a class="go-game" href="../print/middle-worksheet.html" target="_blank" rel="noopener">打开 A4 工作纸</a>
+      <p class="callout">学生页不印答案。答案在前面的揭晓页和游戏第 3 关的“老师揭晓”里。</p>
+    </section>
+  </main>
+  <footer class="bottombar">
+    <button class="nav-btn" id="prev" type="button">上一页</button>
+    <div class="progress-wrap"><div class="progress"><i id="bar"></i></div><div class="page-ind" id="pageInd">1 / 1</div></div>
+    <span class="keyhint">← → 翻页 · 空格下一页 · O 目录 · T 备课</span>
+    <button class="nav-btn next-style" id="next" type="button">下一页</button>
+  </footer>
+</div>
+<script src="../assets/cards.js"></script>
+<script>
+(function () {
+  var wall = document.getElementById('wall');
+  if (!wall || !window.WIA) return;
+  WIA.wall().forEach(function (card) {
+    var box = document.createElement('article');
+    box.className = 'mini-card';
+    box.innerHTML = WIA.icon(card.id) + '<b></b><span></span>';
+    box.querySelector('b').textContent = card.name;
+    box.querySelector('span').textContent = card.short;
+    wall.appendChild(box);
+  });
+})();
+</script>
+<script src="../assets/deck.js"></script>
+</body>
+</html>

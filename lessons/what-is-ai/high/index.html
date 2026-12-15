@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 是什么？它是被写好的，还是自己学会的？ · 高中课件</title>
+<link rel="stylesheet" href="../assets/deck.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand high"><span class="logo">界</span><div>AI 是什么<small>高中 9–12 · 60 分钟，可延长</small></div></div>
+    <a class="ghost-btn" href="game.html">边界实验室</a>
+    <button class="ghost-btn" id="notesBtn" type="button">备课 T</button>
+    <button class="ghost-btn" id="ovBtn" type="button">目录 O</button>
+    <span class="section-chip" id="chip"></span>
+  </header>
+  <main class="stage">
+    <div class="overview" id="overview"><h2>目录</h2><div class="ov-grid" id="ovGrid"></div></div>
+
+    <section class="slide" data-section="封面" data-title="它是被写好的，还是自己学会的？">
+      <div class="cover">
+        <div>
+          <span class="kicker lav">规则 · 程序 · 学习</span>
+          <h1>AI 是什么？<br>它是被写好的，还是自己学会的？</h1>
+          <p class="lead">高中边界实验室。同一课题，但起点换成：当你说一个东西“智能”，你的依据到底是什么。</p>
+          <div class="meta-row">
+            <div class="card"><b>对象</b>9–12 年级</div>
+            <div class="card"><b>时长</b>60 分钟，辩论可延到 90</div>
+            <div class="card"><b>方式</b>投影投票 + 书面依据</div>
+          </div>
+        </div>
+        <figure>
+          <img class="photo cover" src="../img/wia-cover-high.jpg" alt="两名高中生看着三只打开的箱子：齿轮与计时器、彩色积木、发光的照片">
+          <figcaption>三只箱子：定时与齿轮、写好的步骤、从图片例子里长出来的东西。先不要贴标签。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" data-section="驱动问题" data-title="依据是什么">
+      <div class="slide-head"><span class="kicker">先把问题钉住</span><h2>我们说“智能”的时候，依据是什么？</h2></div>
+      <div class="hook"><div class="qmark">?</div><p class="lead">会动、会反应、有屏幕、叫机器人、准确率很高——这些都可以是线索。它们还不是机制。</p></div>
+      <div class="grid g3">
+        <article class="card c-butter"><h3>表面</h3><p>它看起来像在做决定。</p></article>
+        <article class="card c-sky"><h3>反应</h3><p>当前输入一变，输出也变。规则仍可能是人写死的。</p></article>
+        <article class="card c-mint"><h3>学习</h3><p>见过许多例子之后，下一次的判断或策略变了。</p></article>
+      </div>
+      <p class="callout">这节课的产出不是口号，是一组你们自己提出、又修订过的判断依据。</p>
+    </section>
+
+    <section class="slide" data-section="目标" data-title="高中这一课要多走的路">
+      <div class="slide-head"><h2>60 分钟里要留下的四样东西</h2></div>
+      <div class="grid g2">
+        <article class="card c-lav"><h3>1 · 自己的依据</h3><p>分类之前，每组先写下“我们凭什么把一张卡放进去”。至少一条要说到机制，不能只有“会动 / 会感应 / 是机器人”。</p></article>
+        <article class="card c-sky"><h3>2 · 三栏而不是两栏</h3><p>自动化、普通程序、AI。说清前两栏的关系：自动化常常是一段固定程序，接到了定时器或传感器上。</p></article>
+        <article class="card c-butter"><h3>3 · 会反应 ≠ 会学习</h3><p>恒温器、感应门、感应马桶都会对当前输入做反应。反应方式不变，就还不是学习。</p></article>
+        <article class="card c-peach"><h3>4 · 边界写得下去</h3><p>自适应红绿灯、视觉质检、人脸门禁、推荐的公平问题。结论允许是“取决于实现”，但要写出证据。</p></article>
+      </div>
+    </section>
+
+    <section class="slide" data-section="路线" data-title="60 分钟，辩论可延长">
+      <div class="slide-head"><h2>路线</h2></div>
+      <table>
+        <thead><tr><th>时间</th><th>做什么</th><th>游戏</th></tr></thead>
+        <tbody>
+          <tr><td>0–6′</td><td>八个场景快闪。只记直觉分布，不揭晓。</td><td>模式 A</td></tr>
+          <tr><td>6–18′</td><td>先写依据，再把 12 张卡放进三栏。边界卡先放在一旁。</td><td>模式 B</td></tr>
+          <tr><td>18–24′</td><td>把各组依据分成“表面”和“机制”。</td><td>课件</td></tr>
+          <tr><td>24–34′</td><td>会反应与会学习；三栏怎么连在一起。</td><td>课件</td></tr>
+          <tr><td>34–46′</td><td>训练判断器，专看它怎么被表面特征骗到。</td><td>模式 C</td></tr>
+          <tr><td>46–52′</td><td>全班修订成 3 到 4 条判定问题，每人写定义。</td><td>课件</td></tr>
+          <tr><td>52–58′</td><td>改分类。时间够就做一轮边界辩论。</td><td>模式 D</td></tr>
+          <tr><td>58–60′</td><td>出口条。迁移写作放到延长段。</td><td></td></tr>
+        </tbody>
+      </table>
+      <aside class="tnote">若只有 60 分钟，模式 D 只做自适应红绿灯一个案例，其余留作 90 分钟延伸。</aside>
+    </section>
+
+    <section class="slide" data-section="Find · 6′" data-title="快闪，先别揭晓">
+      <div class="slide-head"><span class="kicker">Find</span><h2>八个场景，先投票</h2></div>
+      <p class="lead">每张只问：你的第一反应把它放进哪一栏？自动化、普通程序，还是 AI。老师记人数。参考归属先关着。</p>
+      <a class="go-game" href="game.html#flash">打开模式 A · 快闪判断</a>
+      <div class="grid g4">
+        <article class="card"><h3>音箱</h3><p>听懂一句新的天气问题。</p></article>
+        <article class="card"><h3>空调</h3><p>到 26℃ 就停。</p></article>
+        <article class="card"><h3>计算器</h3><p>37×18。</p></article>
+        <article class="card"><h3>短视频</h3><p>下一条跟着你变。</p></article>
+        <article class="card"><h3>感应门</h3><p>人来就开。</p></article>
+        <article class="card"><h3>数字</h3><p>读出一个新手写的 8。</p></article>
+        <article class="card"><h3>微波炉</h3><p>到 0 就叮。</p></article>
+        <article class="card"><h3>扫地机</h3><p>撞到就随机转弯。</p></article>
+      </div>
+      <aside class="tnote">这一页故意不给答案。快闪结束后再打开游戏里的“参考”。</aside>
+    </section>
+
+    <section class="slide" data-section="Find · 12′" data-title="先写依据，再进三栏">
+      <div class="slide-head"><span class="kicker lav">依据先于标签</span><h2>不要先要标准答案</h2></div>
+      <div class="grid g2">
+        <article class="card c-lav">
+          <h3>每组先写三行</h3>
+          <ol>
+            <li>我们把一张卡放进 AI，至少要看到什么？</li>
+            <li>我们把一张卡放进自动化，至少要看到什么？</li>
+            <li>哪一种理由我们决定不用？例如“因为它是电子的”。</li>
+          </ol>
+        </article>
+        <article class="card">
+          <h3>然后才分类</h3>
+          <p>12 张原稿卡片进入三栏。自适应红绿灯和工厂视觉质检先留在“待讨论”，选定一种实现后再放。</p>
+          <p>加练卡“按规则排序的程序”用来把普通程序填实。它不在原稿 12 张里，屏幕上有标记。</p>
+          <a class="go-game" href="game.html#sort">打开模式 B · 三栏归档</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide" data-section="Find · 分享" data-title="依据分成两类">
+      <div class="slide-head"><h2>把你们写的依据分一分</h2></div>
+      <p class="lead">老师把各组的句子抄到两列。先不要改学生的原话。</p>
+      <div class="grid g2">
+        <article class="card c-coral"><h3>表面特征</h3><p>会动、会亮、有传感器、叫机器人、用了电脑、看起来准。</p></article>
+        <article class="card c-mint"><h3>机制</h3><p>规则是谁写的？会不会因为新例子改下一次？是只对当前输入反应，还是在推断没见过的情况？</p></article>
+      </div>
+      <button class="ghost-btn" type="button" data-reveal="crit" data-closed="学生说完再对照" data-open="先藏起来">学生说完再对照</button>
+      <div id="crit" class="reveal" hidden>
+        <p>若一组的三条全都落在左列，请他们用右列的句式重写一条，而不是直接换上老师的句子。</p>
+      </div>
+    </section>
+
+    <section class="slide" data-section="Build" data-title="会反应，不等于会学习">
+      <div class="slide-head"><span class="kicker coral">这是高中要单独钉住的一句</span><h2>会反应，不等于会学习</h2></div>
+      <figure>
+        <img class="photo wide" src="../img/wia-react-learn.jpg" alt="左边是按旋钮工作的机器，中间是感应门，右边是看着许多卡片并在地图上改路线的机器人">
+        <figcaption>左：到了设定就停。中：人来，门就开。右：看过很多例子，再改自己的路线。</figcaption>
+      </figure>
+      <div class="grid g3">
+        <article class="card"><h3>恒温器 / 到点就停</h3><p>输入是当前温度或剩余时间。输出是停。规则不变。</p></article>
+        <article class="card"><h3>感应门、感应马桶</h3><p>输入是“有人 / 人离开”。输出是开或冲水。做一万次，策略仍是同一条。</p></article>
+        <article class="card c-mint"><h3>学习</h3><p>许多例子进入系统之后，下一次面对新情况时，判断或路线和最初不同。</p></article>
+      </div>
+    </section>
+
+    <section class="slide" data-section="Build" data-title="三栏怎么连在一起">
+      <div class="slide-head"><h2>自动化不是第三种魔法</h2></div>
+      <div class="grid g3">
+        <article class="card c-sky"><h3>普通程序</h3><p>人把步骤写清楚。计算器、按规则排序，都是人每次给出指令或人预先写完全部步骤。它不找规律。</p></article>
+        <article class="card c-butter"><h3>自动化</h3><p>把这样一段固定规则接到定时器、传感器或机械上，让它自己触发。电饭煲、定时灯、感应马桶、预设焊接、随机碰撞扫地、按楼层运行的电梯、自动售货机。</p></article>
+        <article class="card c-mint"><h3>AI</h3><p>判断来自例子，而且会因此调整。推荐、语音助手、生成式滤镜、手写数字识别、激光导航扫地。</p></article>
+      </div>
+      <p class="callout">分界不在会不会响、会不会动。分界在：规则会不会因为经验被改写。</p>
+      <aside class="tnote">原稿对普通程序的定义是“执行明确指令，不涉及学习或推断”。三栏关系是这一课为高中补上的，不要讲成初中页的复述。</aside>
+    </section>
+
+    <section class="slide" data-section="Build · 揭晓" data-title="十二张卡的机制">
+      <div class="slide-head"><h2>按机制看原稿的十二张卡</h2></div>
+      <table>
+        <thead><tr><th>卡</th><th>本卡限定</th><th>栏</th></tr></thead>
+        <tbody>
+          <tr><td>短视频推荐算法</td><td>从使用数据调整下一条</td><td class="tag-ai">AI</td></tr>
+          <tr><td>语音助手（Siri / 小爱）</td><td>从语音数据学会听懂，不是固定录音</td><td class="tag-ai">AI</td></tr>
+          <tr><td>AI 滤镜（换脸 / 美颜）</td><td>生成或换脸，不是只调亮度</td><td class="tag-ai">AI</td></tr>
+          <tr><td>手写数字识别</td><td>从数字样本学习，不是单张模板比对</td><td class="tag-ai">AI</td></tr>
+          <tr><td>计算器</td><td>执行当场输入的算式</td><td class="tag-prog">普通程序</td></tr>
+          <tr><td>电饭煲保温程序</td><td>到设定温度就保温</td><td class="tag-auto">自动化</td></tr>
+          <tr><td>红绿灯定时切换</td><td>预设秒数，不看车</td><td class="tag-auto">自动化</td></tr>
+          <tr><td>微波炉定时器</td><td>到点就停</td><td class="tag-auto">自动化</td></tr>
+          <tr><td>自动感应冲水马桶</td><td>离开就触发固定冲水</td><td class="tag-auto">自动化</td></tr>
+          <tr><td>工厂焊接机器人</td><td>预设路径重复焊，不从数据改动作</td><td class="tag-auto">自动化</td></tr>
+          <tr><td>电梯（按下楼层后自动运行）</td><td>按按钮走固定逻辑</td><td class="tag-auto">自动化</td></tr>
+          <tr><td>扫地机器人（随机碰撞式）</td><td>随机转向，不建图不优化</td><td class="tag-auto">自动化</td></tr>
+        </tbody>
+      </table>
+      <p class="foot-note" style="font-weight:800">激光导航扫地机器人会建图、避障、优化路径，是 AI。它用来对照随机碰撞，不占这 12 张的名额。</p>
+    </section>
+
+    <section class="slide" data-section="Build · 边界" data-title="不要把限定说成绝对">
+      <div class="slide-head"><h2>这几张卡，结论挂在限定条件上</h2></div>
+      <div class="grid g2">
+        <article class="card"><h3>焊接、电梯、电饭煲、售货机</h3><p>卡片写的是“预设路径 / 按楼层固定运行 / 到温保温 / 固定出货”。换成“从数据里改下一次策略”，栏就要改。所以学生答案里要能指出自己判的是哪一种实现。</p></article>
+        <article class="card c-lav"><h3>自适应红绿灯</h3><p>原稿说：定时不是 AI；会按车流调整的，先算 AI。高中把这句拆开：套固定公式仍是自动化；用历史数据改进配时才是 AI。两种都成立，不能同时贴在同一台没说清的机器上。</p></article>
+        <article class="card c-sky"><h3>工厂视觉质检</h3><p>像素对模板：普通程序。从缺陷图片里学习并改进：AI。</p></article>
+        <article class="card c-mint"><h3>加练：排序程序</h3><p>步骤写死，所以是普通程序。用来说明“会处理很多数据”不等于“在学习”。</p></article>
+      </div>
+    </section>
+
+    <section class="slide" data-section="Build · 判断器" data-title="捷径学习">
+      <div class="slide-head"><span class="kicker coral">捷径学习</span><h2>例子一少，判断器会抓住表面</h2></div>
+      <div class="grid g2">
+        <article class="card">
+          <p>小判先吃 6 个样本，然后写出一条多出来的规律：会感应、会动、叫机器人，就先当成 AI。</p>
+          <p>于是它会把马桶、焊接机器人、随机碰撞扫地机、电梯判成 AI。手写数字识别反而可能被它漏掉，因为“不会动”。</p>
+          <p>激光导航扫地机它可能蒙对，理由却仍是“会动”。结论对，依据错，不能算学会。</p>
+          <a class="go-game" href="game.html#judge">打开模式 C</a>
+        </article>
+        <figure>
+          <img class="photo side" src="../img/wia-judge-bot.jpg" alt="拿着笔记本和放大镜的黏土机器人">
+          <figcaption>课堂模拟。把握百分比是剧本，不是模型置信度。每次打开都一样。</figcaption>
+        </figure>
+      </div>
+      <p class="callout">纠错时让学生选“该依据什么”，不要只给一句正确标签。选表面特征，小判就不改。</p>
+    </section>
+
+    <section class="slide" data-section="Build · 共建" data-title="全班的判定问题">
+      <div class="slide-head"><h2>把依据收成你们的问题</h2></div>
+      <p class="lead">先用学生刚才的句子。下面四问是备选，不是要覆盖他们的原话。比他们的更好，就用他们的。</p>
+      <button class="ghost-btn" type="button" data-reveal="four" data-closed="对照这四问" data-open="先藏起来">对照这四问</button>
+      <div id="four" class="reveal" hidden>
+        <ol>
+          <li>做法是人提前写死的，还是从例子里归纳的？</li>
+          <li>它会因为新的经验改变下一次的判断或策略吗？</li>
+          <li>它只是对当前输入做固定反应，还是能对没见过的情况做推断？</li>
+          <li>如果指出它错了，它的规则会变吗？马桶不会。会学习的系统会。</li>
+        </ol>
+      </div>
+      <article class="card" style="margin-top:8px"><h3>然后每人写定义</h3><p>必须同时碰到两件事：从数据或例子中学习，并且据此调整判断或行为。只写“能处理没见过的输入”还不够，固定公式也能对没见过的数字做反应。</p></article>
+    </section>
+
+    <section class="slide" data-section="结论" data-title="同一句结论，多一层关系">
+      <div class="slide-head"><h2>结论</h2></div>
+      <article class="card c-mint"><h2>自动化是“人教它怎么做”，AI 是“它自己从例子里学会怎么做”。</h2></article>
+      <div class="grid g3">
+        <article class="card"><h3>自动化</h3><p>人提前把规则写死，机器按固定流程执行。它不因经验改变，做一万次和做第一次一模一样。</p></article>
+        <article class="card"><h3>普通程序</h3><p>执行明确指令，不涉及学习或推断。接到传感器或定时器上之后，常常就被叫做自动化。两栏都不是 AI。</p></article>
+        <article class="card c-lav"><h3>AI</h3><p>从数据中学习模式，并据此调整判断或行为。它“见过”足够多的例子之后，能对没见过的新情况做出推断。</p></article>
+      </div>
+    </section>
+
+    <section class="slide" data-section="Iterate" data-title="修订时要写依据怎么变了">
+      <div class="slide-head"><h2>改栏目，不如改依据</h2></div>
+      <p class="lead">回到三栏。允许移动。每移动一张，写：原来的依据是哪一类，现在换成了哪一条机制。</p>
+      <p>若一张都不改，选择当初最犹豫的一张，写“维持的证据”。评价看的是依据有没有变得更可检查，不是看谁改得多。</p>
+      <a class="go-game" href="game.html#sort">回到模式 B 修订</a>
+    </section>
+
+    <section class="slide" data-section="Iterate · 辩论" data-title="边界案例">
+      <div class="slide-head"><span class="kicker lav">每边约 1 分钟</span><h2>先投票，再听对方，再投一次</h2></div>
+      <div class="grid g2">
+        <article class="card"><h3>自适应红绿灯</h3><p>公式反应，还是从历史里改进配时？</p></article>
+        <article class="card"><h3>工厂视觉质检</h3><p>对模板，还是从缺陷图片里学习？</p></article>
+        <article class="card"><h3>人脸识别门禁</h3><p>可以判为 AI。接着问失误和偏见：是 AI，不等于应该用。</p></article>
+        <article class="card"><h3>推荐算法</h3><p>归属是 AI。再问它学到的模式会不会把人困在相似内容里。</p></article>
+      </div>
+      <a class="go-game" href="game.html#debate">打开模式 D · 前测和后测</a>
+      <aside class="tnote">60 分钟只做第一案。四案全做，放到延长的 30 分钟。</aside>
+    </section>
+
+    <section class="slide" data-section="Iterate · 迁移" data-title="给一个新系统写判定说明">
+      <div class="slide-head"><h2>延长段：判定说明</h2></div>
+      <article class="card">
+        <p>选一个校园里的系统：食堂人脸结算、作业查重、校园门禁、成绩预警、或你们自己的例子。</p>
+        <ol>
+          <li>你实际知道的做法是什么？不知道就写“我还不能判”。</li>
+          <li>哪一条证据能区分“固定规则”和“从数据学习”？</li>
+          <li>就算它是 AI，还有哪个问题没回答？例如认错、不公平、该不该用。</li>
+        </ol>
+      </article>
+      <p class="callout">禁止只写“它用了摄像头，所以是 AI”。</p>
+    </section>
+
+    <section class="slide" data-section="出口" data-title="出口条和下一问">
+      <div class="slide-head"><h2>带走两行，留下一个更硬的问题</h2></div>
+      <div class="grid g2">
+        <article class="card c-butter"><h3>区别</h3><p>AI 和自动化最大的区别是 ______。请用“规则是否因经验改变”来说，不要只用“更聪明”。</p></article>
+        <article class="card c-lav"><h3>还想知道</h3><p>我还想知道 ______。可以是捷径学习、偏见，或一个你没分清的系统。</p></article>
+      </div>
+      <p>下一问的方向：判断器为什么会抓住“会动”这种捷径？学到的模式若偏向某一类人，分类正确是否就够了？</p>
+    </section>
+
+    <section class="slide" data-section="评价" data-title="看依据的质量">
+      <table>
+        <thead><tr><th>看点</th><th>落地</th></tr></thead>
+        <tbody>
+          <tr><td>Find 依据</td><td>至少一条在说机制：学习、经验或固定规则。不是只有表面特征。</td></tr>
+          <tr><td>Build 三栏</td><td>十二张卡的栏基本正确，限定条件没有被说成绝对。定义同时含“从数据学习”和“据此调整”。</td></tr>
+          <tr><td>Iterate</td><td>至少一处修订写清依据如何变化；边界案例能说出“要看有没有从数据里改进策略”。</td></tr>
+        </tbody>
+      </table>
+      <p class="callout">观察：学生会不会主动问“下一次会不会因此改变？”徽章不排名。</p>
+    </section>
+
+    <section class="slide" data-section="差异化" data-title="句式和边界写作">
+      <div class="grid g2">
+        <article class="card c-sky"><h3>需要句子支架时</h3><p>我认为它属于 ______，因为我看到的证据是 ______，还不能确定的是 ______。</p><p>三问仍可用：每次一样吗？会因经验改变吗？“聪明”是人提前写好的吗？再加第四问：指出错误后，规则会变吗？</p></article>
+        <article class="card c-peach"><h3>进阶</h3><p>写一个边界案例，给出两种实现、两种栏目，并指出能把它们分开的那条证据。再用小判的误判解释什么叫捷径学习。</p></article>
+      </div>
+    </section>
+
+    <section class="slide" data-section="备课" data-title="教师备课卡">
+      <div class="slide-head"><h2>备课卡</h2></div>
+      <div class="grid g2">
+        <article class="card">
+          <h3>主方案</h3>
+          <p>投影打开 <a href="game.html">边界实验室</a>。判断器是课堂模拟，剧本固定，断网可用。课前把模式 C 点到激光扫地机，确认“蒙对”和“改口”两段都在。</p>
+          <p>工作纸：<a href="../print/high-worksheet.html">高中 A4</a>。第一页只有依据，没有答案栏的标准答案。</p>
+          <p>本套不替换已有第 1 课。若学生已上过分类入门，快闪可以缩短，把时间留给依据质量和边界辩论。</p>
+        </article>
+        <article class="card c-butter">
+          <h3>可选 WorkBuddy</h3>
+          <p>真模型不保证会误判陷阱卡，也不能保证每次相同。只作为加试，不作主路径。课前用同一指令试跑：先给 6 条已标注样本（推荐、电饭煲、语音助手、计算器、滤镜、定时红绿灯），再投入马桶、焊接机器人、随机碰撞扫地机。若它全对，就回到网页模拟，专门看“表面特征”那一条。</p>
+        </article>
+      </div>
+      <aside class="tnote">人脸与推荐的讨论停在“是 AI 之后还要问公平”，不展开操作方法。</aside>
+    </section>
+
+    <section class="slide sheet" data-section="工作纸" data-title="打印">
+      <div class="slide-head"><h2>工作纸</h2></div>
+      <p class="lead">依据、三栏、修订和出口条分在可打印的页上。边界卡要求学生先选实现。</p>
+      <a class="go-game" href="../print/high-worksheet.html" target="_blank" rel="noopener">打开高中工作纸</a>
+    </section>
+  </main>
+  <footer class="bottombar">
+    <button class="nav-btn" id="prev" type="button">上一页</button>
+    <div class="progress-wrap"><div class="progress"><i id="bar"></i></div><div class="page-ind" id="pageInd">1 / 1</div></div>
+    <span class="keyhint">← → 翻页 · 空格下一页 · O 目录 · T 备课</span>
+    <button class="nav-btn next-style" id="next" type="button">下一页</button>
+  </footer>
+</div>
+<script src="../assets/deck.js"></script>
+</body>
+</html>
