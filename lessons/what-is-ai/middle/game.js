@@ -95,34 +95,64 @@
     var mode = state.stage === 'redo' ? ' mode-redo' : '';
     app.innerHTML = chrome() + '<div class="game-main' + mode + '" id="view">' + view() + '</div>' + (state.help ? help() : '');
     syncRedoHint();
-    bindWhyEdit();
   }
 
-  function bindWhyEdit() {
-    document.querySelectorAll('.why-line').forEach(function (el) {
-      el.addEventListener('focus', function () {
-        var rect = el.getBoundingClientRect();
-        var height = 18 * 1.4 * 3 + 16;
-        var top = rect.top;
-        if (top + height > window.innerHeight - 8) top = Math.max(8, window.innerHeight - height - 8);
-        el.classList.add('why-editing');
-        el.style.position = 'fixed';
-        el.style.left = Math.max(8, rect.left) + 'px';
-        el.style.top = top + 'px';
-        el.style.width = Math.max(280, rect.width) + 'px';
-        el.style.height = height + 'px';
-        el.style.zIndex = '40';
-      });
-      el.addEventListener('blur', function () {
-        el.classList.remove('why-editing');
-        el.style.position = '';
-        el.style.left = '';
-        el.style.top = '';
-        el.style.width = '';
-        el.style.height = '';
-        el.style.zIndex = '';
-      });
+  function whyPreviewText(why) {
+    var lines = String(why || '').replace(/\r/g, '').split('\n');
+    var first = lines[0] || '';
+    var more = lines.slice(1).some(function (line) { return line.length > 0; });
+    if (!first) return more ? '…' : '为什么改？';
+    return more ? first + ' …' : first;
+  }
+
+  function whyEditor() {
+    var box = document.getElementById('why-editor');
+    if (box) return box;
+    box = document.createElement('div');
+    box.id = 'why-editor';
+    box.className = 'why-editor';
+    box.hidden = true;
+    box.innerHTML = '<textarea id="why-editor-text" aria-label="改口原因"></textarea>';
+    document.body.appendChild(box);
+    var area = box.querySelector('textarea');
+    area.addEventListener('input', function () {
+      var id = box.dataset.card;
+      if (!id) return;
+      state.redo.why[id] = area.value;
+      save();
+      var preview = document.querySelector('.why-preview[data-card="' + id + '"]');
+      if (preview) preview.textContent = whyPreviewText(area.value);
     });
+    area.addEventListener('blur', function () { box.hidden = true; });
+    area.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') area.blur();
+    });
+    return box;
+  }
+
+  function openWhy(id) {
+    var box = whyEditor();
+    var area = box.querySelector('textarea');
+    box.dataset.card = id;
+    box.hidden = false;
+    area.value = state.redo.why[id] || '';
+    var width = Math.min(640, window.innerWidth - 32);
+    area.style.width = width + 'px';
+    area.style.height = '0px';
+    var line = 28;
+    var pad = 16;
+    var needed = area.scrollHeight;
+    var maxH = window.innerHeight - 32;
+    var height = Math.ceil(Math.max(needed - pad, line * 3) / line) * line + pad;
+    if (height > maxH) height = Math.floor((maxH - pad) / line) * line + pad;
+    area.style.height = height + 'px';
+    var left = Math.max(16, (window.innerWidth - width) / 2);
+    var top = Math.max(16, Math.round((window.innerHeight - height) / 2));
+    box.style.left = left + 'px';
+    box.style.top = top + 'px';
+    area.focus();
+    area.setSelectionRange(0, 0);
+    area.scrollTop = 0;
   }
 
   function syncRedoHint() {
@@ -300,9 +330,9 @@
           var changed = !!state.redo.revised[id];
           var why = state.redo.why[id] || '';
           return '<div class="redo-item"><div class="redo-row">' + WIA.chip(WIA.card(id), '') +
-            (changed ? '<textarea class="why-line" rows="1" data-why="' + id + '" placeholder="为什么改？">' + WIA.esc(why) + '</textarea>' : '') +
-            '<button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="ai">改到 AI</button>' +
-            '<button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="not">改到不是 AI</button></div></div>';
+            (changed ? '<button type="button" class="why-preview' + (why ? '' : ' is-empty') + '" data-act="why-open" data-card="' + id + '">' + WIA.esc(whyPreviewText(why)) + '</button>' : '') +
+            '<span class="redo-actions"><button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="ai">改到 AI</button>' +
+            '<button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="not">改到不是 AI</button></span></div></div>';
         }).join('') + '</section>';
     }
     var aiIds = WIA.WALL.filter(function (id) { return state.redo.placed[id] === 'ai'; });
@@ -310,7 +340,7 @@
     var idle = WIA.WALL.filter(function (id) { return !state.redo.placed[id]; });
     var one = aiIds.length === 0 || notIds.length === 0;
     return '<p class="scroll-hint" id="redo-scroll-hint" hidden>下面还有卡片和改口按钮，请向下滚动。</p>' +
-      '<p class="foot-note">把第 1 关的结果搬过来了。点改口后在同一行写原因；点进原因框可看完整三行。也可直接拖到另一栏。</p>' +
+      '<p class="foot-note">把第 1 关的结果搬过来了。点改口后在同一行写原因；点进原因框从开头看完并修改。也可直接拖到另一栏。</p>' +
       (idle.length ? '<p class="warn">还有 ' + idle.length + ' 张在第 1 关没放。可以在这里补放。</p><div class="pool">' + idle.map(function (id) {
         return '<button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="ai">AI · ' + WIA.esc(WIA.card(id).name) + '</button>' +
           '<button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="not">不是 · ' + WIA.esc(WIA.card(id).name) + '</button>';
@@ -381,6 +411,7 @@
     if (!btn) return;
     if (btn.dataset.act === 'help' && event.target.closest('[data-stop]') && event.target !== btn && !event.target.closest('button')) return;
     var act = btn.dataset.act;
+    if (act === 'why-open') { openWhy(btn.dataset.card); return; }
     if (act === 'stage') setStage(btn.dataset.stage);
     else if (act === 'help') { state.help = !state.help; render(); }
     else if (act === 'full') {
