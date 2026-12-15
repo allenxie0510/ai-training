@@ -95,7 +95,7 @@
   }
 
   function render() {
-    document.getElementById('app').innerHTML = chrome() + '<div class="game-main">' + view() + '</div>' + (state.help ? help() : '');
+    document.getElementById('app').innerHTML = chrome() + '<div class="game-main mode-' + state.mode + '">' + view() + '</div>' + (state.help ? help() : '');
     var timer = document.getElementById('timerNum');
     if (timer) timer.textContent = state.flash.left;
   }
@@ -147,7 +147,7 @@
       var ver = card.versions.filter(function (v) { return v.id === state.sort.versions[card.id]; })[0];
       if (ver) limit = ver.label + '。' + ver.why;
     }
-    var html = '<div class="layout-2"><div class="stack">' + WIA.cardFace(card, limit);
+    var html = '<div class="sort-board"><div class="stack sort-tools">' + WIA.cardFace(card, limit);
     if (card.set === 'practice') html += '<p class="star">加练，不在原稿 12 张里</p>';
     if (card.high === 'depends') {
       html += '<div class="fix-list">';
@@ -169,8 +169,9 @@
     html += '<p class="foot-note"><label><input type="checkbox" data-act="practice" ' + (state.sort.showPractice ? 'checked' : '') + '> 显示排序程序加练卡</label></p>';
     html += '<button type="button" class="mini" data-act="sortref">' + (state.sort.showRef ? '隐藏参考栏' : '讲评时对照参考栏') + '</button>';
     if (state.sort.notice) html += '<p class="warn">' + WIA.esc(state.sort.notice) + '</p>';
-    html += '</div><div class="stack">';
+    html += '</div><div class="sort-side">';
     var waiting = ids.filter(function (id) { return !state.sort.placed[id]; });
+    html += '<p class="scroll-hint">三个分类栏都在这一屏里。某一栏卡片放不下时，在该颜色栏内向下滚动，参考结果仍在卡片上。</p>';
     html += '<h3>待分类</h3><div class="pool">';
     waiting.forEach(function (id) {
       html += '<button type="button" class="mini" data-act="select" data-card="' + id + '">' + WIA.esc(WIA.card(id).name) + '</button>';
@@ -265,18 +266,19 @@
     var item = WIA.debates[state.debate.index];
     var pre = state.debate.pre[item.id] || {};
     var post = state.debate.post[item.id] || {};
-    var html = '<div class="stepper"><button type="button" class="mini" data-act="debate-move" data-dir="-1">上一案</button><b>' +
+    var html = '<div class="debate-page"><div class="stepper"><button type="button" class="mini" data-act="debate-move" data-dir="-1">上一案</button><b>' +
       WIA.esc(item.title) + ' · ' + (state.debate.index + 1) + ' / ' + WIA.debates.length +
       '</b><button type="button" class="mini" data-act="debate-move" data-dir="1">下一案</button></div>';
-    html += '<article class="big-card"><div class="big-art">' + WIA.iconKey(item.icon) + '</div><h2>' + WIA.esc(item.title) + '</h2><p>' + WIA.esc(item.prompt) + '</p></article>';
-    html += '<h3>前测</h3>' + WIA.votePad(item.id + ':pre', remap(pre), FOUR).replace(/data-card="[^"]+"/g, 'data-card="' + item.id + '" data-phase="pre"');
-    html += '<div class="grid g2"><article class="card c-coral"><h3>甲方</h3><p>' + WIA.esc(item.sideA) + '</p></article>' +
+    html += '<div class="debate-head"><div class="debate-art">' + WIA.iconKey(item.icon) + '</div><div><h2>' + WIA.esc(item.title) + '</h2><p>' + WIA.esc(item.prompt) + '</p></div></div>';
+    html += '<div class="grid g2 debate-sides"><article class="card c-coral"><h3>甲方</h3><p>' + WIA.esc(item.sideA) + '</p></article>' +
       '<article class="card c-mint"><h3>乙方</h3><p>' + WIA.esc(item.sideB) + '</p></article></div>';
-    html += '<h3>听完再投</h3>' + WIA.votePad(item.id + ':post', remap(post), FOUR).replace(/data-card="[^"]+"/g, 'data-card="' + item.id + '" data-phase="post"');
+    html += '<section class="vote-block" id="post-vote"><h3>听完再投</h3>' + WIA.votePad(item.id + ':post', remap(post), FOUR).replace(/data-card="[^"]+"/g, 'data-card="' + item.id + '" data-phase="post"') + '</section>';
+    html += '<p class="scroll-hint">上面是第二次投票的四条。再往下是第一次投票，以及前测 / 后测对照。</p>';
+    html += '<section class="vote-block"><h3>前测</h3>' + WIA.votePad(item.id + ':pre', remap(pre), FOUR).replace(/data-card="[^"]+"/g, 'data-card="' + item.id + '" data-phase="pre"') + '</section>';
     html += '<button type="button" class="mini" data-act="syn" data-card="' + item.id + '">' + (state.debate.showSyn[item.id] ? '藏起讲评' : '显示讲评') + '</button>';
     if (state.debate.showSyn[item.id]) html += '<article class="card c-lav"><h3>讲评</h3><p>' + WIA.esc(item.synthesis) + '</p></article>';
     html += '<div class="split-say"><div><h3>前测</h3>' + WIA.bars(FOUR.map(function (s) { return { label: s.label, n: pre[s.id] || 0, color: s.color }; })) +
-      '</div><div><h3>后测</h3>' + WIA.bars(FOUR.map(function (s) { return { label: s.label, n: post[s.id] || 0, color: s.color }; })) + '</div></div>';
+      '</div><div><h3>后测</h3>' + WIA.bars(FOUR.map(function (s) { return { label: s.label, n: post[s.id] || 0, color: s.color }; })) + '</div></div></div>';
     return html;
   }
 
