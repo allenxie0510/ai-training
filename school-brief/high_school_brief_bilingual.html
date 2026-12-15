@@ -612,6 +612,60 @@ a.comp-link:focus-visible{outline:3px solid rgba(129,212,250,.9);outline-offset:
   .slide .compact-table td{padding:6px 12px;}
   .slide .compact-table th{padding:3px 10px;}
 }
+
+/* Unified with high-school slides 12–13.
+   Tall viewports keep the 1.05rem card title; short viewports (1366×768) use 20px.
+   The short-viewport rule must stay last so it wins on equal specificity. */
+.slide .card h3,
+.slide .card h4{
+  font-size:1.05rem;
+  font-weight:900;
+  line-height:1.3;
+}
+.slide .card h4{margin:0 0 14px;}
+.course-grid .card{padding:32px 34px;}
+.course-grid h4{font-size:1.05rem; font-weight:900;}
+.course-grid p,.card p{font-size:18px; font-weight:800; line-height:1.55; color:var(--ink);}
+.bi .zh{font-size:18px; font-weight:800; line-height:1.55;}
+.slide .en{font-size:.86em; font-weight:600; line-height:1.45; color:#4E342E;}
+.course-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.stack-cards{display:flex; flex-direction:column; gap:12px; min-width:0;}
+.stack-cards > .card{min-width:0;}
+.two-col.with-art{grid-template-columns:minmax(0,1fr) 420px; align-items:start; gap:16px;}
+.side-art{
+  display:block; width:100%; height:315px; max-width:100%; margin:0;
+  object-fit:cover; object-position:center center; border-radius:24px;
+  border:3px solid rgba(255,255,255,.95); box-shadow:var(--sh-soft); align-self:start;
+}
+.frame-card{min-width:0;}
+.frame-card > .compact-table{box-shadow:none; background:transparent; margin:0;}
+.slide .compact-table{font-size:18px; border-spacing:0;}
+.slide .compact-table th,
+.slide .compact-table td{
+  font-size:18px; line-height:1.28; border-radius:0; overflow-wrap:break-word;
+}
+.slide .compact-table th{font-weight:900; padding:4px 12px;}
+.slide .compact-table td{font-weight:800; padding:4px 12px;}
+.slide .compact-table td:first-child,
+.slide .compact-table th:first-child{width:1%; white-space:nowrap;}
+.slide strong{font-weight:inherit;}
+.slide .compact-table td:first-child,
+.slide .compact-table td:last-child{border-radius:0;}
+@media (max-width:1100px){
+  .two-col.with-art,.course-grid.cols-3{grid-template-columns:1fr;}
+  .side-art{height:auto; aspect-ratio:4/3; min-height:240px; max-height:420px;}
+}
+.slide::before{right:0; top:0;}
+.slide::after{left:0; bottom:0;}
+@media (max-height: 820px) and (min-width: 1101px) {
+  .slide .card,
+  .slide .course-grid .card,
+  .slide .frame-card{padding:14px 20px;}
+  .slide .card h3,
+  .slide .card h4{font-size:20px; font-weight:900; margin-bottom:6px;}
+  .slide .card h4{margin:0 0 6px;}
+  .slide .compact-table{border-spacing:0 4px;}
+}
 </style>
 </head>
 <body>
@@ -624,7 +678,7 @@ a.comp-link:focus-visible{outline:3px solid rgba(129,212,250,.9);outline-offset:
   <main class="stage" id="stage">
 <section class="slide cover" data-title="封面" data-section="封面">
 
-<div class="slide-body"><div class="cover-bi two-col">
+<div class="slide-body"><div class="cover-bi two-col with-art">
   <div>
     <div class="kicker" style="margin-bottom:12px">给国际学校 · For International Schools</div>
     <h1>AI Future Builders Lab<br>高中简化方案</h1>
@@ -635,27 +689,28 @@ a.comp-link:focus-visible{outline:3px solid rgba(129,212,250,.9);outline-offset:
       <span class="chip">Bilingual</span><span class="chip">Builder track</span>
     </div>
   </div>
-  <img class="img-slot" src="_img/lab-hs-cover.jpg" alt="高中封面插画" style="max-height:420px;object-fit:cover;border-radius:24px">
+  <img class="side-art" src="_img/lab-hs-cover.jpg" alt="高中课堂黏土插画 / High school clay classroom">
 </div></div>
 </section>
 <section class="slide" data-title="为什么不是工具课" data-section="定位">
 <div class="slide-head"><span class="kicker">定位</span>
     <h2>为什么不是工具课<span class="en-sub">Why this is not a tools course</span></h2></div>
-<div class="slide-body"><div class="bi-row">
+<div class="slide-body"><div class="two-col with-art">
+<div class="stack-cards">
 <div class="card c-coral"><h3>Builder 定位<br><span class="tiny">Builder stance</span></h3>
     <div class="bi"><div class="zh">高中聚焦分析设计与真实问题，产出可演示的最小产品原型（MVP）。</div><div class="en">HS focuses on analysis, design, and real problems—shipping demoable MVPs.</div></div></div>
-<div class="card c-mint"><h3>校方已认可的新方案<br><span class="tiny">School-approved Lab</span></h3>
-    <div class="bi"><div class="zh">基于已获认可的 Lab；本文件为校方精简双语版，不修改原课件。</div><div class="en">Based on the approved Lab; this is a school-facing brief; original decks stay intact.</div></div></div>
 <div class="card c-lav"><h3>一课一 MVP<br><span class="tiny">One lesson · one MVP</span></h3>
     <div class="bi"><div class="zh">每节课有可运行/可展示的交付物与过程证据。</div><div class="en">Each lesson yields a runnable/showable artifact plus process evidence.</div></div></div>
 <div class="card c-sky"><h3>FBI + 证据<br><span class="tiny">FBI + evidence</span></h3>
     <div class="bi"><div class="zh">Find → Build → Iterate → Insight；用日志与对照表说话。</div><div class="en">Find → Build → Iterate → Insight; logs and contrast tables beat opinions.</div></div></div>
+</div>
+<img class="side-art" src="_img/lab-hs-m1.jpg" alt="学生探究 AI 如何工作，而不只是操作工具 / Students explore how AI works, not just how to operate tools">
 </div></div>
 </section>
 <section class="slide" data-title="教学理念 · FBI + MVP" data-section="理念">
 <div class="slide-head"><span class="kicker">理念</span>
     <h2>教学理念 · FBI + MVP<span class="en-sub">Teaching philosophy · FBI + MVP</span></h2></div>
-<div class="slide-body"><div class="two-col">
+<div class="slide-body"><div class="two-col with-art">
 <div>
 <div class="card c-butter" style="margin-bottom:12px">
 <div class="bi"><div class="zh">高中每节课交付一个可演示的最小产品或可复核实验，而不是听完一套工具介绍。</div><div class="en">Each HS lesson ships a demoable MVP or a checkable experiment—not a tool tour.</div></div>
@@ -671,13 +726,13 @@ a.comp-link:focus-visible{outline:3px solid rgba(129,212,250,.9);outline-offset:
     <div class="bi"><div class="zh">护照记录局限与下一步。</div><div class="en">Passport: limits and next step.</div></div></div>
 </div>
 </div>
-<img class="img-slot" src="_img/lab-fbi.jpg" alt="FBI" style="border-radius:22px;object-fit:cover">
+<img class="side-art" src="_img/lab-fbi.jpg" alt="FBI 教学循环插画 / FBI learning loop">
 </div></div>
 </section>
 <section class="slide" data-title="六大核心能力（高中深度）" data-section="能力模型">
 <div class="slide-head"><span class="kicker">能力模型</span>
     <h2>六大核心能力（高中深度）<span class="en-sub">Six competencies (HS depth)</span></h2></div>
-<div class="slide-body"><div class="course-grid">
+<div class="slide-body"><div class="course-grid cols-3">
 <div class="card c-butter"><h3>理解<br><span class="tiny">Understand</span></h3>
     <div class="bi"><div class="zh">解剖模型行为与局限。</div><div class="en">Dissect model behavior and limits.</div></div></div>
 <div class="card c-mint"><h3>应用<br><span class="tiny">Apply</span></h3>
@@ -709,27 +764,39 @@ a.comp-link:focus-visible{outline:3px solid rgba(129,212,250,.9);outline-offset:
 <section class="slide" data-title="工具建议" data-section="工具">
 <div class="slide-head"><span class="kicker">工具</span>
     <h2>工具建议<span class="en-sub">Recommended tools</span></h2></div>
-<div class="slide-body"><table class="compact-table">
+<div class="slide-body"><div class="two-col">
+<div class="card frame-card">
+<table class="compact-table">
 <tr><th>角色 Role</th><th>建议 Suggestion</th></tr>
-<tr><td>学生主工具</td><td><strong>WorkBuddy</strong> — preferred for coding help, explanation, agent-style tasking, and the Human+AI protocol prompts. Instructor-tested as generally sufficient for course coding needs. Do not invent pricing/account rules; follow current school policy.</td></tr>
-<tr><td>图像/模型实验</td><td>浏览器本地分类器 demo、校批笔记本或数据工具</td></tr>
-<tr><td>协作学习工作台</td><td>demos/self-learning-lab/（双语版）+ 可粘贴到 WorkBuddy 的提示词</td></tr>
-<tr><td>原则</td><td>工具服务于 MVP；学校批准清单优先</td></tr>
-</table></div>
+<tr><td>学生主工具<br><span class="en">Primary student tool</span></td>
+<td><strong>WorkBuddy</strong>（腾讯出品 AI 工作台）<br><span class="en">Preferred for coding help, explanation, agent-style tasks, and Human+AI prompts. Instructor-tested as generally sufficient for this course. Pricing and accounts follow current school policy.</span></td></tr>
+<tr><td>图像 / 模型实验<br><span class="en">Image and model labs</span></td>
+<td>浏览器本地分类器 demo，或学校批准的笔记本与数据工具<br><span class="en">A local in-browser classifier demo, or a school-approved notebook or data tool.</span></td></tr>
+<tr><td>协作学习工作台<br><span class="en">Collaboration bench</span></td>
+<td>demos/self-learning-lab/（双语版），提示词可粘贴到 WorkBuddy<br><span class="en">Bilingual self-learning bench. Prompts can be pasted into WorkBuddy.</span></td></tr>
+<tr><td>原则<br><span class="en">Principle</span></td>
+<td>工具服务于 MVP；学校批准清单优先<br><span class="en">Tools serve the MVP. The school-approved list comes first.</span></td></tr>
+</table>
+</div>
+<div class="card c-butter">
+<h3>合规提醒<br><span class="tiny">Compliance</span></h3>
+<div class="bi"><div class="zh">摄像头仅用于手势采集；未成年人按校规征得同意；AI 使用需披露。</div><div class="en">Camera for gesture capture only; follow school consent rules; disclose AI use.</div></div>
+</div>
+</div></div>
 </section>
 <section class="slide" data-title="课程地图总览" data-section="课程地图">
 <div class="slide-head"><span class="kicker">课程地图</span>
     <h2>课程地图总览<span class="en-sub">Course map overview</span></h2></div>
-<div class="slide-body"><div class="card c-mint" style="margin-bottom:12px">
+<div class="slide-body"><div class="card c-mint" style="margin-bottom:6px">
 <div class="bi"><div class="zh">在原 Lab 18 课之前新增第 1 课「认识 AI」。原主题保留，依次顺延为第 2–19 课。全系列共 19 课。</div><div class="en">Adds Lesson 1 · Meet AI before the original 18 Lab lessons. Themes kept; former HS-01–18 become Lessons 2–19. Total: 19 lessons.</div></div>
 </div>
-<div class="course-grid">
-<div class="card c-coral"><h4>第 1 课 <span class="tiny en-add">· Lesson 1</span> <span class="tag-new">NEW</span></h4><p>认识 AI（高中深度） · Meet AI (high-school depth)<br><span class="tiny">概念 + 能力边界实验 + 交付物</span><br><span class="tiny en-add">Concepts + capability-boundary experiment + deliverable</span></p></div>
-<div class="card c-butter"><h4>模块 1 · 原理与科学思维 <span class="tiny en-add">· Module 1 · Principles and scientific thinking</span></h4><p>第 2–5 课 · Lessons 2–5<br><span class="tiny">LLM · 神经网络 · 公平 · 竞技场</span><br><span class="tiny en-add">LLMs · neural networks · fairness · model arena</span></p></div>
-<div class="card c-lav"><h4>模块 2 · AI 原生产品 <span class="tiny en-add">· Module 2 · AI-native products</span></h4><p>第 6–9 课 · Lessons 6–9<br><span class="tiny">私人导师 · 第二大脑 · Web App · Agent</span><br><span class="tiny en-add">Personal tutor · second brain · web app · agent</span></p></div>
-<div class="card c-sky"><h4>模块 3 · AI + X <span class="tiny en-add">· Module 3 · AI + X</span></h4><p>第 10–15 课 · Lessons 10–15<br><span class="tiny">经济 / 气候 / 天文 / 文学 / 建筑 / 生命</span><br><span class="tiny en-add">Economics / climate / astronomy / literature / architecture / life sciences</span></p></div>
-<div class="card c-mint"><h4>模块 4 · 创新创业 <span class="tiny en-add">· Module 4 · Innovation and entrepreneurship</span></h4><p>第 16–19 课 · Lessons 16–19<br><span class="tiny">问题发现 · 一人公司 · 官网 · Demo Day</span><br><span class="tiny en-add">Problem discovery · one-person company · website · Demo Day</span></p></div>
-<div class="card c-peach"><h4>延伸 + 国际舞台 <span class="tiny en-add">· Extensions + international stage</span></h4><p>看见—追问—钉住—回看 · 比赛信息 · See–Probe–Anchor–Review · competition information<br><span class="tiny">Learning protocol + competitions map</span></p></div>
+<div class="course-grid cols-3">
+<div class="card c-coral"><h4>第 1 课 <span class="tiny">· Lesson 1</span> <span class="tag-new">NEW</span></h4><p>认识 AI（高中深度） · Meet AI (high-school depth)<br>概念 + 能力边界实验 + 交付物<br><span class="en">Concepts, a capability-boundary experiment, and a deliverable</span></p></div>
+<div class="card c-butter"><h4>模块 1 · 原理与科学思维 <span class="tiny">· Module 1 · Principles and scientific thinking</span></h4><p>第 2–5 课 · Lessons 2–5<br>LLM · 神经网络 · 公平 · 竞技场<br><span class="en">LLMs, neural networks, fairness, and a model arena</span></p></div>
+<div class="card c-lav"><h4>模块 2 · AI 原生产品 <span class="tiny">· Module 2 · AI-native products</span></h4><p>第 6–9 课 · Lessons 6–9<br>私人导师 · 第二大脑 · Web App · Agent<br><span class="en">Personal tutor, second brain, web app, and agent</span></p></div>
+<div class="card c-sky"><h4>模块 3 · AI + X <span class="tiny">· Module 3 · AI + X</span></h4><p>第 10–15 课 · Lessons 10–15<br>经济 / 气候 / 天文 / 文学 / 建筑 / 生命<br><span class="en">Economics, climate, astronomy, literature, architecture, and life sciences</span></p></div>
+<div class="card c-mint"><h4>模块 4 · 创新创业 <span class="tiny">· Module 4 · Innovation and entrepreneurship</span></h4><p>第 16–19 课 · Lessons 16–19<br>问题发现 · 一人公司 · 官网 · Demo Day<br><span class="en">Problem discovery, one-person company, website, and Demo Day</span></p></div>
+<div class="card c-peach"><h4>延伸 + 国际舞台 <span class="tiny">· Extensions + international stage</span></h4><p>看见—追问—钉住—回看 · 比赛信息<br><span class="en">See–Probe–Anchor–Review, plus competition information</span></p></div>
 </div></div>
 </section>
 <section class="slide" data-title="第 1 课 · 认识 AI" data-section="第 1 课">
@@ -750,27 +817,29 @@ a.comp-link:focus-visible{outline:3px solid rgba(129,212,250,.9);outline-offset:
 <div class="en">Probe card + Learning Passport + AI-use disclosure.</div></div>
 </div>
 </div>
-<p class="tiny" style="margin-top:8px">演示页 demos/intro-ai/ · 学生工具首选 WorkBuddy（解释与记录；不代写结论句）</p>
+<div class="bi" style="margin-top:8px"><div class="zh">演示页 demos/intro-ai/。学生工具首选 WorkBuddy，用来解释和记录，不代写结论句。</div><div class="en">Demo page: demos/intro-ai/. Preferred student tool is WorkBuddy, for explanation and notes, not for writing the conclusion.</div></div>
 </div>
 </section>
 <section class="slide" data-title="19 课课序一览" data-section="课序">
 <div class="slide-head"><span class="kicker">课序</span>
     <h2>19 课课序一览<span class="en-sub">19-lesson sequence</span></h2></div>
-<div class="slide-body"><table class="compact-table">
-<tr><th>#</th><th>中文</th><th>English</th></tr>
-<tr><td>1 NEW</td><td>认识 AI</td><td>Meet AI (HS)</td></tr>
-<tr><td>2</td><td>解剖大语言模型</td><td>Dissect an LLM</td></tr>
-<tr><td>3–5</td><td>神经网络 · 公平招聘 · 模型竞技场</td><td>NN · fairness · model arena</td></tr>
-<tr><td>6</td><td>AI 私人导师（含协作协议延伸）</td><td>Personal AI tutor + protocol</td></tr>
-<tr><td>7–9</td><td>第二大脑 · Web App · Agent</td><td>Second brain · web app · agent</td></tr>
-<tr><td>10–15</td><td>AI + X 六门跨学科</td><td>Six AI+X labs</td></tr>
-<tr><td>16–19</td><td>问题 · 一人公司 · 官网 · Demo Day</td><td>Venture & Demo Day</td></tr>
-</table></div>
+<div class="slide-body"><div class="card frame-card">
+<table class="compact-table">
+<tr><th>#</th><th>中文 Chinese</th><th>English</th></tr>
+<tr><td>1 NEW</td><td>认识 AI</td><td><span class="en">Meet AI (HS)</span></td></tr>
+<tr><td>2</td><td>解剖大语言模型</td><td><span class="en">Dissect an LLM</span></td></tr>
+<tr><td>3–5</td><td>神经网络 · 公平招聘 · 模型竞技场</td><td><span class="en">Neural networks, fairness, and a model arena</span></td></tr>
+<tr><td>6</td><td>AI 私人导师（含协作协议延伸）</td><td><span class="en">Personal AI tutor plus the collaboration protocol</span></td></tr>
+<tr><td>7–9</td><td>第二大脑 · Web App · Agent</td><td><span class="en">Second brain, web app, and agent</span></td></tr>
+<tr><td>10–15</td><td>AI + X 六门跨学科</td><td><span class="en">Six AI + X labs</span></td></tr>
+<tr><td>16–19</td><td>问题 · 一人公司 · 官网 · Demo Day</td><td><span class="en">Venture and Demo Day</span></td></tr>
+</table>
+</div></div>
 </section>
 <section class="slide" data-title="示范课 A · 图像分类器（可作入门补课）" data-section="示范课">
 <div class="slide-head"><span class="kicker">示范课</span>
     <h2>示范课 A · 图像分类器（可作入门补课）<span class="en-sub">Demo A · Classifier (bridge)</span></h2></div>
-<div class="slide-body"><div class="two-col">
+<div class="slide-body"><div class="two-col with-art">
 <div>
 <div class="bi"><div class="zh">虽为初中主示范，高中可用于基础补齐或 CAS/创意导入；强调样本质量、评测集与偏见。</div><div class="en">MS-primary demo; HS may use it as a foundation bridge—stress sample quality, holdout tests, and bias.</div></div>
 <ul style="margin:12px 0;padding-left:18px">
@@ -778,7 +847,7 @@ a.comp-link:focus-visible{outline:3px solid rgba(129,212,250,.9);outline-offset:
 <li><div class="bi"><div class="zh">WorkBuddy：解释特征、写改进计划</div><div class="en">WorkBuddy: explain features, draft improvement plans</div></div></li>
 </ul>
 </div>
-<img class="img-slot" src="_img/rps-hero.jpg" alt="分类器" style="border-radius:22px;object-fit:cover">
+<img class="side-art" src="_img/rps-hero.jpg" alt="石头剪刀布分类器插画 / Rock-paper-scissors classifier illustration">
 </div></div>
 </section>
 <section class="slide" data-title="示范课 B · 看见—追问—钉住—回看" data-section="示范课">
@@ -801,7 +870,8 @@ a.comp-link:focus-visible{outline:3px solid rgba(129,212,250,.9);outline-offset:
 <section class="slide" data-title="评价与护照" data-section="评价">
 <div class="slide-head"><span class="kicker">评价</span>
     <h2>评价与护照<span class="en-sub">Assessment & passport</span></h2></div>
-<div class="slide-body"><div class="bi-row">
+<div class="slide-body"><div class="two-col with-art">
+<div class="bi-row">
 <div class="card c-coral"><h3>MVP 量规<br><span class="tiny">MVP rubric</span></h3>
     <div class="bi"><div class="zh">功能演示 · 测试日志 · 反思 · 披露</div><div class="en">Demo · test log · reflection · disclosure</div></div></div>
 <div class="card c-mint"><h3>护照<br><span class="tiny">Passport</span></h3>
@@ -810,30 +880,32 @@ a.comp-link:focus-visible{outline:3px solid rgba(129,212,250,.9);outline-offset:
     <div class="bi"><div class="zh">课中门禁：跑通 / 有证据 / 能解释</div><div class="en">In-class gates: runs / evidenced / explainable</div></div></div>
 <div class="card c-sky"><h3>诚信<br><span class="tiny">Integrity</span></h3>
     <div class="bi"><div class="zh">工具、日期、本人贡献必须写明</div><div class="en">Tool, date, and personal contribution required</div></div></div>
+</div>
+<img class="side-art" src="_img/lab-passport.jpg" alt="学习护照插画：学生展示过程记录 / Learning Passport illustration">
 </div></div>
 </section>
-<section class="slide" data-title="差异化" data-section="差异化">
+<section class="slide" data-title="差异化与语言支持" data-section="差异化">
 <div class="slide-head"><span class="kicker">差异化</span>
-    <h2>差异化<span class="en-sub">Differentiation</span></h2></div>
+    <h2>差异化与语言支持<span class="en-sub">Differentiation & language</span></h2></div>
 <div class="slide-body"><div class="bi-row">
-<div class="card c-sky"><h3>语言<br><span class="tiny">Language</span></h3>
-    <div class="bi"><div class="zh">双语材料；允许英文交付核心段落。</div><div class="en">Bilingual sheets; English OK for core paragraphs.</div></div></div>
-<div class="card c-mint"><h3>深度轨道<br><span class="tiny">Depth tracks</span></h3>
-    <div class="bi"><div class="zh">标准 MVP / 扩展评测 / 开源分享（自愿）。</div><div class="en">Standard MVP / deeper eval / optional open share.</div></div></div>
-<div class="card c-lav"><h3>协作协议脚手架<br><span class="tiny">Protocol scaffolds</span></h3>
-    <div class="bi"><div class="zh">初用完整提示词；熟练后只用随身卡。</div><div class="en">Full prompt first; pocket card later.</div></div></div>
-<div class="card c-peach"><h3>失败可用<br><span class="tiny">Failure is data</span></h3>
-    <div class="bi"><div class="zh">AI 输出差时，练习「重提要求」。</div><div class="en">Weak AI output → practice re-prompting.</div></div></div>
+<div class="card c-sky"><h3>中文较弱学生<br><span class="tiny">Students with weaker Chinese</span></h3>
+    <div class="bi"><div class="zh">双语任务单；允许英文作答；同伴翻译不替代本人思考。</div><div class="en">Bilingual sheets; English answers OK; peer translation ≠ thinking for them.</div></div></div>
+<div class="card c-mint"><h3>节奏弹性<br><span class="tiny">Pacing</span></h3>
+    <div class="bi"><div class="zh">小班可一对一延长 Build；超前学生增加迁移挑战。</div><div class="en">1:1 stretch in Build; early finishers get transfer challenges.</div></div></div>
+<div class="card c-lav"><h3>无摄像头备选<br><span class="tiny">No-camera path</span></h3>
+    <div class="bi"><div class="zh">预置手势图片集完成同样目标，不扣分。</div><div class="en">Preset gesture images keep the same goals; no penalty.</div></div></div>
+<div class="card c-peach"><h3>成功标准公开<br><span class="tiny">Visible success criteria</span></h3>
+    <div class="bi"><div class="zh">课始共写 3 条可观察标准，课末对照。</div><div class="en">Co-write 3 observable criteria; check at exit.</div></div></div>
 </div></div>
 </section>
 <section class="slide" data-title="学校将收到什么" data-section="交付">
 <div class="slide-head"><span class="kicker">交付</span>
     <h2>学校将收到什么<span class="en-sub">What the school receives</span></h2></div>
 <div class="slide-body"><div class="course-grid">
-<div class="card c-butter"><h4>简化方案 PPT <span class="tiny en-add">· Simplified brief deck</span></h4><p>本双语网页演示方案<br><span class="tiny">This bilingual web brief deck</span></p></div>
-<div class="card c-mint"><h4>详细教案 <span class="tiny en-add">· Detailed teacher guides</span></h4><p>第 1 课（高中）+ 分类器 + 协作学习<br><span class="tiny">Lesson 1 (high school) + classifier + collaborative learning</span></p></div>
-<div class="card c-lav"><h4>学生材料 <span class="tiny en-add">· Student materials</span></h4><p>任务单、护照、提示词卡、自评<br><span class="tiny">Task sheets, passport, prompt cards, self-assessment</span></p></div>
-<div class="card c-sky"><h4>Demo · 演示</h4><p>认识 AI · 分类器 · 自主学习工作台<br><span class="tiny">Meet AI · classifier · self-learning workbench</span></p></div>
+<div class="card c-butter"><h4>简化方案 PPT<br><span class="tiny">Simplified brief deck</span></h4><p>本双语网页演示方案<br><span class="en">This bilingual web brief deck</span></p></div>
+<div class="card c-mint"><h4>详细教案<br><span class="tiny">Detailed teacher guides</span></h4><p>第 1 课（高中）+ 分类器 + 协作学习<br><span class="en">Lesson 1 (high school), classifier, and collaborative learning</span></p></div>
+<div class="card c-lav"><h4>学生材料<br><span class="tiny">Student materials</span></h4><p>任务单、护照、提示词卡、自评<br><span class="en">Task sheets, passport, prompt cards, and self-assessment</span></p></div>
+<div class="card c-sky"><h4>可上课 Demo<br><span class="tiny">Classroom demos</span></h4><p>认识 AI · 分类器 · 自主学习工作台<br><span class="en">Meet AI, classifier, and the self-learning bench</span></p></div>
 </div></div>
 </section>
 <section class="slide" data-title="试点路径" data-section="试点">
@@ -853,13 +925,13 @@ a.comp-link:focus-visible{outline:3px solid rgba(129,212,250,.9);outline-offset:
 <section class="slide" data-title="收尾" data-section="收尾">
 <div class="slide-head"><span class="kicker">收尾</span>
     <h2>收尾<span class="en-sub">Closing</span></h2></div>
-<div class="slide-body"><div class="two-col">
+<div class="slide-body"><div class="two-col with-art">
 <div>
-<h2 style="margin-top:0">Don't just learn AI.<br>Learn to build with it—and question it.</h2>
+<h2 class="slogan" style="margin-top:0">Don't just learn AI.<br>Learn to build with it—and question it.</h2>
 <div class="bi"><div class="zh">高中 Builder：用证据构建，用质疑守住思考。</div><div class="en">HS Builder: construct with evidence; protect thinking with critique.</div></div>
-<p style="margin-top:18px"><div class="bi"><div class="zh">AI Future Builders Lab · 高中 AI Builder · 简化双语方案</div><div class="en">AI Future Builders Lab · High School AI Builder · Bilingual Brief</div></div></p>
+<div class="bi" style="margin-top:18px"><div class="zh">AI Future Builders Lab · 高中 AI Builder · 简化双语方案</div><div class="en">AI Future Builders Lab · High School AI Builder · Bilingual Brief</div></div>
 </div>
-<img class="img-slot" src="_img/lab-closing.jpg" alt="收尾" style="border-radius:22px;object-fit:cover">
+<img class="side-art" src="_img/lab-closing.jpg" alt="收尾黏土插画 / Closing clay illustration">
 </div></div>
 </section>
   </main>
@@ -903,7 +975,7 @@ a.comp-link:focus-visible{outline:3px solid rgba(129,212,250,.9);outline-offset:
     bar.setAttribute('aria-valuemax',total);
     ind.textContent=(n+1)+' / '+total;
     chip.textContent=slides[n].dataset.section||'';
-    document.title=(slides[n].dataset.title||'幻灯片')+' · AI Future Builders Lab · 初中 AI Explorer';
+    document.title=(slides[n].dataset.title||'幻灯片')+' · AI Future Builders Lab · 高中 AI Builder';
     prevs.forEach(b=>b.disabled=n===0);
     nexts.forEach(b=>b.disabled=n===total-1);
     [...ovGrid.children].forEach((b,i)=>b.classList.toggle('cur',i===n));
