@@ -95,6 +95,34 @@
     var mode = state.stage === 'redo' ? ' mode-redo' : '';
     app.innerHTML = chrome() + '<div class="game-main' + mode + '" id="view">' + view() + '</div>' + (state.help ? help() : '');
     syncRedoHint();
+    bindWhyEdit();
+  }
+
+  function bindWhyEdit() {
+    document.querySelectorAll('.why-line').forEach(function (el) {
+      el.addEventListener('focus', function () {
+        var rect = el.getBoundingClientRect();
+        var height = 18 * 1.4 * 3 + 16;
+        var top = rect.top;
+        if (top + height > window.innerHeight - 8) top = Math.max(8, window.innerHeight - height - 8);
+        el.classList.add('why-editing');
+        el.style.position = 'fixed';
+        el.style.left = Math.max(8, rect.left) + 'px';
+        el.style.top = top + 'px';
+        el.style.width = Math.max(280, rect.width) + 'px';
+        el.style.height = height + 'px';
+        el.style.zIndex = '40';
+      });
+      el.addEventListener('blur', function () {
+        el.classList.remove('why-editing');
+        el.style.position = '';
+        el.style.left = '';
+        el.style.top = '';
+        el.style.width = '';
+        el.style.height = '';
+        el.style.zIndex = '';
+      });
+    });
   }
 
   function syncRedoHint() {
@@ -271,22 +299,25 @@
         ids.map(function (id) {
           var changed = !!state.redo.revised[id];
           var why = state.redo.why[id] || '';
-          return '<div class="redo-item">' +
-            '<div class="redo-row">' + WIA.chip(WIA.card(id), changed ? '已修正' : '') +
+          return '<div class="redo-item"><div class="redo-row">' + WIA.chip(WIA.card(id), '') +
+            (changed ? '<textarea class="why-line" rows="1" data-why="' + id + '" placeholder="为什么改？">' + WIA.esc(why) + '</textarea>' : '') +
             '<button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="ai">改到 AI</button>' +
-            '<button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="not">改到不是 AI</button></div>' +
-            (changed ? '<textarea class="why-box" data-why="' + id + '" placeholder="为什么改？">' + WIA.esc(why) + '</textarea>' : '') +
-            '</div>';
+            '<button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="not">改到不是 AI</button></div></div>';
         }).join('') + '</section>';
     }
+    var aiIds = WIA.WALL.filter(function (id) { return state.redo.placed[id] === 'ai'; });
+    var notIds = WIA.WALL.filter(function (id) { return state.redo.placed[id] === 'not'; });
     var idle = WIA.WALL.filter(function (id) { return !state.redo.placed[id]; });
+    var one = aiIds.length === 0 || notIds.length === 0;
     return '<p class="scroll-hint" id="redo-scroll-hint" hidden>下面还有卡片和改口按钮，请向下滚动。</p>' +
-      '<p class="foot-note">把第 1 关的结果搬过来了。移动后要写原因。也可直接拖到另一栏。</p>' +
+      '<p class="foot-note">把第 1 关的结果搬过来了。点改口后在同一行写原因；点进原因框可看完整三行。也可直接拖到另一栏。</p>' +
       (idle.length ? '<p class="warn">还有 ' + idle.length + ' 张在第 1 关没放。可以在这里补放。</p><div class="pool">' + idle.map(function (id) {
         return '<button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="ai">AI · ' + WIA.esc(WIA.card(id).name) + '</button>' +
           '<button type="button" class="mini" data-act="move" data-card="' + id + '" data-bin="not">不是 · ' + WIA.esc(WIA.card(id).name) + '</button>';
       }).join('') + '</div>' : '') +
-      '<div class="bin-row">' + column('ai', 'AI', 'ai') + column('not', '不是 AI', 'not') + '</div>';
+      '<div class="bin-row' + (one ? ' redo-one' : '') + '">' +
+      (aiIds.length ? column('ai', 'AI', 'ai') : '') +
+      (notIds.length ? column('not', '不是 AI', 'not') : '') + '</div>';
   }
 
   function freshBlock() {
